@@ -73,6 +73,22 @@ public class FactoryTest {
     }
 
     /**
+     * Test the property 'organizationId'
+     */
+    @Test
+    public void organizationIdTest() {
+        // TODO: test organizationId
+    }
+
+    /**
+     * Test the property 'visible'
+     */
+    @Test
+    public void visibleTest() {
+        // TODO: test visible
+    }
+
+    /**
      * Test the property 'match'
      */
     @Test

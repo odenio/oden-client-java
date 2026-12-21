@@ -23,6 +23,7 @@ import java.util.Arrays;
 import java.util.UUID;
 import oden.model.Factory;
 import oden.model.Match;
+import oden.model.WorkflowMode;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -70,6 +71,38 @@ public class LineTest {
     @Test
     public void factoryTest() {
         // TODO: test factory
+    }
+
+    /**
+     * Test the property 'visible'
+     */
+    @Test
+    public void visibleTest() {
+        // TODO: test visible
+    }
+
+    /**
+     * Test the property 'workflowRuns'
+     */
+    @Test
+    public void workflowRunsTest() {
+        // TODO: test workflowRuns
+    }
+
+    /**
+     * Test the property 'workflowBatches'
+     */
+    @Test
+    public void workflowBatchesTest() {
+        // TODO: test workflowBatches
+    }
+
+    /**
+     * Test the property 'workflowStates'
+     */
+    @Test
+    public void workflowStatesTest() {
+        // TODO: test workflowStates
     }
 
     /**

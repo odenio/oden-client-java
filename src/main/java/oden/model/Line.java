@@ -24,6 +24,7 @@ import java.util.Arrays;
 import java.util.UUID;
 import oden.model.Factory;
 import oden.model.Match;
+import oden.model.WorkflowMode;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -51,7 +52,7 @@ import oden.JSON;
 /**
  * An entity representing a single line of production.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:01:14.692836160Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:28:36.618967827Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class Line {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -72,6 +73,26 @@ public class Line {
   @SerializedName(SERIALIZED_NAME_FACTORY)
   @javax.annotation.Nullable
   private Factory factory;
+
+  public static final String SERIALIZED_NAME_VISIBLE = "visible";
+  @SerializedName(SERIALIZED_NAME_VISIBLE)
+  @javax.annotation.Nullable
+  private Boolean visible;
+
+  public static final String SERIALIZED_NAME_WORKFLOW_RUNS = "workflow_runs";
+  @SerializedName(SERIALIZED_NAME_WORKFLOW_RUNS)
+  @javax.annotation.Nullable
+  private WorkflowMode workflowRuns;
+
+  public static final String SERIALIZED_NAME_WORKFLOW_BATCHES = "workflow_batches";
+  @SerializedName(SERIALIZED_NAME_WORKFLOW_BATCHES)
+  @javax.annotation.Nullable
+  private WorkflowMode workflowBatches;
+
+  public static final String SERIALIZED_NAME_WORKFLOW_STATES = "workflow_states";
+  @SerializedName(SERIALIZED_NAME_WORKFLOW_STATES)
+  @javax.annotation.Nullable
+  private WorkflowMode workflowStates;
 
   public static final String SERIALIZED_NAME_MATCH = "match";
   @SerializedName(SERIALIZED_NAME_MATCH)
@@ -157,6 +178,82 @@ public class Line {
   }
 
 
+  public Line visible(@javax.annotation.Nullable Boolean visible) {
+    this.visible = visible;
+    return this;
+  }
+
+  /**
+   * Hidden lines are kept but not shown to users.
+   * @return visible
+   */
+  @javax.annotation.Nullable
+  public Boolean getVisible() {
+    return visible;
+  }
+
+  public void setVisible(@javax.annotation.Nullable Boolean visible) {
+    this.visible = visible;
+  }
+
+
+  public Line workflowRuns(@javax.annotation.Nullable WorkflowMode workflowRuns) {
+    this.workflowRuns = workflowRuns;
+    return this;
+  }
+
+  /**
+   * Get workflowRuns
+   * @return workflowRuns
+   */
+  @javax.annotation.Nullable
+  public WorkflowMode getWorkflowRuns() {
+    return workflowRuns;
+  }
+
+  public void setWorkflowRuns(@javax.annotation.Nullable WorkflowMode workflowRuns) {
+    this.workflowRuns = workflowRuns;
+  }
+
+
+  public Line workflowBatches(@javax.annotation.Nullable WorkflowMode workflowBatches) {
+    this.workflowBatches = workflowBatches;
+    return this;
+  }
+
+  /**
+   * Get workflowBatches
+   * @return workflowBatches
+   */
+  @javax.annotation.Nullable
+  public WorkflowMode getWorkflowBatches() {
+    return workflowBatches;
+  }
+
+  public void setWorkflowBatches(@javax.annotation.Nullable WorkflowMode workflowBatches) {
+    this.workflowBatches = workflowBatches;
+  }
+
+
+  public Line workflowStates(@javax.annotation.Nullable WorkflowMode workflowStates) {
+    this.workflowStates = workflowStates;
+    return this;
+  }
+
+  /**
+   * Get workflowStates
+   * @return workflowStates
+   */
+  @javax.annotation.Nullable
+  public WorkflowMode getWorkflowStates() {
+    return workflowStates;
+  }
+
+  public void setWorkflowStates(@javax.annotation.Nullable WorkflowMode workflowStates) {
+    this.workflowStates = workflowStates;
+  }
+
+
   public Line match(@javax.annotation.Nullable Match match) {
     this.match = match;
     return this;
@@ -190,12 +287,16 @@ public class Line {
         Objects.equals(this.name, line.name) &&
         Objects.equals(this.secondaryName, line.secondaryName) &&
         Objects.equals(this.factory, line.factory) &&
+        Objects.equals(this.visible, line.visible) &&
+        Objects.equals(this.workflowRuns, line.workflowRuns) &&
+        Objects.equals(this.workflowBatches, line.workflowBatches) &&
+        Objects.equals(this.workflowStates, line.workflowStates) &&
         Objects.equals(this.match, line.match);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, secondaryName, factory, match);
+    return Objects.hash(id, name, secondaryName, factory, visible, workflowRuns, workflowBatches, workflowStates, match);
   }
 
   @Override
@@ -206,6 +307,10 @@ public class Line {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    secondaryName: ").append(toIndentedString(secondaryName)).append("\n");
     sb.append("    factory: ").append(toIndentedString(factory)).append("\n");
+    sb.append("    visible: ").append(toIndentedString(visible)).append("\n");
+    sb.append("    workflowRuns: ").append(toIndentedString(workflowRuns)).append("\n");
+    sb.append("    workflowBatches: ").append(toIndentedString(workflowBatches)).append("\n");
+    sb.append("    workflowStates: ").append(toIndentedString(workflowStates)).append("\n");
     sb.append("    match: ").append(toIndentedString(match)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -225,7 +330,7 @@ public class Line {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "secondary_name", "factory", "match"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "secondary_name", "factory", "visible", "workflow_runs", "workflow_batches", "workflow_states", "match"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -264,6 +369,18 @@ public class Line {
       // validate the optional field `factory`
       if (jsonObj.get("factory") != null && !jsonObj.get("factory").isJsonNull()) {
         Factory.validateJsonElement(jsonObj.get("factory"));
+      }
+      // validate the optional field `workflow_runs`
+      if (jsonObj.get("workflow_runs") != null && !jsonObj.get("workflow_runs").isJsonNull()) {
+        WorkflowMode.validateJsonElement(jsonObj.get("workflow_runs"));
+      }
+      // validate the optional field `workflow_batches`
+      if (jsonObj.get("workflow_batches") != null && !jsonObj.get("workflow_batches").isJsonNull()) {
+        WorkflowMode.validateJsonElement(jsonObj.get("workflow_batches"));
+      }
+      // validate the optional field `workflow_states`
+      if (jsonObj.get("workflow_states") != null && !jsonObj.get("workflow_states").isJsonNull()) {
+        WorkflowMode.validateJsonElement(jsonObj.get("workflow_states"));
       }
       // validate the optional field `match`
       if (jsonObj.get("match") != null && !jsonObj.get("match").isJsonNull()) {

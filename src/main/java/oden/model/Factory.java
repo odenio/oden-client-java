@@ -51,7 +51,7 @@ import oden.JSON;
 /**
  * An entity representing a factory.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:01:14.692836160Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:28:36.618967827Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class Factory {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -73,12 +73,29 @@ public class Factory {
   @javax.annotation.Nullable
   private String timezone;
 
+  public static final String SERIALIZED_NAME_ORGANIZATION_ID = "organization_id";
+  @SerializedName(SERIALIZED_NAME_ORGANIZATION_ID)
+  @javax.annotation.Nullable
+  private UUID organizationId;
+
+  public static final String SERIALIZED_NAME_VISIBLE = "visible";
+  @SerializedName(SERIALIZED_NAME_VISIBLE)
+  @javax.annotation.Nullable
+  private Boolean visible;
+
   public static final String SERIALIZED_NAME_MATCH = "match";
   @SerializedName(SERIALIZED_NAME_MATCH)
   @javax.annotation.Nullable
   private Match match = Match.UNIQUE;
 
   public Factory() {
+  }
+
+  public Factory(
+     UUID organizationId
+  ) {
+    this();
+    this.organizationId = organizationId;
   }
 
   public Factory id(@javax.annotation.Nullable UUID id) {
@@ -157,6 +174,36 @@ public class Factory {
   }
 
 
+  /**
+   * Get organizationId
+   * @return organizationId
+   */
+  @javax.annotation.Nullable
+  public UUID getOrganizationId() {
+    return organizationId;
+  }
+
+
+
+  public Factory visible(@javax.annotation.Nullable Boolean visible) {
+    this.visible = visible;
+    return this;
+  }
+
+  /**
+   * Hidden factories are kept but not shown to users.
+   * @return visible
+   */
+  @javax.annotation.Nullable
+  public Boolean getVisible() {
+    return visible;
+  }
+
+  public void setVisible(@javax.annotation.Nullable Boolean visible) {
+    this.visible = visible;
+  }
+
+
   public Factory match(@javax.annotation.Nullable Match match) {
     this.match = match;
     return this;
@@ -190,6 +237,8 @@ public class Factory {
         Objects.equals(this.name, factory.name) &&
         Objects.equals(this.secondaryName, factory.secondaryName) &&
         Objects.equals(this.timezone, factory.timezone) &&
+        Objects.equals(this.organizationId, factory.organizationId) &&
+        Objects.equals(this.visible, factory.visible) &&
         Objects.equals(this.match, factory.match);
   }
 
@@ -199,7 +248,7 @@ public class Factory {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, secondaryName, timezone, match);
+    return Objects.hash(id, name, secondaryName, timezone, organizationId, visible, match);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -217,6 +266,8 @@ public class Factory {
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    secondaryName: ").append(toIndentedString(secondaryName)).append("\n");
     sb.append("    timezone: ").append(toIndentedString(timezone)).append("\n");
+    sb.append("    organizationId: ").append(toIndentedString(organizationId)).append("\n");
+    sb.append("    visible: ").append(toIndentedString(visible)).append("\n");
     sb.append("    match: ").append(toIndentedString(match)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -236,7 +287,7 @@ public class Factory {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "secondary_name", "timezone", "match"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "secondary_name", "timezone", "organization_id", "visible", "match"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -274,6 +325,9 @@ public class Factory {
       }
       if ((jsonObj.get("timezone") != null && !jsonObj.get("timezone").isJsonNull()) && !jsonObj.get("timezone").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `timezone` to be a primitive type in the JSON string but got `%s`", jsonObj.get("timezone").toString()));
+      }
+      if ((jsonObj.get("organization_id") != null && !jsonObj.get("organization_id").isJsonNull()) && !jsonObj.get("organization_id").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `organization_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("organization_id").toString()));
       }
       // validate the optional field `match`
       if (jsonObj.get("match") != null && !jsonObj.get("match").isJsonNull()) {

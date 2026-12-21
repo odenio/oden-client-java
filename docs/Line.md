@@ -12,6 +12,10 @@ An entity representing a single line of production.
 |**name** | **String** |  |  [optional] |
 |**secondaryName** | **String** |  |  [optional] |
 |**factory** | [**Factory**](Factory.md) |  |  [optional] |
+|**visible** | **Boolean** | Hidden lines are kept but not shown to users. |  [optional] |
+|**workflowRuns** | **WorkflowMode** |  |  [optional] |
+|**workflowBatches** | **WorkflowMode** |  |  [optional] |
+|**workflowStates** | **WorkflowMode** |  |  [optional] |
 |**match** | **Match** |  |  [optional] |
 
 

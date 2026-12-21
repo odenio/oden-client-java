@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-21T18:01:14.692836160Z[Etc/UTC]
+  - Build date: 2026-12-21T18:28:36.618967827Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -228,8 +228,14 @@ Class | Method | HTTP request | Description
 *IntervalsApi* | [**setInterval**](docs/IntervalsApi.md#setInterval) | **POST** /v2/interval/set | Create or update an interval
 *IntervalsApi* | [**setIntervalType**](docs/IntervalsApi.md#setIntervalType) | **POST** /v2/interval_type/set | Create or update a custom interval type
 *IntervalsApi* | [**updateInterval**](docs/IntervalsApi.md#updateInterval) | **POST** /v2/interval/update | Update an interval
+*MachineGroupsApi* | [**searchDevices**](docs/MachineGroupsApi.md#searchDevices) | **POST** /v2/device/search | Search devices
 *MachineGroupsApi* | [**searchFactories**](docs/MachineGroupsApi.md#searchFactories) | **POST** /v2/factory/search | Search factories
 *MachineGroupsApi* | [**searchLines**](docs/MachineGroupsApi.md#searchLines) | **POST** /v2/line/search | Search production lines
+*MachineGroupsApi* | [**searchMachines**](docs/MachineGroupsApi.md#searchMachines) | **POST** /v2/machine/search | List the machines on a line
+*MachineGroupsApi* | [**setDevice**](docs/MachineGroupsApi.md#setDevice) | **POST** /v2/device/set | Create or update a device
+*MachineGroupsApi* | [**setFactory**](docs/MachineGroupsApi.md#setFactory) | **POST** /v2/factory/set | Create or update a factory
+*MachineGroupsApi* | [**setLine**](docs/MachineGroupsApi.md#setLine) | **POST** /v2/line/set | Create or update a production line
+*MachineGroupsApi* | [**setMachine**](docs/MachineGroupsApi.md#setMachine) | **POST** /v2/machine/set | Create or update a machine on a line
 *MaintenanceWorkOrdersApi* | [**deleteMaintenanceWorkOrder**](docs/MaintenanceWorkOrdersApi.md#deleteMaintenanceWorkOrder) | **POST** /v2/maintenance_work_order/delete | Delete a maintenance work order
 *MaintenanceWorkOrdersApi* | [**searchMaintenanceWorkOrders**](docs/MaintenanceWorkOrdersApi.md#searchMaintenanceWorkOrders) | **POST** /v2/maintenance_work_order/search | Search maintenance work orders
 *MaintenanceWorkOrdersApi* | [**setMaintenanceWorkOrder**](docs/MaintenanceWorkOrdersApi.md#setMaintenanceWorkOrder) | **POST** /v2/maintenance_work_order/set | Create or update a maintenance work order
@@ -287,6 +293,7 @@ Class | Method | HTTP request | Description
  - [DashboardExecuteResultRange](docs/DashboardExecuteResultRange.md)
  - [DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
+ - [Device](docs/Device.md)
  - [Factory](docs/Factory.md)
  - [GenericError](docs/GenericError.md)
  - [Interval](docs/Interval.md)
@@ -297,6 +304,7 @@ Class | Method | HTTP request | Description
  - [IntervalType](docs/IntervalType.md)
  - [IntervalTypeSet](docs/IntervalTypeSet.md)
  - [Line](docs/Line.md)
+ - [Machine](docs/Machine.md)
  - [MaintenanceWorkOrder](docs/MaintenanceWorkOrder.md)
  - [Match](docs/Match.md)
  - [Metric](docs/Metric.md)
@@ -314,13 +322,19 @@ Class | Method | HTTP request | Description
  - [RunMetadata](docs/RunMetadata.md)
  - [ScrapYieldData](docs/ScrapYieldData.md)
  - [ScrapYieldSchema](docs/ScrapYieldSchema.md)
+ - [SearchDevicesRequest](docs/SearchDevicesRequest.md)
  - [SearchLines400Response](docs/SearchLines400Response.md)
  - [SearchLines409Response](docs/SearchLines409Response.md)
  - [SearchLines500Response](docs/SearchLines500Response.md)
+ - [SearchMachinesRequest](docs/SearchMachinesRequest.md)
  - [SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
  - [SearchMetricsRequest](docs/SearchMetricsRequest.md)
  - [SearchMetricsRequestMachine](docs/SearchMetricsRequestMachine.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
+ - [SetDeviceRequest](docs/SetDeviceRequest.md)
+ - [SetFactoryRequest](docs/SetFactoryRequest.md)
+ - [SetLineRequest](docs/SetLineRequest.md)
+ - [SetMachineRequest](docs/SetMachineRequest.md)
  - [SetMetricGroupLabelsRequest](docs/SetMetricGroupLabelsRequest.md)
  - [SetMetricGroupMappingsRequest](docs/SetMetricGroupMappingsRequest.md)
  - [SetMetricGroupRequest](docs/SetMetricGroupRequest.md)
@@ -339,6 +353,7 @@ Class | Method | HTTP request | Description
  - [StateReasonSet](docs/StateReasonSet.md)
  - [Target](docs/Target.md)
  - [Unit](docs/Unit.md)
+ - [WorkflowMode](docs/WorkflowMode.md)
 
 
 <a id="documentation-for-authorization"></a>

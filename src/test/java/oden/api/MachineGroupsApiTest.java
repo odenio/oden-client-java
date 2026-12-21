@@ -14,12 +14,20 @@
 package oden.api;
 
 import oden.ApiException;
+import oden.model.Device;
 import oden.model.Factory;
 import oden.model.GenericError;
 import oden.model.Line;
+import oden.model.Machine;
+import oden.model.SearchDevicesRequest;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines409Response;
 import oden.model.SearchLines500Response;
+import oden.model.SearchMachinesRequest;
+import oden.model.SetDeviceRequest;
+import oden.model.SetFactoryRequest;
+import oden.model.SetLineRequest;
+import oden.model.SetMachineRequest;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -35,6 +43,20 @@ import java.util.Map;
 public class MachineGroupsApiTest {
 
     private final MachineGroupsApi api = new MachineGroupsApi();
+
+    /**
+     * Search devices
+     *
+     * Returns devices (the data sources machines read tags from) in your organization. Filter by &#x60;id&#x60;, by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;), or by &#x60;display_name&#x60;; omit all to list every device you can read. Devices in factories you cannot read are left out of an unfiltered listing. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void searchDevicesTest() throws ApiException {
+        SearchDevicesRequest searchDevicesRequest = null;
+        List<Device> response = api.searchDevices(searchDevicesRequest);
+        // TODO: test validations
+    }
 
     /**
      * Search factories
@@ -61,6 +83,76 @@ public class MachineGroupsApiTest {
     public void searchLinesTest() throws ApiException {
         Line line = null;
         List<Line> response = api.searchLines(line);
+        // TODO: test validations
+    }
+
+    /**
+     * List the machines on a line
+     *
+     * Returns the machines on &#x60;line&#x60; (required; by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;), each with the device it reads from. Filter by machine &#x60;id&#x60; or &#x60;name&#x60;; omit both to list all. Requires read access to the line. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void searchMachinesTest() throws ApiException {
+        SearchMachinesRequest searchMachinesRequest = null;
+        List<Machine> response = api.searchMachines(searchMachinesRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Create or update a device
+     *
+     * Requires an Oden admin token. Writes the device record and its configuration file; it does not provision cloud resources.  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) and &#x60;display_name&#x60; are required. &#x60;customer_slug&#x60; and &#x60;site_slug&#x60; default to the organization and factory names. A device with the same &#x60;display_name&#x60; already in the factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): omitted, empty or zero fields keep their current value, so &#x60;edge_address&#x60;, &#x60;port&#x60; and &#x60;batch_size&#x60; cannot be cleared. A device never changes factory (&#x60;factory&#x60;, if sent, must be its current factory) and its slugs cannot be changed. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setDeviceTest() throws ApiException {
+        SetDeviceRequest setDeviceRequest = null;
+        Device response = api.setDevice(setDeviceRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Create or update a factory
+     *
+     * **Create** (no &#x60;id&#x60;): requires an Oden admin token. &#x60;name&#x60; and &#x60;timezone&#x60; (an IANA zone such as &#x60;America/New_York&#x60;) are required; &#x60;visible&#x60; defaults to true. The factory is created in your organization, or in &#x60;organization_id&#x60; when given. A factory with the same &#x60;name&#x60; already in that organization is a 409 naming the existing id, so a retried create never makes a duplicate.  **Update** (with &#x60;id&#x60;): requires an organization admin of the factory&#39;s organization (or an Oden admin) with write access to the factory. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. A factory never changes organization: &#x60;organization_id&#x60;, if sent on update, must equal the factory&#39;s current organization.  Set &#x60;visible: false&#x60; to hide a factory instead of deleting it. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setFactoryTest() throws ApiException {
+        SetFactoryRequest setFactoryRequest = null;
+        Factory response = api.setFactory(setFactoryRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Create or update a production line
+     *
+     * Requires an organization admin token (or an Oden admin).  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;factory&#x60; (by &#x60;id&#x60;, or by &#x60;name&#x60; within your organization) are required. The factory must belong to your organization and you need write access to it. &#x60;visible&#x60; defaults to true and each workflow (&#x60;workflow_runs&#x60;, &#x60;workflow_batches&#x60;, &#x60;workflow_states&#x60;) defaults to &#x60;off&#x60;. A line with the same &#x60;name&#x60; already in that factory is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): you need write access to the line. Fields you omit keep their current value; send &#x60;secondary_name: \&quot;\&quot;&#x60; to clear it. Sending a different &#x60;factory&#x60; moves the line, which is only allowed to another factory of the same organization; a line never changes organization.  Workflows: &#x60;auto&#x60; lets Oden&#39;s workflows create the intervals, &#x60;manual&#x60; means they are entered by hand or through the API, &#x60;off&#x60; disables them. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setLineTest() throws ApiException {
+        SetLineRequest setLineRequest = null;
+        Line response = api.setLine(setLineRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Create or update a machine on a line
+     *
+     * Requires an organization admin token (or an Oden admin) and write access to &#x60;line&#x60;, which is required (by &#x60;id&#x60;, or by &#x60;name&#x60; and &#x60;factory&#x60;).  &#x60;device&#x60; (by &#x60;id&#x60;, or by &#x60;display_name&#x60; within the line&#39;s factory) is the device the machine reads from; it must be in the same factory as the line.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;device&#x60; are required. A machine with the same &#x60;name&#x60; already on the line is a 409 naming the existing id.  **Update** (with &#x60;id&#x60;): the machine must belong to the same organization as &#x60;line&#x60;. Omitted &#x60;name&#x60; and &#x60;device&#x60; keep their current value. If &#x60;line&#x60; differs from the machine&#39;s current line the machine moves there, which also needs write access to the current line. Switching to a device with a different tag schema is refused. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setMachineTest() throws ApiException {
+        SetMachineRequest setMachineRequest = null;
+        Machine response = api.setMachine(setMachineRequest);
         // TODO: test validations
     }
 
