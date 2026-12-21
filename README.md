@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-21T20:42:26.831263463Z[Etc/UTC]
+  - Build date: 2026-12-21T23:05:48.479559256Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -276,10 +276,13 @@ Class | Method | HTTP request | Description
 *ScrapYieldDataApi* | [**deleteScrapYield**](docs/ScrapYieldDataApi.md#deleteScrapYield) | **POST** /v2/scrap_yield/delete | Delete a scrap/yield record
 *ScrapYieldDataApi* | [**searchScrapYield**](docs/ScrapYieldDataApi.md#searchScrapYield) | **POST** /v2/scrap_yield/search | Search scrap/yield records
 *ScrapYieldDataApi* | [**setScrapYield**](docs/ScrapYieldDataApi.md#setScrapYield) | **POST** /v2/scrap_yield/set | Create or update a scrap/yield record
+*StatesApi* | [**deleteStateCategory**](docs/StatesApi.md#deleteStateCategory) | **POST** /v2/state_category/delete | Delete a state category
+*StatesApi* | [**deleteStateReasons**](docs/StatesApi.md#deleteStateReasons) | **POST** /v2/state_reason/delete | Remove a state reason from one or more lines
 *StatesApi* | [**searchStateCategories**](docs/StatesApi.md#searchStateCategories) | **POST** /v2/state_category/search | Search state categories
 *StatesApi* | [**searchStateReasons**](docs/StatesApi.md#searchStateReasons) | **POST** /v2/state_reason/search | Search state reasons on one or more lines
 *StatesApi* | [**setStateCategory**](docs/StatesApi.md#setStateCategory) | **POST** /v2/state_category/set | Create or update a state category
 *StatesApi* | [**setStateReasons**](docs/StatesApi.md#setStateReasons) | **POST** /v2/state_reason/set | Create a state reason on one or more lines
+*StatesApi* | [**updateStateReasons**](docs/StatesApi.md#updateStateReasons) | **POST** /v2/state_reason/update | Rename, activate or deactivate a state reason on one or more lines
 *TargetsApi* | [**bulkSetTargets**](docs/TargetsApi.md#bulkSetTargets) | **POST** /v2/targets/set | Create or update many metric targets at once
 *TargetsApi* | [**deleteTarget**](docs/TargetsApi.md#deleteTarget) | **POST** /v2/target/delete | Delete a metric target
 *TargetsApi* | [**searchTargets**](docs/TargetsApi.md#searchTargets) | **POST** /v2/target/search | Search metric targets
@@ -315,6 +318,7 @@ Class | Method | HTTP request | Description
  - [DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [DeleteMetricIntervalTypeMappingRequest](docs/DeleteMetricIntervalTypeMappingRequest.md)
  - [DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
+ - [DeleteStateReasonsRequest](docs/DeleteStateReasonsRequest.md)
  - [Device](docs/Device.md)
  - [Factory](docs/Factory.md)
  - [GenericError](docs/GenericError.md)
@@ -392,6 +396,7 @@ Class | Method | HTTP request | Description
  - [StateReasonSet](docs/StateReasonSet.md)
  - [Target](docs/Target.md)
  - [Unit](docs/Unit.md)
+ - [UpdateStateReasonsRequest](docs/UpdateStateReasonsRequest.md)
  - [WindowedMetric](docs/WindowedMetric.md)
  - [WindowedMetricSourceMetricsInner](docs/WindowedMetricSourceMetricsInner.md)
  - [WindowedMetricTemplateFunction](docs/WindowedMetricTemplateFunction.md)

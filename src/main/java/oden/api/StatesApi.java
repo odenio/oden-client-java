@@ -27,15 +27,18 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import oden.model.DeleteStateReasonsRequest;
 import oden.model.GenericError;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines500Response;
+import oden.model.StateCategory;
 import oden.model.StateCategoryDetail;
 import oden.model.StateCategorySearch;
 import oden.model.StateCategorySet;
 import oden.model.StateReasonDetail;
 import oden.model.StateReasonSearch;
 import oden.model.StateReasonSet;
+import oden.model.UpdateStateReasonsRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -80,6 +83,304 @@ public class StatesApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for deleteStateCategory
+     * @param stateCategory  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The deleted state category. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteStateCategoryCall(@javax.annotation.Nonnull StateCategory stateCategory, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = stateCategory;
+
+        // create path and map variables
+        String localVarPath = "/v2/state_category/delete";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteStateCategoryValidateBeforeCall(@javax.annotation.Nonnull StateCategory stateCategory, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'stateCategory' is set
+        if (stateCategory == null) {
+            throw new ApiException("Missing the required parameter 'stateCategory' when calling deleteStateCategory(Async)");
+        }
+
+        return deleteStateCategoryCall(stateCategory, _callback);
+
+    }
+
+    /**
+     * Delete a state category
+     * Permanently deletes one of your organization&#39;s own state categories, named by &#x60;id&#x60; or by &#x60;name&#x60;. Oden&#39;s built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with &#x60;delete_state_reasons&#x60;), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with &#x60;set_state_category&#x60; and &#x60;active: false&#x60;, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+     * @param stateCategory  (required)
+     * @return StateCategoryDetail
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The deleted state category. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public StateCategoryDetail deleteStateCategory(@javax.annotation.Nonnull StateCategory stateCategory) throws ApiException {
+        ApiResponse<StateCategoryDetail> localVarResp = deleteStateCategoryWithHttpInfo(stateCategory);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Delete a state category
+     * Permanently deletes one of your organization&#39;s own state categories, named by &#x60;id&#x60; or by &#x60;name&#x60;. Oden&#39;s built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with &#x60;delete_state_reasons&#x60;), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with &#x60;set_state_category&#x60; and &#x60;active: false&#x60;, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+     * @param stateCategory  (required)
+     * @return ApiResponse&lt;StateCategoryDetail&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The deleted state category. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<StateCategoryDetail> deleteStateCategoryWithHttpInfo(@javax.annotation.Nonnull StateCategory stateCategory) throws ApiException {
+        okhttp3.Call localVarCall = deleteStateCategoryValidateBeforeCall(stateCategory, null);
+        Type localVarReturnType = new TypeToken<StateCategoryDetail>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Delete a state category (asynchronously)
+     * Permanently deletes one of your organization&#39;s own state categories, named by &#x60;id&#x60; or by &#x60;name&#x60;. Oden&#39;s built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with &#x60;delete_state_reasons&#x60;), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with &#x60;set_state_category&#x60; and &#x60;active: false&#x60;, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+     * @param stateCategory  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The deleted state category. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteStateCategoryAsync(@javax.annotation.Nonnull StateCategory stateCategory, final ApiCallback<StateCategoryDetail> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteStateCategoryValidateBeforeCall(stateCategory, _callback);
+        Type localVarReturnType = new TypeToken<StateCategoryDetail>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for deleteStateReasons
+     * @param deleteStateReasonsRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state reasons that were removed. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteStateReasonsCall(@javax.annotation.Nonnull DeleteStateReasonsRequest deleteStateReasonsRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = deleteStateReasonsRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/state_reason/delete";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteStateReasonsValidateBeforeCall(@javax.annotation.Nonnull DeleteStateReasonsRequest deleteStateReasonsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'deleteStateReasonsRequest' is set
+        if (deleteStateReasonsRequest == null) {
+            throw new ApiException("Missing the required parameter 'deleteStateReasonsRequest' when calling deleteStateReasons(Async)");
+        }
+
+        return deleteStateReasonsCall(deleteStateReasonsRequest, _callback);
+
+    }
+
+    /**
+     * Remove a state reason from one or more lines
+     * Removes the reason &#x60;name&#x60; under &#x60;category&#x60; from every line in &#x60;lines&#x60;. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use &#x60;update_state_reasons&#x60; with &#x60;active: false&#x60; instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+     * @param deleteStateReasonsRequest  (required)
+     * @return List&lt;StateReasonDetail&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state reasons that were removed. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public List<StateReasonDetail> deleteStateReasons(@javax.annotation.Nonnull DeleteStateReasonsRequest deleteStateReasonsRequest) throws ApiException {
+        ApiResponse<List<StateReasonDetail>> localVarResp = deleteStateReasonsWithHttpInfo(deleteStateReasonsRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Remove a state reason from one or more lines
+     * Removes the reason &#x60;name&#x60; under &#x60;category&#x60; from every line in &#x60;lines&#x60;. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use &#x60;update_state_reasons&#x60; with &#x60;active: false&#x60; instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+     * @param deleteStateReasonsRequest  (required)
+     * @return ApiResponse&lt;List&lt;StateReasonDetail&gt;&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state reasons that were removed. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<List<StateReasonDetail>> deleteStateReasonsWithHttpInfo(@javax.annotation.Nonnull DeleteStateReasonsRequest deleteStateReasonsRequest) throws ApiException {
+        okhttp3.Call localVarCall = deleteStateReasonsValidateBeforeCall(deleteStateReasonsRequest, null);
+        Type localVarReturnType = new TypeToken<List<StateReasonDetail>>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Remove a state reason from one or more lines (asynchronously)
+     * Removes the reason &#x60;name&#x60; under &#x60;category&#x60; from every line in &#x60;lines&#x60;. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use &#x60;update_state_reasons&#x60; with &#x60;active: false&#x60; instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+     * @param deleteStateReasonsRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state reasons that were removed. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteStateReasonsAsync(@javax.annotation.Nonnull DeleteStateReasonsRequest deleteStateReasonsRequest, final ApiCallback<List<StateReasonDetail>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteStateReasonsValidateBeforeCall(deleteStateReasonsRequest, _callback);
+        Type localVarReturnType = new TypeToken<List<StateReasonDetail>>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for searchStateCategories
      * @param stateCategorySearch  (required)
@@ -598,7 +899,7 @@ public class StatesApi {
 
     /**
      * Create a state reason on one or more lines
-     * Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token. 
+     * Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token and write access to every line. 
      * @param stateReasonSet  (required)
      * @return List&lt;StateReasonDetail&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -622,7 +923,7 @@ public class StatesApi {
 
     /**
      * Create a state reason on one or more lines
-     * Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token. 
+     * Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token and write access to every line. 
      * @param stateReasonSet  (required)
      * @return ApiResponse&lt;List&lt;StateReasonDetail&gt;&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -647,7 +948,7 @@ public class StatesApi {
 
     /**
      * Create a state reason on one or more lines (asynchronously)
-     * Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token. 
+     * Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token and write access to every line. 
      * @param stateReasonSet  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -668,6 +969,157 @@ public class StatesApi {
     public okhttp3.Call setStateReasonsAsync(@javax.annotation.Nonnull StateReasonSet stateReasonSet, final ApiCallback<List<StateReasonDetail>> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = setStateReasonsValidateBeforeCall(stateReasonSet, _callback);
+        Type localVarReturnType = new TypeToken<List<StateReasonDetail>>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for updateStateReasons
+     * @param updateStateReasonsRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state reason on each requested line after the update. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updateStateReasonsCall(@javax.annotation.Nonnull UpdateStateReasonsRequest updateStateReasonsRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateStateReasonsRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/state_reason/update";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateStateReasonsValidateBeforeCall(@javax.annotation.Nonnull UpdateStateReasonsRequest updateStateReasonsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'updateStateReasonsRequest' is set
+        if (updateStateReasonsRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateStateReasonsRequest' when calling updateStateReasons(Async)");
+        }
+
+        return updateStateReasonsCall(updateStateReasonsRequest, _callback);
+
+    }
+
+    /**
+     * Rename, activate or deactivate a state reason on one or more lines
+     * Changes the existing reason &#x60;name&#x60; under &#x60;category&#x60; on every line in &#x60;lines&#x60;: &#x60;new_name&#x60; renames it, and &#x60;active&#x60; activates (&#x60;true&#x60;) or deactivates (&#x60;false&#x60;) it. Give at least one of the two; fields you omit keep each line&#39;s current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with &#x60;set_state_reasons&#x60;); a line without it is a 404 and nothing is changed. A line that already has a reason called &#x60;new_name&#x60; under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries &#x60;new_name&#x60; (and no longer &#x60;name&#x60;) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+     * @param updateStateReasonsRequest  (required)
+     * @return List&lt;StateReasonDetail&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state reason on each requested line after the update. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public List<StateReasonDetail> updateStateReasons(@javax.annotation.Nonnull UpdateStateReasonsRequest updateStateReasonsRequest) throws ApiException {
+        ApiResponse<List<StateReasonDetail>> localVarResp = updateStateReasonsWithHttpInfo(updateStateReasonsRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Rename, activate or deactivate a state reason on one or more lines
+     * Changes the existing reason &#x60;name&#x60; under &#x60;category&#x60; on every line in &#x60;lines&#x60;: &#x60;new_name&#x60; renames it, and &#x60;active&#x60; activates (&#x60;true&#x60;) or deactivates (&#x60;false&#x60;) it. Give at least one of the two; fields you omit keep each line&#39;s current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with &#x60;set_state_reasons&#x60;); a line without it is a 404 and nothing is changed. A line that already has a reason called &#x60;new_name&#x60; under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries &#x60;new_name&#x60; (and no longer &#x60;name&#x60;) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+     * @param updateStateReasonsRequest  (required)
+     * @return ApiResponse&lt;List&lt;StateReasonDetail&gt;&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state reason on each requested line after the update. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<List<StateReasonDetail>> updateStateReasonsWithHttpInfo(@javax.annotation.Nonnull UpdateStateReasonsRequest updateStateReasonsRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateStateReasonsValidateBeforeCall(updateStateReasonsRequest, null);
+        Type localVarReturnType = new TypeToken<List<StateReasonDetail>>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Rename, activate or deactivate a state reason on one or more lines (asynchronously)
+     * Changes the existing reason &#x60;name&#x60; under &#x60;category&#x60; on every line in &#x60;lines&#x60;: &#x60;new_name&#x60; renames it, and &#x60;active&#x60; activates (&#x60;true&#x60;) or deactivates (&#x60;false&#x60;) it. Give at least one of the two; fields you omit keep each line&#39;s current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with &#x60;set_state_reasons&#x60;); a line without it is a 404 and nothing is changed. A line that already has a reason called &#x60;new_name&#x60; under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries &#x60;new_name&#x60; (and no longer &#x60;name&#x60;) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+     * @param updateStateReasonsRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The state reason on each requested line after the update. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updateStateReasonsAsync(@javax.annotation.Nonnull UpdateStateReasonsRequest updateStateReasonsRequest, final ApiCallback<List<StateReasonDetail>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateStateReasonsValidateBeforeCall(updateStateReasonsRequest, _callback);
         Type localVarReturnType = new TypeToken<List<StateReasonDetail>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

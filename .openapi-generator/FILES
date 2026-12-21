@@ -31,6 +31,7 @@ docs/DeleteCalculatedMetricRequest.md
 docs/DeleteMetricGroupRequest.md
 docs/DeleteMetricIntervalTypeMappingRequest.md
 docs/DeleteMetricsRequest.md
+docs/DeleteStateReasonsRequest.md
 docs/Device.md
 docs/Factory.md
 docs/GenericError.md
@@ -122,6 +123,7 @@ docs/StatesApi.md
 docs/Target.md
 docs/TargetsApi.md
 docs/Unit.md
+docs/UpdateStateReasonsRequest.md
 docs/WindowedMetric.md
 docs/WindowedMetricSourceMetricsInner.md
 docs/WindowedMetricTemplateFunction.md
@@ -194,6 +196,7 @@ src/main/java/oden/model/DeleteCalculatedMetricRequest.java
 src/main/java/oden/model/DeleteMetricGroupRequest.java
 src/main/java/oden/model/DeleteMetricIntervalTypeMappingRequest.java
 src/main/java/oden/model/DeleteMetricsRequest.java
+src/main/java/oden/model/DeleteStateReasonsRequest.java
 src/main/java/oden/model/Device.java
 src/main/java/oden/model/Factory.java
 src/main/java/oden/model/GenericError.java
@@ -271,6 +274,7 @@ src/main/java/oden/model/StateReasonSearch.java
 src/main/java/oden/model/StateReasonSet.java
 src/main/java/oden/model/Target.java
 src/main/java/oden/model/Unit.java
+src/main/java/oden/model/UpdateStateReasonsRequest.java
 src/main/java/oden/model/WindowedMetric.java
 src/main/java/oden/model/WindowedMetricSourceMetricsInner.java
 src/main/java/oden/model/WindowedMetricTemplateFunction.java
@@ -315,6 +319,7 @@ src/test/java/oden/model/DeleteCalculatedMetricRequestTest.java
 src/test/java/oden/model/DeleteMetricGroupRequestTest.java
 src/test/java/oden/model/DeleteMetricIntervalTypeMappingRequestTest.java
 src/test/java/oden/model/DeleteMetricsRequestTest.java
+src/test/java/oden/model/DeleteStateReasonsRequestTest.java
 src/test/java/oden/model/DeviceTest.java
 src/test/java/oden/model/FactoryTest.java
 src/test/java/oden/model/GenericErrorTest.java
@@ -392,6 +397,7 @@ src/test/java/oden/model/StateReasonSetTest.java
 src/test/java/oden/model/StateReasonTest.java
 src/test/java/oden/model/TargetTest.java
 src/test/java/oden/model/UnitTest.java
+src/test/java/oden/model/UpdateStateReasonsRequestTest.java
 src/test/java/oden/model/WindowedMetricSourceMetricsInnerTest.java
 src/test/java/oden/model/WindowedMetricTemplateFunctionTest.java
 src/test/java/oden/model/WindowedMetricTest.java

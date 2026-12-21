@@ -52,7 +52,7 @@ import oden.JSON;
 /**
  * Raw metrics on &#x60;line&#x60; to delete, by id.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:42:26.831263463Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:05:48.479559256Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class DeleteMetricsRequest {
   public static final String SERIALIZED_NAME_LINE = "line";
   @SerializedName(SERIALIZED_NAME_LINE)

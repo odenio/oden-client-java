@@ -51,7 +51,7 @@ import oden.JSON;
 /**
  * An entity representing a product/line mapping. Mappings are simple 1:1 relationships, and as such cannot be modified, only created (&#x60;product_mapping/set&#x60;) or removed (&#x60;product_mapping/delete&#x60;). 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:42:26.831263463Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:05:48.479559256Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class ProductMapping {
   public static final String SERIALIZED_NAME_PRODUCT = "product";
   @SerializedName(SERIALIZED_NAME_PRODUCT)

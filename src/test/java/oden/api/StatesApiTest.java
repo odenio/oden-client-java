@@ -14,15 +14,18 @@
 package oden.api;
 
 import oden.ApiException;
+import oden.model.DeleteStateReasonsRequest;
 import oden.model.GenericError;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines500Response;
+import oden.model.StateCategory;
 import oden.model.StateCategoryDetail;
 import oden.model.StateCategorySearch;
 import oden.model.StateCategorySet;
 import oden.model.StateReasonDetail;
 import oden.model.StateReasonSearch;
 import oden.model.StateReasonSet;
+import oden.model.UpdateStateReasonsRequest;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -38,6 +41,34 @@ import java.util.Map;
 public class StatesApiTest {
 
     private final StatesApi api = new StatesApi();
+
+    /**
+     * Delete a state category
+     *
+     * Permanently deletes one of your organization&#39;s own state categories, named by &#x60;id&#x60; or by &#x60;name&#x60;. Oden&#39;s built-in categories cannot be deleted (400), and a category of another organization is reported as not found.  Only a category that nothing refers to can be deleted. A category that has ever had state reasons (including ones since removed with &#x60;delete_state_reasons&#x60;), labeled states, or state duration thresholds is kept, and the call returns 409; deactivate it instead with &#x60;set_state_category&#x60; and &#x60;active: false&#x60;, which hides it from operators without losing history. Reasons are never deleted as a side effect.  Deleting is not repeatable: once the category is gone, a second call returns 404. Returns the deleted category.  Requires an organization admin token. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteStateCategoryTest() throws ApiException {
+        StateCategory stateCategory = null;
+        StateCategoryDetail response = api.deleteStateCategory(stateCategory);
+        // TODO: test validations
+    }
+
+    /**
+     * Remove a state reason from one or more lines
+     *
+     * Removes the reason &#x60;name&#x60; under &#x60;category&#x60; from every line in &#x60;lines&#x60;. States already labeled with it keep their label; the reason is just no longer defined on the line. To hide a reason while keeping it, use &#x60;update_state_reasons&#x60; with &#x60;active: false&#x60; instead.  Lines that do not have the reason are skipped, so calling this again is a no-op. Returns the reasons that were removed, in request order (empty when there was nothing to remove).  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are removed.  Requires an organization admin token and write access to every line. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteStateReasonsTest() throws ApiException {
+        DeleteStateReasonsRequest deleteStateReasonsRequest = null;
+        List<StateReasonDetail> response = api.deleteStateReasons(deleteStateReasonsRequest);
+        // TODO: test validations
+    }
 
     /**
      * Search state categories
@@ -84,7 +115,7 @@ public class StatesApiTest {
     /**
      * Create a state reason on one or more lines
      *
-     * Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token. 
+     * Ensures the reason &#x60;name&#x60; exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;. Lines that already have it are returned as they are; the rest are created in one transaction. The response has one entry per line, in request order, so calling this again is a no-op.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60; and must be one of your organization&#39;s own categories; Oden&#39;s built-in categories are read-only. &#x60;active&#x60; defaults to true and also re-activates an existing inactive reason (or deactivates with &#x60;false&#x60;).  Requires an organization admin token and write access to every line. 
      *
      * @throws ApiException if the Api call fails
      */
@@ -92,6 +123,20 @@ public class StatesApiTest {
     public void setStateReasonsTest() throws ApiException {
         StateReasonSet stateReasonSet = null;
         List<StateReasonDetail> response = api.setStateReasons(stateReasonSet);
+        // TODO: test validations
+    }
+
+    /**
+     * Rename, activate or deactivate a state reason on one or more lines
+     *
+     * Changes the existing reason &#x60;name&#x60; under &#x60;category&#x60; on every line in &#x60;lines&#x60;: &#x60;new_name&#x60; renames it, and &#x60;active&#x60; activates (&#x60;true&#x60;) or deactivates (&#x60;false&#x60;) it. Give at least one of the two; fields you omit keep each line&#39;s current value. Deactivated reasons stay on the line and in history but are no longer offered to operators.  Every line must already have the reason (create it with &#x60;set_state_reasons&#x60;); a line without it is a 404 and nothing is changed. A line that already has a reason called &#x60;new_name&#x60; under the category, besides the one being renamed, is a 409.  Calling this again is a no-op: a line whose reason already carries &#x60;new_name&#x60; (and no longer &#x60;name&#x60;) counts as renamed, and lines already in the requested state are returned unchanged. The response has one entry per line, in request order. Lines are updated one at a time, so if the call fails part way, call it again to finish.  &#x60;category&#x60; may be given by &#x60;id&#x60; or &#x60;name&#x60;, and may be one of Oden&#39;s built-in categories; only reasons on your own lines are changed.  Requires an organization admin token and write access to every line. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void updateStateReasonsTest() throws ApiException {
+        UpdateStateReasonsRequest updateStateReasonsRequest = null;
+        List<StateReasonDetail> response = api.updateStateReasons(updateStateReasonsRequest);
         // TODO: test validations
     }
 
