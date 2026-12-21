@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-21T20:21:31.386220054Z[Etc/UTC]
+  - Build date: 2026-12-21T20:42:26.831263463Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -257,6 +257,9 @@ Class | Method | HTTP request | Description
 *MetricsApi* | [**searchMetrics**](docs/MetricsApi.md#searchMetrics) | **POST** /v2/metrics/search | Search metrics on a line
 *MetricsApi* | [**setMetrics**](docs/MetricsApi.md#setMetrics) | **POST** /v2/metrics/set | Create or update raw metrics on a line
 *OqlApi* | [**runOqlQuery**](docs/OqlApi.md#runOqlQuery) | **POST** /v2/oql/query | Run an OQL query
+*ProcessAiApi* | [**getProcessAiConfig**](docs/ProcessAiApi.md#getProcessAiConfig) | **POST** /v2/process_ai_config/search | Get the Process AI config for a line
+*ProcessAiApi* | [**searchProcessAiConfigRevisions**](docs/ProcessAiApi.md#searchProcessAiConfigRevisions) | **POST** /v2/process_ai_config_revisions/search | List revisions of a line&#39;s Process AI config
+*ProcessAiApi* | [**setProcessAiConfig**](docs/ProcessAiApi.md#setProcessAiConfig) | **POST** /v2/process_ai_config/set | Save and publish a line&#39;s Process AI config
 *ProductAttributesApi* | [**searchProductAttributes**](docs/ProductAttributesApi.md#searchProductAttributes) | **POST** /v2/product_attribute/search | Search product attributes
 *ProductAttributesApi* | [**setProductAttribute**](docs/ProductAttributesApi.md#setProductAttribute) | **POST** /v2/product_attribute/set | Create or update a product attribute
 *ProductMappingsApi* | [**deleteProductMapping**](docs/ProductMappingsApi.md#deleteProductMapping) | **POST** /v2/product_mapping/delete | Unmap a product from a line
@@ -315,6 +318,7 @@ Class | Method | HTTP request | Description
  - [Device](docs/Device.md)
  - [Factory](docs/Factory.md)
  - [GenericError](docs/GenericError.md)
+ - [GetProcessAiConfigRequest](docs/GetProcessAiConfigRequest.md)
  - [Interval](docs/Interval.md)
  - [IntervalBulkCreate](docs/IntervalBulkCreate.md)
  - [IntervalBulkDelete](docs/IntervalBulkDelete.md)
@@ -336,6 +340,7 @@ Class | Method | HTTP request | Description
  - [MetricType](docs/MetricType.md)
  - [OQLQuery](docs/OQLQuery.md)
  - [ParameterError](docs/ParameterError.md)
+ - [ProcessAIConfig](docs/ProcessAIConfig.md)
  - [Product](docs/Product.md)
  - [ProductAttribute](docs/ProductAttribute.md)
  - [ProductMapping](docs/ProductMapping.md)
@@ -354,6 +359,7 @@ Class | Method | HTTP request | Description
  - [SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
  - [SearchMetricIntervalTypeMappingsRequest](docs/SearchMetricIntervalTypeMappingsRequest.md)
  - [SearchMetricsRequest](docs/SearchMetricsRequest.md)
+ - [SearchProcessAiConfigRevisionsRequest](docs/SearchProcessAiConfigRevisionsRequest.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
  - [SetCalculatedMetricRequest](docs/SetCalculatedMetricRequest.md)
@@ -372,6 +378,7 @@ Class | Method | HTTP request | Description
  - [SetMetricsRequest](docs/SetMetricsRequest.md)
  - [SetMetricsRequestMetricsInner](docs/SetMetricsRequestMetricsInner.md)
  - [SetPerformanceTargetRequest](docs/SetPerformanceTargetRequest.md)
+ - [SetProcessAiConfigRequest](docs/SetProcessAiConfigRequest.md)
  - [SetScrapYieldRequest](docs/SetScrapYieldRequest.md)
  - [StateCategory](docs/StateCategory.md)
  - [StateCategoryDetail](docs/StateCategoryDetail.md)

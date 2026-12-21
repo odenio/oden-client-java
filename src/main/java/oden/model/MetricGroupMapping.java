@@ -50,7 +50,7 @@ import oden.JSON;
 /**
  * A metric&#39;s membership in a metric group. In requests, give &#x60;metric_id&#x60; and &#x60;metric_group&#x60;; &#x60;line_id&#x60; and &#x60;changed&#x60; are returned by the mapping write endpoints. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:21:31.386220054Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:42:26.831263463Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class MetricGroupMapping {
   public static final String SERIALIZED_NAME_METRIC_ID = "metric_id";
   @SerializedName(SERIALIZED_NAME_METRIC_ID)

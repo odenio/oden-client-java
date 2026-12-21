@@ -52,7 +52,7 @@ import oden.JSON;
 /**
  * Ensure a state reason exists under &#x60;category&#x60; on every line in &#x60;lines&#x60;.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:21:31.386220054Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:42:26.831263463Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class StateReasonSet {
   public static final String SERIALIZED_NAME_LINES = "lines";
   @SerializedName(SERIALIZED_NAME_LINES)
