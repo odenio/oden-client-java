@@ -77,6 +77,153 @@ public class ProductMappingsApi {
     }
 
     /**
+     * Build call for deleteProductMapping
+     * @param productMapping  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The removed mapping. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteProductMappingCall(@javax.annotation.Nonnull ProductMapping productMapping, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = productMapping;
+
+        // create path and map variables
+        String localVarPath = "/v2/product_mapping/delete";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteProductMappingValidateBeforeCall(@javax.annotation.Nonnull ProductMapping productMapping, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'productMapping' is set
+        if (productMapping == null) {
+            throw new ApiException("Missing the required parameter 'productMapping' when calling deleteProductMapping(Async)");
+        }
+
+        return deleteProductMappingCall(productMapping, _callback);
+
+    }
+
+    /**
+     * Unmap a product from a line
+     * Remove the mapping between a Product and a Line, so the Line no longer lists the Product as one it produces. Both &#x60;line&#x60; and &#x60;product&#x60; are required, and each may be identified the same way as in their &#x60;search&#x60; endpoints (&#x60;id&#x60;, or &#x60;name&#x60; - a line by name also needs its &#x60;factory&#x60;).  - The Product itself is not deleted (use &#x60;product/delete&#x60; for that), and neither are runs or targets   recorded for this product on this line. - Fails with 404 if the line or product does not exist in the caller&#39;s organization, or if the product   is not currently mapped to the line. Deleting an already-removed mapping therefore returns 404.  Requires an organization admin with write access to the line. 
+     * @param productMapping  (required)
+     * @return ProductMapping
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The removed mapping. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ProductMapping deleteProductMapping(@javax.annotation.Nonnull ProductMapping productMapping) throws ApiException {
+        ApiResponse<ProductMapping> localVarResp = deleteProductMappingWithHttpInfo(productMapping);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Unmap a product from a line
+     * Remove the mapping between a Product and a Line, so the Line no longer lists the Product as one it produces. Both &#x60;line&#x60; and &#x60;product&#x60; are required, and each may be identified the same way as in their &#x60;search&#x60; endpoints (&#x60;id&#x60;, or &#x60;name&#x60; - a line by name also needs its &#x60;factory&#x60;).  - The Product itself is not deleted (use &#x60;product/delete&#x60; for that), and neither are runs or targets   recorded for this product on this line. - Fails with 404 if the line or product does not exist in the caller&#39;s organization, or if the product   is not currently mapped to the line. Deleting an already-removed mapping therefore returns 404.  Requires an organization admin with write access to the line. 
+     * @param productMapping  (required)
+     * @return ApiResponse&lt;ProductMapping&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The removed mapping. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ProductMapping> deleteProductMappingWithHttpInfo(@javax.annotation.Nonnull ProductMapping productMapping) throws ApiException {
+        okhttp3.Call localVarCall = deleteProductMappingValidateBeforeCall(productMapping, null);
+        Type localVarReturnType = new TypeToken<ProductMapping>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Unmap a product from a line (asynchronously)
+     * Remove the mapping between a Product and a Line, so the Line no longer lists the Product as one it produces. Both &#x60;line&#x60; and &#x60;product&#x60; are required, and each may be identified the same way as in their &#x60;search&#x60; endpoints (&#x60;id&#x60;, or &#x60;name&#x60; - a line by name also needs its &#x60;factory&#x60;).  - The Product itself is not deleted (use &#x60;product/delete&#x60; for that), and neither are runs or targets   recorded for this product on this line. - Fails with 404 if the line or product does not exist in the caller&#39;s organization, or if the product   is not currently mapped to the line. Deleting an already-removed mapping therefore returns 404.  Requires an organization admin with write access to the line. 
+     * @param productMapping  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The removed mapping. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteProductMappingAsync(@javax.annotation.Nonnull ProductMapping productMapping, final ApiCallback<ProductMapping> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteProductMappingValidateBeforeCall(productMapping, _callback);
+        Type localVarReturnType = new TypeToken<ProductMapping>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for searchProductMappings
      * @param productMapping  (required)
      * @param _callback Callback for upload/download progress

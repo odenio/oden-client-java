@@ -50,7 +50,7 @@ import oden.JSON;
 /**
  * Filters for a device search. Omit all to list every device you can read.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:28:36.618967827Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:55:35.216730666Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class SearchDevicesRequest {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)

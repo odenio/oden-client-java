@@ -14,10 +14,12 @@
 package oden.api;
 
 import oden.ApiException;
+import oden.model.BulkSetTargetsRequest;
 import oden.model.GenericError;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines409Response;
 import oden.model.SearchLines500Response;
+import oden.model.SetPerformanceTargetRequest;
 import oden.model.Target;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -36,6 +38,34 @@ public class TargetsApiTest {
     private final TargetsApi api = new TargetsApi();
 
     /**
+     * Create or update many metric targets at once
+     *
+     * Create or update up to 500 Targets in one request. Each item in &#x60;targets&#x60; takes the same fields as &#x60;target/set&#x60; (&#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, all required), and an existing target for the same line, metric group, and product is updated in place.  The request is **all-or-nothing**: every item is resolved and checked before anything is written, and the writes run in one transaction. If any item is invalid, refers to something that does not exist, or is on a line the caller cannot write, the request fails with that item&#39;s error, the error message names the item&#39;s index, and no target is changed.  Unlike &#x60;target/set&#x60;, this endpoint never creates products: every &#x60;product&#x60; must already exist. A product that is not yet mapped to the item&#39;s line is mapped to it as a side effect of setting the target.  Requires an organization admin with write access to every line in the request. Each item&#39;s metric group and product must belong to the same organization as its line.  The response lists the resulting targets in request order. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void bulkSetTargetsTest() throws ApiException {
+        BulkSetTargetsRequest bulkSetTargetsRequest = null;
+        List<Target> response = api.bulkSetTargets(bulkSetTargetsRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Delete a metric target
+     *
+     * Delete the Target for one &#x60;line&#x60;, &#x60;metric_group&#x60;, and &#x60;product&#x60;. All three are required, and each may be identified the same way as in &#x60;target/set&#x60; (any unique identifier from its &#x60;search&#x60; endpoint). &#x60;target_value&#x60;, &#x60;lsl&#x60;, &#x60;usl&#x60;, and &#x60;match&#x60; are ignored.  - The product, its mapping to the line, and the metric group are not changed. - Fails with 404 if any of the three does not exist in the line&#39;s organization, or if no target is set   for that combination. Deleting an already-deleted target therefore returns 404.  Requires an organization admin with write access to the line. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteTargetTest() throws ApiException {
+        Target target = null;
+        Target response = api.deleteTarget(target);
+        // TODO: test validations
+    }
+
+    /**
      * Search metric targets
      *
      * Search for a Target by &#x60;line&#x60;, &#x60;metric_group&#x60;, and &#x60;product&#x60;. For each of these inputs, any of their unique indentifiers (as described in their &#x60;search&#x60; endpoint) may be used. See examples. 
@@ -50,9 +80,23 @@ public class TargetsApiTest {
     }
 
     /**
+     * Create or update a line&#39;s performance (rate) target for a product
+     *
+     * Create or update the Target for a product on the metric group a line uses for performance (its rate metric, the metric group labelled &#x60;performance&#x60; with the highest priority on that line). Use this when you know the target rate but not which metric group the line uses for it; otherwise use &#x60;target/set&#x60;.  - &#x60;line&#x60;, &#x60;product&#x60;, and &#x60;target_value&#x60; are required. - &#x60;lsl&#x60; defaults to 90% of &#x60;target_value&#x60; and &#x60;usl&#x60; to 110% of it. After defaults are applied,   &#x60;lsl &lt;&#x3D; target_value &lt;&#x3D; usl&#x60; must hold (so a negative &#x60;target_value&#x60; needs explicit limits). - The product must already exist. A product that is not yet mapped to the line is mapped to it as a   side effect. - Fails with 404 if the line has no performance metric group. - Setting the same values again changes nothing.  Requires an organization admin with write access to the line. The product must belong to the line&#39;s organization. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setPerformanceTargetTest() throws ApiException {
+        SetPerformanceTargetRequest setPerformanceTargetRequest = null;
+        Target response = api.setPerformanceTarget(setPerformanceTargetRequest);
+        // TODO: test validations
+    }
+
+    /**
      * Create or update a metric target
      *
-     * Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done. 
+     * Create or update a Target.  First the endpoint will search for a Target by &#x60;metric_group&#x60;, &#x60;product&#x60;, and &#x60;line&#x60;: - If the target does not exist a new target is created. - If the product or its mapping to the given line does not exist, they will be created. - If a target exists but with different parameters, it will be updated. - If the target exists with all the same parameters nothing is done.  &#x60;line&#x60;, &#x60;metric_group&#x60;, &#x60;product&#x60;, &#x60;target_value&#x60;, &#x60;lsl&#x60;, and &#x60;usl&#x60; are all required.  Requires an organization admin with write access to the line. The line, metric group, and product must all belong to the line&#39;s organization (the caller&#39;s organization unless the caller is an Oden admin). The product and mapping that may be created are created in that organization, on that line only. 
      *
      * @throws ApiException if the Api call fails
      */

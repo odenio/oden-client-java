@@ -36,6 +36,20 @@ public class ProductMappingsApiTest {
     private final ProductMappingsApi api = new ProductMappingsApi();
 
     /**
+     * Unmap a product from a line
+     *
+     * Remove the mapping between a Product and a Line, so the Line no longer lists the Product as one it produces. Both &#x60;line&#x60; and &#x60;product&#x60; are required, and each may be identified the same way as in their &#x60;search&#x60; endpoints (&#x60;id&#x60;, or &#x60;name&#x60; - a line by name also needs its &#x60;factory&#x60;).  - The Product itself is not deleted (use &#x60;product/delete&#x60; for that), and neither are runs or targets   recorded for this product on this line. - Fails with 404 if the line or product does not exist in the caller&#39;s organization, or if the product   is not currently mapped to the line. Deleting an already-removed mapping therefore returns 404.  Requires an organization admin with write access to the line. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteProductMappingTest() throws ApiException {
+        ProductMapping productMapping = null;
+        ProductMapping response = api.deleteProductMapping(productMapping);
+        // TODO: test validations
+    }
+
+    /**
      * Search product-to-line mappings
      *
      * Searches for Product Mappings.  May be used to confirm a Product Mapping exists.  Much like &#x60;product/search&#x60;, may be used to get &#x60;name&#x60;s of line or product from &#x60;id&#x60;s, or &#x60;id&#x60;s from &#x60;name&#x60;s. 

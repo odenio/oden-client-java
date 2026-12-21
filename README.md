@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-21T18:28:36.618967827Z[Etc/UTC]
+  - Build date: 2026-12-21T18:55:35.216730666Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -251,6 +251,7 @@ Class | Method | HTTP request | Description
 *OqlApi* | [**runOqlQuery**](docs/OqlApi.md#runOqlQuery) | **POST** /v2/oql/query | Run an OQL query
 *ProductAttributesApi* | [**searchProductAttributes**](docs/ProductAttributesApi.md#searchProductAttributes) | **POST** /v2/product_attribute/search | Search product attributes
 *ProductAttributesApi* | [**setProductAttribute**](docs/ProductAttributesApi.md#setProductAttribute) | **POST** /v2/product_attribute/set | Create or update a product attribute
+*ProductMappingsApi* | [**deleteProductMapping**](docs/ProductMappingsApi.md#deleteProductMapping) | **POST** /v2/product_mapping/delete | Unmap a product from a line
 *ProductMappingsApi* | [**searchProductMappings**](docs/ProductMappingsApi.md#searchProductMappings) | **POST** /v2/product_mapping/search | Search product-to-line mappings
 *ProductMappingsApi* | [**setProductMapping**](docs/ProductMappingsApi.md#setProductMapping) | **POST** /v2/product_mapping/set | Map a product to a line
 *ProductsApi* | [**deleteProduct**](docs/ProductsApi.md#deleteProduct) | **POST** /v2/product/delete | Delete a product
@@ -268,7 +269,10 @@ Class | Method | HTTP request | Description
 *StatesApi* | [**searchStateReasons**](docs/StatesApi.md#searchStateReasons) | **POST** /v2/state_reason/search | Search state reasons on one or more lines
 *StatesApi* | [**setStateCategory**](docs/StatesApi.md#setStateCategory) | **POST** /v2/state_category/set | Create or update a state category
 *StatesApi* | [**setStateReasons**](docs/StatesApi.md#setStateReasons) | **POST** /v2/state_reason/set | Create a state reason on one or more lines
+*TargetsApi* | [**bulkSetTargets**](docs/TargetsApi.md#bulkSetTargets) | **POST** /v2/targets/set | Create or update many metric targets at once
+*TargetsApi* | [**deleteTarget**](docs/TargetsApi.md#deleteTarget) | **POST** /v2/target/delete | Delete a metric target
 *TargetsApi* | [**searchTargets**](docs/TargetsApi.md#searchTargets) | **POST** /v2/target/search | Search metric targets
+*TargetsApi* | [**setPerformanceTarget**](docs/TargetsApi.md#setPerformanceTarget) | **POST** /v2/performance_target/set | Create or update a line&#39;s performance (rate) target for a product
 *TargetsApi* | [**setTarget**](docs/TargetsApi.md#setTarget) | **POST** /v2/target/set | Create or update a metric target
 
 
@@ -277,6 +281,7 @@ Class | Method | HTTP request | Description
  - [BatchMetadata](docs/BatchMetadata.md)
  - [BulkDeleteIntervals200Response](docs/BulkDeleteIntervals200Response.md)
  - [BulkDeleteQualityTestsRequest](docs/BulkDeleteQualityTestsRequest.md)
+ - [BulkSetTargetsRequest](docs/BulkSetTargetsRequest.md)
  - [BulkUpdateIntervals200Response](docs/BulkUpdateIntervals200Response.md)
  - [BulkUpdateIntervals200ResponseFailedIntervalsInner](docs/BulkUpdateIntervals200ResponseFailedIntervalsInner.md)
  - [CustomMetadata](docs/CustomMetadata.md)
@@ -340,6 +345,7 @@ Class | Method | HTTP request | Description
  - [SetMetricGroupRequest](docs/SetMetricGroupRequest.md)
  - [SetMetricsRequest](docs/SetMetricsRequest.md)
  - [SetMetricsRequestMetricsInner](docs/SetMetricsRequestMetricsInner.md)
+ - [SetPerformanceTargetRequest](docs/SetPerformanceTargetRequest.md)
  - [SetScrapYieldRequest](docs/SetScrapYieldRequest.md)
  - [StateCategory](docs/StateCategory.md)
  - [StateCategoryDetail](docs/StateCategoryDetail.md)

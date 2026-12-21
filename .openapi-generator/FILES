@@ -9,6 +9,7 @@ build.sbt
 docs/BatchMetadata.md
 docs/BulkDeleteIntervals200Response.md
 docs/BulkDeleteQualityTestsRequest.md
+docs/BulkSetTargetsRequest.md
 docs/BulkUpdateIntervals200Response.md
 docs/BulkUpdateIntervals200ResponseFailedIntervalsInner.md
 docs/CustomMetadata.md
@@ -84,6 +85,7 @@ docs/SetMetricGroupMappingsRequest.md
 docs/SetMetricGroupRequest.md
 docs/SetMetricsRequest.md
 docs/SetMetricsRequestMetricsInner.md
+docs/SetPerformanceTargetRequest.md
 docs/SetScrapYieldRequest.md
 docs/StateCategory.md
 docs/StateCategoryDetail.md
@@ -144,6 +146,7 @@ src/main/java/oden/model/AbstractOpenApiSchema.java
 src/main/java/oden/model/BatchMetadata.java
 src/main/java/oden/model/BulkDeleteIntervals200Response.java
 src/main/java/oden/model/BulkDeleteQualityTestsRequest.java
+src/main/java/oden/model/BulkSetTargetsRequest.java
 src/main/java/oden/model/BulkUpdateIntervals200Response.java
 src/main/java/oden/model/BulkUpdateIntervals200ResponseFailedIntervalsInner.java
 src/main/java/oden/model/CustomMetadata.java
@@ -207,6 +210,7 @@ src/main/java/oden/model/SetMetricGroupMappingsRequest.java
 src/main/java/oden/model/SetMetricGroupRequest.java
 src/main/java/oden/model/SetMetricsRequest.java
 src/main/java/oden/model/SetMetricsRequestMetricsInner.java
+src/main/java/oden/model/SetPerformanceTargetRequest.java
 src/main/java/oden/model/SetScrapYieldRequest.java
 src/main/java/oden/model/StateCategory.java
 src/main/java/oden/model/StateCategoryDetail.java
@@ -238,6 +242,7 @@ src/test/java/oden/api/TargetsApiTest.java
 src/test/java/oden/model/BatchMetadataTest.java
 src/test/java/oden/model/BulkDeleteIntervals200ResponseTest.java
 src/test/java/oden/model/BulkDeleteQualityTestsRequestTest.java
+src/test/java/oden/model/BulkSetTargetsRequestTest.java
 src/test/java/oden/model/BulkUpdateIntervals200ResponseFailedIntervalsInnerTest.java
 src/test/java/oden/model/BulkUpdateIntervals200ResponseTest.java
 src/test/java/oden/model/CustomMetadataTest.java
@@ -301,6 +306,7 @@ src/test/java/oden/model/SetMetricGroupMappingsRequestTest.java
 src/test/java/oden/model/SetMetricGroupRequestTest.java
 src/test/java/oden/model/SetMetricsRequestMetricsInnerTest.java
 src/test/java/oden/model/SetMetricsRequestTest.java
+src/test/java/oden/model/SetPerformanceTargetRequestTest.java
 src/test/java/oden/model/SetScrapYieldRequestTest.java
 src/test/java/oden/model/StateCategoryDetailTest.java
 src/test/java/oden/model/StateCategorySearchTest.java

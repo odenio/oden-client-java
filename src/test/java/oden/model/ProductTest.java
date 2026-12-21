@@ -56,6 +56,14 @@ public class ProductTest {
     }
 
     /**
+     * Test the property 'outputMultiplier'
+     */
+    @Test
+    public void outputMultiplierTest() {
+        // TODO: test outputMultiplier
+    }
+
+    /**
      * Test the property 'match'
      */
     @Test

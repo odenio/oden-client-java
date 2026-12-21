@@ -162,7 +162,7 @@ public class Example {
 
 Create or update a product
 
-To **create** a new Product, include &#x60;name&#x60;, and omit &#x60;id&#x60; field.  To **update** an existing Product, include the &#x60;id&#x60; of the existing product the updated &#x60;name&#x60;. 
+To **create** a new Product, include &#x60;name&#x60;, and omit &#x60;id&#x60; field. &#x60;output_multiplier&#x60; is optional on create and defaults to 1. Creating a product whose name already exists in the organization fails with 409.  To **update** an existing Product, include the &#x60;id&#x60; of the existing product plus the fields to change: &#x60;name&#x60; (rename) and/or &#x60;output_multiplier&#x60;. A field that is omitted keeps its current value, so an update that sends only &#x60;id&#x60; and &#x60;name&#x60; leaves the output multiplier as currently stored, whatever its value.  &#x60;output_multiplier&#x60;, when given, must be an integer of at least 1; an explicit 0 or negative value is rejected with 400 on both create and update.  Requires an organization admin. The product is always created in, and updated within, the caller&#39;s organization. 
 
 ### Example
 ```java

@@ -50,7 +50,7 @@ import oden.JSON;
 /**
  * An entity representing a product
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:28:36.618967827Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:55:35.216730666Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class Product {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -61,6 +61,11 @@ public class Product {
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nullable
   private String name;
+
+  public static final String SERIALIZED_NAME_OUTPUT_MULTIPLIER = "output_multiplier";
+  @SerializedName(SERIALIZED_NAME_OUTPUT_MULTIPLIER)
+  @javax.annotation.Nullable
+  private Long outputMultiplier;
 
   public static final String SERIALIZED_NAME_MATCH = "match";
   @SerializedName(SERIALIZED_NAME_MATCH)
@@ -108,6 +113,26 @@ public class Product {
   }
 
 
+  public Product outputMultiplier(@javax.annotation.Nullable Long outputMultiplier) {
+    this.outputMultiplier = outputMultiplier;
+    return this;
+  }
+
+  /**
+   * How many units of output one production cycle of this product yields (for example, 4 for a four-cavity mold). Used when counting output. Only read by &#x60;product/set&#x60;; ignored by search and delete. 
+   * minimum: 1
+   * @return outputMultiplier
+   */
+  @javax.annotation.Nullable
+  public Long getOutputMultiplier() {
+    return outputMultiplier;
+  }
+
+  public void setOutputMultiplier(@javax.annotation.Nullable Long outputMultiplier) {
+    this.outputMultiplier = outputMultiplier;
+  }
+
+
   public Product match(@javax.annotation.Nullable Match match) {
     this.match = match;
     return this;
@@ -139,12 +164,13 @@ public class Product {
     Product product = (Product) o;
     return Objects.equals(this.id, product.id) &&
         Objects.equals(this.name, product.name) &&
+        Objects.equals(this.outputMultiplier, product.outputMultiplier) &&
         Objects.equals(this.match, product.match);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, match);
+    return Objects.hash(id, name, outputMultiplier, match);
   }
 
   @Override
@@ -153,6 +179,7 @@ public class Product {
     sb.append("class Product {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    outputMultiplier: ").append(toIndentedString(outputMultiplier)).append("\n");
     sb.append("    match: ").append(toIndentedString(match)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -172,7 +199,7 @@ public class Product {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "match"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "name", "output_multiplier", "match"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
