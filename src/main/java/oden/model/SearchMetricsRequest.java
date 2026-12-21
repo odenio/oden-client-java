@@ -24,7 +24,7 @@ import java.util.Arrays;
 import java.util.UUID;
 import oden.model.Line;
 import oden.model.MetricGroup;
-import oden.model.SearchMetricsRequestMachine;
+import oden.model.SetCalculatedMetricRequestMachine;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -52,7 +52,7 @@ import oden.JSON;
 /**
  * Filters for a metric search on one line. &#x60;line&#x60; is required; the other filters are combined with AND.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:55:35.216730666Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T19:39:33.981397603Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class SearchMetricsRequest {
   public static final String SERIALIZED_NAME_LINE = "line";
   @SerializedName(SERIALIZED_NAME_LINE)
@@ -77,7 +77,7 @@ public class SearchMetricsRequest {
   public static final String SERIALIZED_NAME_MACHINE = "machine";
   @SerializedName(SERIALIZED_NAME_MACHINE)
   @javax.annotation.Nullable
-  private SearchMetricsRequestMachine machine;
+  private SetCalculatedMetricRequestMachine machine;
 
   public static final String SERIALIZED_NAME_METRIC_GROUP = "metric_group";
   @SerializedName(SERIALIZED_NAME_METRIC_GROUP)
@@ -163,7 +163,7 @@ public class SearchMetricsRequest {
   }
 
 
-  public SearchMetricsRequest machine(@javax.annotation.Nullable SearchMetricsRequestMachine machine) {
+  public SearchMetricsRequest machine(@javax.annotation.Nullable SetCalculatedMetricRequestMachine machine) {
     this.machine = machine;
     return this;
   }
@@ -173,11 +173,11 @@ public class SearchMetricsRequest {
    * @return machine
    */
   @javax.annotation.Nullable
-  public SearchMetricsRequestMachine getMachine() {
+  public SetCalculatedMetricRequestMachine getMachine() {
     return machine;
   }
 
-  public void setMachine(@javax.annotation.Nullable SearchMetricsRequestMachine machine) {
+  public void setMachine(@javax.annotation.Nullable SetCalculatedMetricRequestMachine machine) {
     this.machine = machine;
   }
 
@@ -299,7 +299,7 @@ public class SearchMetricsRequest {
       }
       // validate the optional field `machine`
       if (jsonObj.get("machine") != null && !jsonObj.get("machine").isJsonNull()) {
-        SearchMetricsRequestMachine.validateJsonElement(jsonObj.get("machine"));
+        SetCalculatedMetricRequestMachine.validateJsonElement(jsonObj.get("machine"));
       }
       // validate the optional field `metric_group`
       if (jsonObj.get("metric_group") != null && !jsonObj.get("metric_group").isJsonNull()) {

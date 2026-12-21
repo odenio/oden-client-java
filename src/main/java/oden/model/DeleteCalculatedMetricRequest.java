@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.UUID;
+import oden.model.Line;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -47,24 +48,43 @@ import java.util.Set;
 import oden.JSON;
 
 /**
- * A machine on the line, by &#x60;id&#x60; or by &#x60;name&#x60;. ID takes precedence over name.
+ * DeleteCalculatedMetricRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:55:35.216730666Z[Etc/UTC]", comments = "Generator version: 7.23.0")
-public class SearchMetricsRequestMachine {
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T19:39:33.981397603Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+public class DeleteCalculatedMetricRequest {
+  public static final String SERIALIZED_NAME_LINE = "line";
+  @SerializedName(SERIALIZED_NAME_LINE)
+  @javax.annotation.Nonnull
+  private Line line;
+
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   private UUID id;
 
-  public static final String SERIALIZED_NAME_NAME = "name";
-  @SerializedName(SERIALIZED_NAME_NAME)
-  @javax.annotation.Nullable
-  private String name;
-
-  public SearchMetricsRequestMachine() {
+  public DeleteCalculatedMetricRequest() {
   }
 
-  public SearchMetricsRequestMachine id(@javax.annotation.Nullable UUID id) {
+  public DeleteCalculatedMetricRequest line(@javax.annotation.Nonnull Line line) {
+    this.line = line;
+    return this;
+  }
+
+  /**
+   * Get line
+   * @return line
+   */
+  @javax.annotation.Nonnull
+  public Line getLine() {
+    return line;
+  }
+
+  public void setLine(@javax.annotation.Nonnull Line line) {
+    this.line = line;
+  }
+
+
+  public DeleteCalculatedMetricRequest id(@javax.annotation.Nonnull UUID id) {
     this.id = id;
     return this;
   }
@@ -73,32 +93,13 @@ public class SearchMetricsRequestMachine {
    * Get id
    * @return id
    */
-  @javax.annotation.Nullable
+  @javax.annotation.Nonnull
   public UUID getId() {
     return id;
   }
 
-  public void setId(@javax.annotation.Nullable UUID id) {
+  public void setId(@javax.annotation.Nonnull UUID id) {
     this.id = id;
-  }
-
-
-  public SearchMetricsRequestMachine name(@javax.annotation.Nullable String name) {
-    this.name = name;
-    return this;
-  }
-
-  /**
-   * Get name
-   * @return name
-   */
-  @javax.annotation.Nullable
-  public String getName() {
-    return name;
-  }
-
-  public void setName(@javax.annotation.Nullable String name) {
-    this.name = name;
   }
 
 
@@ -111,22 +112,22 @@ public class SearchMetricsRequestMachine {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    SearchMetricsRequestMachine searchMetricsRequestMachine = (SearchMetricsRequestMachine) o;
-    return Objects.equals(this.id, searchMetricsRequestMachine.id) &&
-        Objects.equals(this.name, searchMetricsRequestMachine.name);
+    DeleteCalculatedMetricRequest deleteCalculatedMetricRequest = (DeleteCalculatedMetricRequest) o;
+    return Objects.equals(this.line, deleteCalculatedMetricRequest.line) &&
+        Objects.equals(this.id, deleteCalculatedMetricRequest.id);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name);
+    return Objects.hash(line, id);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class SearchMetricsRequestMachine {\n");
+    sb.append("class DeleteCalculatedMetricRequest {\n");
+    sb.append("    line: ").append(toIndentedString(line)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
-    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -145,38 +146,44 @@ public class SearchMetricsRequestMachine {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "name"));
+    openapiFields = new HashSet<String>(Arrays.asList("line", "id"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("line", "id"));
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to SearchMetricsRequestMachine
+   * @throws IOException if the JSON Element is invalid with respect to DeleteCalculatedMetricRequest
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!SearchMetricsRequestMachine.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in SearchMetricsRequestMachine is not found in the empty JSON string", SearchMetricsRequestMachine.openapiRequiredFields.toString()));
+        if (!DeleteCalculatedMetricRequest.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in DeleteCalculatedMetricRequest is not found in the empty JSON string", DeleteCalculatedMetricRequest.openapiRequiredFields.toString()));
         }
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!SearchMetricsRequestMachine.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `SearchMetricsRequestMachine` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        if (!DeleteCalculatedMetricRequest.openapiFields.contains(entry.getKey())) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `DeleteCalculatedMetricRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        }
+      }
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : DeleteCalculatedMetricRequest.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
+      // validate the required field `line`
+      Line.validateJsonElement(jsonObj.get("line"));
+      if (!jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
-      }
-      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
   }
 
@@ -184,22 +191,22 @@ public class SearchMetricsRequestMachine {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!SearchMetricsRequestMachine.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'SearchMetricsRequestMachine' and its subtypes
+       if (!DeleteCalculatedMetricRequest.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'DeleteCalculatedMetricRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<SearchMetricsRequestMachine> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(SearchMetricsRequestMachine.class));
+       final TypeAdapter<DeleteCalculatedMetricRequest> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(DeleteCalculatedMetricRequest.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<SearchMetricsRequestMachine>() {
+       return (TypeAdapter<T>) new TypeAdapter<DeleteCalculatedMetricRequest>() {
            @Override
-           public void write(JsonWriter out, SearchMetricsRequestMachine value) throws IOException {
+           public void write(JsonWriter out, DeleteCalculatedMetricRequest value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              elementAdapter.write(out, obj);
            }
 
            @Override
-           public SearchMetricsRequestMachine read(JsonReader in) throws IOException {
+           public DeleteCalculatedMetricRequest read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              return thisAdapter.fromJsonTree(jsonElement);
@@ -210,18 +217,18 @@ public class SearchMetricsRequestMachine {
   }
 
   /**
-   * Create an instance of SearchMetricsRequestMachine given an JSON string
+   * Create an instance of DeleteCalculatedMetricRequest given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of SearchMetricsRequestMachine
-   * @throws IOException if the JSON string is invalid with respect to SearchMetricsRequestMachine
+   * @return An instance of DeleteCalculatedMetricRequest
+   * @throws IOException if the JSON string is invalid with respect to DeleteCalculatedMetricRequest
    */
-  public static SearchMetricsRequestMachine fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, SearchMetricsRequestMachine.class);
+  public static DeleteCalculatedMetricRequest fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, DeleteCalculatedMetricRequest.class);
   }
 
   /**
-   * Convert an instance of SearchMetricsRequestMachine to an JSON string
+   * Convert an instance of DeleteCalculatedMetricRequest to an JSON string
    *
    * @return JSON string
    */

@@ -1,8 +1,8 @@
 
 
-# SearchMetricsRequestMachine
+# SetCalculatedMetricRequestMachine
 
-A machine on the line, by `id` or by `name`. ID takes precedence over name.
+A machine on the line, by `id` or by `name`.
 
 ## Properties
 

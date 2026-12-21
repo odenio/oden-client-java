@@ -24,7 +24,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import oden.model.MetricType;
-import oden.model.SearchMetricsRequestMachine;
+import oden.model.SetCalculatedMetricRequestMachine;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 

@@ -13,7 +13,7 @@ A metric (tag) on a line.
 |**displayName** | **String** |  |  [optional] |
 |**kind** | [**KindEnum**](#KindEnum) | How a metric is produced. Only &#x60;raw&#x60; metrics (tags read from a device) can be written through this API. |  [optional] [readonly] |
 |**line** | [**Line**](Line.md) |  |  [optional] |
-|**machine** | [**SearchMetricsRequestMachine**](SearchMetricsRequestMachine.md) |  |  [optional] |
+|**machine** | [**SetCalculatedMetricRequestMachine**](SetCalculatedMetricRequestMachine.md) |  |  [optional] |
 |**deviceId** | **UUID** |  |  [optional] [readonly] |
 |**unit** | [**Unit**](Unit.md) |  |  [optional] |
 |**visible** | **Boolean** |  |  [optional] |

@@ -26,7 +26,7 @@ import java.util.Map;
 import java.util.UUID;
 import oden.model.Line;
 import oden.model.MetricType;
-import oden.model.SearchMetricsRequestMachine;
+import oden.model.SetCalculatedMetricRequestMachine;
 import oden.model.Unit;
 
 import com.google.gson.Gson;
@@ -55,7 +55,7 @@ import oden.JSON;
 /**
  * A metric (tag) on a line.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:55:35.216730666Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T19:39:33.981397603Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class Metric {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -145,7 +145,7 @@ public class Metric {
   public static final String SERIALIZED_NAME_MACHINE = "machine";
   @SerializedName(SERIALIZED_NAME_MACHINE)
   @javax.annotation.Nullable
-  private SearchMetricsRequestMachine machine;
+  private SetCalculatedMetricRequestMachine machine;
 
   public static final String SERIALIZED_NAME_DEVICE_ID = "device_id";
   @SerializedName(SERIALIZED_NAME_DEVICE_ID)
@@ -280,7 +280,7 @@ public class Metric {
   }
 
 
-  public Metric machine(@javax.annotation.Nullable SearchMetricsRequestMachine machine) {
+  public Metric machine(@javax.annotation.Nullable SetCalculatedMetricRequestMachine machine) {
     this.machine = machine;
     return this;
   }
@@ -290,11 +290,11 @@ public class Metric {
    * @return machine
    */
   @javax.annotation.Nullable
-  public SearchMetricsRequestMachine getMachine() {
+  public SetCalculatedMetricRequestMachine getMachine() {
     return machine;
   }
 
-  public void setMachine(@javax.annotation.Nullable SearchMetricsRequestMachine machine) {
+  public void setMachine(@javax.annotation.Nullable SetCalculatedMetricRequestMachine machine) {
     this.machine = machine;
   }
 
@@ -567,7 +567,7 @@ public class Metric {
       }
       // validate the optional field `machine`
       if (jsonObj.get("machine") != null && !jsonObj.get("machine").isJsonNull()) {
-        SearchMetricsRequestMachine.validateJsonElement(jsonObj.get("machine"));
+        SetCalculatedMetricRequestMachine.validateJsonElement(jsonObj.get("machine"));
       }
       if ((jsonObj.get("device_id") != null && !jsonObj.get("device_id").isJsonNull()) && !jsonObj.get("device_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `device_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("device_id").toString()));

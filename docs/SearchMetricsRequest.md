@@ -12,7 +12,7 @@ Filters for a metric search on one line. `line` is required; the other filters a
 |**id** | **UUID** |  |  [optional] |
 |**name** | **String** | Exact tag name. |  [optional] |
 |**displayName** | **String** | Exact display name. |  [optional] |
-|**machine** | [**SearchMetricsRequestMachine**](SearchMetricsRequestMachine.md) |  |  [optional] |
+|**machine** | [**SetCalculatedMetricRequestMachine**](SetCalculatedMetricRequestMachine.md) |  |  [optional] |
 |**metricGroup** | [**MetricGroup**](MetricGroup.md) |  |  [optional] |
 
 

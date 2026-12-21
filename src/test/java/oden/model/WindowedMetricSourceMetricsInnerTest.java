@@ -25,25 +25,25 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for SearchMetricsRequestMachine
+ * Model tests for WindowedMetricSourceMetricsInner
  */
-public class SearchMetricsRequestMachineTest {
-    private final SearchMetricsRequestMachine model = new SearchMetricsRequestMachine();
+public class WindowedMetricSourceMetricsInnerTest {
+    private final WindowedMetricSourceMetricsInner model = new WindowedMetricSourceMetricsInner();
 
     /**
-     * Model tests for SearchMetricsRequestMachine
+     * Model tests for WindowedMetricSourceMetricsInner
      */
     @Test
-    public void testSearchMetricsRequestMachine() {
-        // TODO: test SearchMetricsRequestMachine
+    public void testWindowedMetricSourceMetricsInner() {
+        // TODO: test WindowedMetricSourceMetricsInner
     }
 
     /**
-     * Test the property 'id'
+     * Test the property 'metricId'
      */
     @Test
-    public void idTest() {
-        // TODO: test id
+    public void metricIdTest() {
+        // TODO: test metricId
     }
 
     /**
@@ -52,6 +52,14 @@ public class SearchMetricsRequestMachineTest {
     @Test
     public void nameTest() {
         // TODO: test name
+    }
+
+    /**
+     * Test the property 'varName'
+     */
+    @Test
+    public void varNameTest() {
+        // TODO: test varName
     }
 
 }

@@ -23,7 +23,7 @@ import java.util.Arrays;
 import java.util.UUID;
 import oden.model.Line;
 import oden.model.MetricGroup;
-import oden.model.SearchMetricsRequestMachine;
+import oden.model.SetCalculatedMetricRequestMachine;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
