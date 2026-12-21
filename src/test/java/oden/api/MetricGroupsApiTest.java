@@ -14,11 +14,16 @@
 package oden.api;
 
 import oden.ApiException;
+import oden.model.DeleteMetricGroupRequest;
 import oden.model.GenericError;
 import oden.model.MetricGroup;
+import oden.model.MetricGroupMapping;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines409Response;
 import oden.model.SearchLines500Response;
+import oden.model.SetMetricGroupLabelsRequest;
+import oden.model.SetMetricGroupMappingsRequest;
+import oden.model.SetMetricGroupRequest;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -36,9 +41,37 @@ public class MetricGroupsApiTest {
     private final MetricGroupsApi api = new MetricGroupsApi();
 
     /**
+     * Delete a metric group
+     *
+     * Deletes one of your organization&#39;s metric groups, identified by &#x60;id&#x60; or by &#x60;name&#x60;. Deleting also removes every metric&#39;s mapping into the group, the group&#39;s labels, and the targets defined on it. History is kept, but there is no undelete endpoint.  Returns the group as it was before deletion. A group that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteMetricGroupTest() throws ApiException {
+        DeleteMetricGroupRequest deleteMetricGroupRequest = null;
+        MetricGroup response = api.deleteMetricGroup(deleteMetricGroupRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Unmap metrics from metric groups
+     *
+     * Removes each &#x60;metric_id&#x60; from its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). The metric and the group themselves are not deleted. A metric that is not in the group is reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  The same checks as &#x60;set_metric_group_mappings&#x60; apply (metric on a writable line of the group&#39;s organization), and the request is applied in one transaction. At most 500 mappings per request.  Requires an organization admin token. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteMetricGroupMappingsTest() throws ApiException {
+        SetMetricGroupMappingsRequest setMetricGroupMappingsRequest = null;
+        List<MetricGroupMapping> response = api.deleteMetricGroupMappings(setMetricGroupMappingsRequest);
+        // TODO: test validations
+    }
+
+    /**
      * Search metric groups
      *
-     * Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60; 
+     * Search for a specific Metric Group:  - &#x60;name&#x60; - &#x60;match: unique&#x60; or omit  OR  - &#x60;id&#x60; - &#x60;match: unique&#x60; or omit  Search for all Metric Groups: - &#x60;match: all&#x60;  Each result includes the group&#39;s current &#x60;labels&#x60;. 
      *
      * @throws ApiException if the Api call fails
      */
@@ -46,6 +79,48 @@ public class MetricGroupsApiTest {
     public void searchMetricGroupsTest() throws ApiException {
         MetricGroup metricGroup = null;
         List<MetricGroup> response = api.searchMetricGroups(metricGroup);
+        // TODO: test validations
+    }
+
+    /**
+     * Create or update a metric group
+     *
+     * A metric group is your organization&#39;s name for one kind of measurement (for example \&quot;Line Speed\&quot; or \&quot;Melt Temperature\&quot;) that metrics on many lines are mapped into. Its &#x60;unit_kind_of_quantity&#x60; says what the measurement is (&#x60;VELOCITY&#x60;, &#x60;TEMPERATURE&#x60;, ...); a metric can only be mapped into a group whose kind matches the metric&#39;s unit.  **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;unit_kind_of_quantity&#x60; are required. The group is created in your organization. If your organization already has a group with exactly this &#x60;name&#x60;, it is not duplicated: with the same &#x60;unit_kind_of_quantity&#x60; it is returned (with &#x60;description&#x60; applied when you sent one), and with a different &#x60;unit_kind_of_quantity&#x60; the request is a 409. Calling create again is therefore safe.  **Update** (with &#x60;id&#x60;): fields you omit keep their current value. A group cannot be moved to another organization. Renaming onto the name of another of the organization&#39;s groups is a 409. Changing &#x60;unit_kind_of_quantity&#x60; clears the unit of every metric mapped into the group, because those units no longer match.  Labels are not changed here; use &#x60;set_metric_group_labels&#x60;. The response includes the group&#39;s current labels.  Requires an organization admin token. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setMetricGroupTest() throws ApiException {
+        SetMetricGroupRequest setMetricGroupRequest = null;
+        MetricGroup response = api.setMetricGroup(setMetricGroupRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Replace a metric group&#39;s labels
+     *
+     * Labels tell the platform what a metric group means for a line, for example which group is a line&#39;s &#x60;PERFORMANCE&#x60; (speed), &#x60;PRODUCTION&#x60; (output count) or &#x60;QUALITY&#x60; measure.  **This replaces the group&#39;s whole label set.** Labels you leave out are removed, and &#x60;labels: []&#x60; clears them all. To add one label, read the current labels with &#x60;search_metric_groups&#x60; and send them back together with the new one.  &#x60;priority&#x60; is required (an integer of 1 or more) for &#x60;COST&#x60;, &#x60;COST_TARGET&#x60;, &#x60;CYCLE_TIME&#x60;, &#x60;MATERIAL&#x60;, &#x60;PERFORMANCE&#x60;, &#x60;PRODUCTION&#x60; and &#x60;QUALITY&#x60;, and optional for the others. When a line has metrics in several groups with the same label, the group with the lowest priority number wins. Within an organization each (label, priority) pair can be held by only one group; taking a pair another group holds is a 409 that names that group.  Requires an organization admin token. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setMetricGroupLabelsTest() throws ApiException {
+        SetMetricGroupLabelsRequest setMetricGroupLabelsRequest = null;
+        MetricGroup response = api.setMetricGroupLabels(setMetricGroupLabelsRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Map metrics into metric groups
+     *
+     * Maps each &#x60;metric_id&#x60; into its &#x60;metric_group&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;). A metric may belong to several groups; existing mappings are kept and reported with &#x60;changed: false&#x60;, so calling this again is a no-op.  Every metric must be an active metric on a line of the group&#39;s organization that you can write to, and a metric that has a unit must have one whose kind matches the group&#39;s &#x60;unit_kind_of_quantity&#x60;. The whole request is checked before anything is written, then applied in one transaction: either every mapping is made or none is. At most 500 mappings per request.  Requires an organization admin token. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setMetricGroupMappingsTest() throws ApiException {
+        SetMetricGroupMappingsRequest setMetricGroupMappingsRequest = null;
+        List<MetricGroupMapping> response = api.setMetricGroupMappings(setMetricGroupMappingsRequest);
         // TODO: test validations
     }
 

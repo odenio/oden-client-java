@@ -24,6 +24,7 @@ docs/DashboardExecuteRequestDashboard.md
 docs/DashboardExecuteResult.md
 docs/DashboardExecuteResultRange.md
 docs/DashboardsApi.md
+docs/DeleteMetricGroupRequest.md
 docs/DeleteMetricsRequest.md
 docs/Factory.md
 docs/GenericError.md
@@ -42,6 +43,8 @@ docs/MaintenanceWorkOrdersApi.md
 docs/Match.md
 docs/Metric.md
 docs/MetricGroup.md
+docs/MetricGroupLabel.md
+docs/MetricGroupMapping.md
 docs/MetricGroupsApi.md
 docs/MetricType.md
 docs/MetricsApi.md
@@ -68,6 +71,9 @@ docs/SearchMaintenanceWorkOrdersRequest.md
 docs/SearchMetricsRequest.md
 docs/SearchMetricsRequestMachine.md
 docs/SearchScrapYieldRequest.md
+docs/SetMetricGroupLabelsRequest.md
+docs/SetMetricGroupMappingsRequest.md
+docs/SetMetricGroupRequest.md
 docs/SetMetricsRequest.md
 docs/SetMetricsRequestMetricsInner.md
 docs/SetScrapYieldRequest.md
@@ -143,6 +149,7 @@ src/main/java/oden/model/DashboardExecuteRequest.java
 src/main/java/oden/model/DashboardExecuteRequestDashboard.java
 src/main/java/oden/model/DashboardExecuteResult.java
 src/main/java/oden/model/DashboardExecuteResultRange.java
+src/main/java/oden/model/DeleteMetricGroupRequest.java
 src/main/java/oden/model/DeleteMetricsRequest.java
 src/main/java/oden/model/Factory.java
 src/main/java/oden/model/GenericError.java
@@ -158,6 +165,8 @@ src/main/java/oden/model/MaintenanceWorkOrder.java
 src/main/java/oden/model/Match.java
 src/main/java/oden/model/Metric.java
 src/main/java/oden/model/MetricGroup.java
+src/main/java/oden/model/MetricGroupLabel.java
+src/main/java/oden/model/MetricGroupMapping.java
 src/main/java/oden/model/MetricType.java
 src/main/java/oden/model/OQLQuery.java
 src/main/java/oden/model/ParameterError.java
@@ -176,6 +185,9 @@ src/main/java/oden/model/SearchMaintenanceWorkOrdersRequest.java
 src/main/java/oden/model/SearchMetricsRequest.java
 src/main/java/oden/model/SearchMetricsRequestMachine.java
 src/main/java/oden/model/SearchScrapYieldRequest.java
+src/main/java/oden/model/SetMetricGroupLabelsRequest.java
+src/main/java/oden/model/SetMetricGroupMappingsRequest.java
+src/main/java/oden/model/SetMetricGroupRequest.java
 src/main/java/oden/model/SetMetricsRequest.java
 src/main/java/oden/model/SetMetricsRequestMetricsInner.java
 src/main/java/oden/model/SetScrapYieldRequest.java
@@ -222,6 +234,7 @@ src/test/java/oden/model/DashboardExecuteRequestDashboardTest.java
 src/test/java/oden/model/DashboardExecuteRequestTest.java
 src/test/java/oden/model/DashboardExecuteResultRangeTest.java
 src/test/java/oden/model/DashboardExecuteResultTest.java
+src/test/java/oden/model/DeleteMetricGroupRequestTest.java
 src/test/java/oden/model/DeleteMetricsRequestTest.java
 src/test/java/oden/model/FactoryTest.java
 src/test/java/oden/model/GenericErrorTest.java
@@ -235,6 +248,8 @@ src/test/java/oden/model/IntervalTypeTest.java
 src/test/java/oden/model/LineTest.java
 src/test/java/oden/model/MaintenanceWorkOrderTest.java
 src/test/java/oden/model/MatchTest.java
+src/test/java/oden/model/MetricGroupLabelTest.java
+src/test/java/oden/model/MetricGroupMappingTest.java
 src/test/java/oden/model/MetricGroupTest.java
 src/test/java/oden/model/MetricTest.java
 src/test/java/oden/model/MetricTypeTest.java
@@ -255,6 +270,9 @@ src/test/java/oden/model/SearchMaintenanceWorkOrdersRequestTest.java
 src/test/java/oden/model/SearchMetricsRequestMachineTest.java
 src/test/java/oden/model/SearchMetricsRequestTest.java
 src/test/java/oden/model/SearchScrapYieldRequestTest.java
+src/test/java/oden/model/SetMetricGroupLabelsRequestTest.java
+src/test/java/oden/model/SetMetricGroupMappingsRequestTest.java
+src/test/java/oden/model/SetMetricGroupRequestTest.java
 src/test/java/oden/model/SetMetricsRequestMetricsInnerTest.java
 src/test/java/oden/model/SetMetricsRequestTest.java
 src/test/java/oden/model/SetScrapYieldRequestTest.java

@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-21T17:39:34.425961876Z[Etc/UTC]
+  - Build date: 2026-12-21T18:01:14.692836160Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -233,7 +233,12 @@ Class | Method | HTTP request | Description
 *MaintenanceWorkOrdersApi* | [**deleteMaintenanceWorkOrder**](docs/MaintenanceWorkOrdersApi.md#deleteMaintenanceWorkOrder) | **POST** /v2/maintenance_work_order/delete | Delete a maintenance work order
 *MaintenanceWorkOrdersApi* | [**searchMaintenanceWorkOrders**](docs/MaintenanceWorkOrdersApi.md#searchMaintenanceWorkOrders) | **POST** /v2/maintenance_work_order/search | Search maintenance work orders
 *MaintenanceWorkOrdersApi* | [**setMaintenanceWorkOrder**](docs/MaintenanceWorkOrdersApi.md#setMaintenanceWorkOrder) | **POST** /v2/maintenance_work_order/set | Create or update a maintenance work order
+*MetricGroupsApi* | [**deleteMetricGroup**](docs/MetricGroupsApi.md#deleteMetricGroup) | **POST** /v2/metric_group/delete | Delete a metric group
+*MetricGroupsApi* | [**deleteMetricGroupMappings**](docs/MetricGroupsApi.md#deleteMetricGroupMappings) | **POST** /v2/metric_group_mappings/delete | Unmap metrics from metric groups
 *MetricGroupsApi* | [**searchMetricGroups**](docs/MetricGroupsApi.md#searchMetricGroups) | **POST** /v2/metric_group/search | Search metric groups
+*MetricGroupsApi* | [**setMetricGroup**](docs/MetricGroupsApi.md#setMetricGroup) | **POST** /v2/metric_group/set | Create or update a metric group
+*MetricGroupsApi* | [**setMetricGroupLabels**](docs/MetricGroupsApi.md#setMetricGroupLabels) | **POST** /v2/metric_group_labels/set | Replace a metric group&#39;s labels
+*MetricGroupsApi* | [**setMetricGroupMappings**](docs/MetricGroupsApi.md#setMetricGroupMappings) | **POST** /v2/metric_group_mappings/set | Map metrics into metric groups
 *MetricsApi* | [**deleteMetrics**](docs/MetricsApi.md#deleteMetrics) | **POST** /v2/metrics/delete | Delete raw metrics from a line
 *MetricsApi* | [**searchMetrics**](docs/MetricsApi.md#searchMetrics) | **POST** /v2/metrics/search | Search metrics on a line
 *MetricsApi* | [**setMetrics**](docs/MetricsApi.md#setMetrics) | **POST** /v2/metrics/set | Create or update raw metrics on a line
@@ -280,6 +285,7 @@ Class | Method | HTTP request | Description
  - [DashboardExecuteRequestDashboard](docs/DashboardExecuteRequestDashboard.md)
  - [DashboardExecuteResult](docs/DashboardExecuteResult.md)
  - [DashboardExecuteResultRange](docs/DashboardExecuteResultRange.md)
+ - [DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
  - [Factory](docs/Factory.md)
  - [GenericError](docs/GenericError.md)
@@ -295,6 +301,8 @@ Class | Method | HTTP request | Description
  - [Match](docs/Match.md)
  - [Metric](docs/Metric.md)
  - [MetricGroup](docs/MetricGroup.md)
+ - [MetricGroupLabel](docs/MetricGroupLabel.md)
+ - [MetricGroupMapping](docs/MetricGroupMapping.md)
  - [MetricType](docs/MetricType.md)
  - [OQLQuery](docs/OQLQuery.md)
  - [ParameterError](docs/ParameterError.md)
@@ -313,6 +321,9 @@ Class | Method | HTTP request | Description
  - [SearchMetricsRequest](docs/SearchMetricsRequest.md)
  - [SearchMetricsRequestMachine](docs/SearchMetricsRequestMachine.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
+ - [SetMetricGroupLabelsRequest](docs/SetMetricGroupLabelsRequest.md)
+ - [SetMetricGroupMappingsRequest](docs/SetMetricGroupMappingsRequest.md)
+ - [SetMetricGroupRequest](docs/SetMetricGroupRequest.md)
  - [SetMetricsRequest](docs/SetMetricsRequest.md)
  - [SetMetricsRequestMetricsInner](docs/SetMetricsRequestMetricsInner.md)
  - [SetScrapYieldRequest](docs/SetScrapYieldRequest.md)

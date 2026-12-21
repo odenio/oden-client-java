@@ -20,9 +20,12 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
 import oden.model.Match;
+import oden.model.MetricGroupLabel;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -50,7 +53,7 @@ import oden.JSON;
 /**
  * An object representing a metric group; a grouping of like metrics across lines, factories.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T17:39:34.425961876Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:01:14.692836160Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class MetricGroup {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -72,12 +75,24 @@ public class MetricGroup {
   @javax.annotation.Nullable
   private String unitKindOfQuantity;
 
+  public static final String SERIALIZED_NAME_LABELS = "labels";
+  @SerializedName(SERIALIZED_NAME_LABELS)
+  @javax.annotation.Nullable
+  private List<MetricGroupLabel> labels = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_MATCH = "match";
   @SerializedName(SERIALIZED_NAME_MATCH)
   @javax.annotation.Nullable
   private Match match = Match.UNIQUE;
 
   public MetricGroup() {
+  }
+
+  public MetricGroup(
+     List<MetricGroupLabel> labels
+  ) {
+    this();
+    this.labels = labels;
   }
 
   public MetricGroup name(@javax.annotation.Nullable String name) {
@@ -156,6 +171,17 @@ public class MetricGroup {
   }
 
 
+  /**
+   * The group&#39;s labels. Returned by search and by the metric group write endpoints; ignored on input. 
+   * @return labels
+   */
+  @javax.annotation.Nullable
+  public List<MetricGroupLabel> getLabels() {
+    return labels;
+  }
+
+
+
   public MetricGroup match(@javax.annotation.Nullable Match match) {
     this.match = match;
     return this;
@@ -189,12 +215,13 @@ public class MetricGroup {
         Objects.equals(this.description, metricGroup.description) &&
         Objects.equals(this.id, metricGroup.id) &&
         Objects.equals(this.unitKindOfQuantity, metricGroup.unitKindOfQuantity) &&
+        Objects.equals(this.labels, metricGroup.labels) &&
         Objects.equals(this.match, metricGroup.match);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, description, id, unitKindOfQuantity, match);
+    return Objects.hash(name, description, id, unitKindOfQuantity, labels, match);
   }
 
   @Override
@@ -205,6 +232,7 @@ public class MetricGroup {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    unitKindOfQuantity: ").append(toIndentedString(unitKindOfQuantity)).append("\n");
+    sb.append("    labels: ").append(toIndentedString(labels)).append("\n");
     sb.append("    match: ").append(toIndentedString(match)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -224,7 +252,7 @@ public class MetricGroup {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("name", "description", "id", "unit_kind_of_quantity", "match"));
+    openapiFields = new HashSet<String>(Arrays.asList("name", "description", "id", "unit_kind_of_quantity", "labels", "match"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -262,6 +290,20 @@ public class MetricGroup {
       }
       if ((jsonObj.get("unit_kind_of_quantity") != null && !jsonObj.get("unit_kind_of_quantity").isJsonNull()) && !jsonObj.get("unit_kind_of_quantity").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `unit_kind_of_quantity` to be a primitive type in the JSON string but got `%s`", jsonObj.get("unit_kind_of_quantity").toString()));
+      }
+      if (jsonObj.get("labels") != null && !jsonObj.get("labels").isJsonNull()) {
+        JsonArray jsonArraylabels = jsonObj.getAsJsonArray("labels");
+        if (jsonArraylabels != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("labels").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `labels` to be an array in the JSON string but got `%s`", jsonObj.get("labels").toString()));
+          }
+
+          // validate the optional field `labels` (array)
+          for (int i = 0; i < jsonArraylabels.size(); i++) {
+            MetricGroupLabel.validateJsonElement(jsonArraylabels.get(i));
+          };
+        }
       }
       // validate the optional field `match`
       if (jsonObj.get("match") != null && !jsonObj.get("match").isJsonNull()) {

@@ -52,7 +52,7 @@ import oden.JSON;
 /**
  * Raw metrics to create or update so that they end up on &#x60;line&#x60;.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T17:39:34.425961876Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T18:01:14.692836160Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class SetMetricsRequest {
   public static final String SERIALIZED_NAME_LINE = "line";
   @SerializedName(SERIALIZED_NAME_LINE)
