@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-11-11T03:43:26.765109921Z[Etc/UTC]
+  - Build date: 2026-12-21T17:39:34.425961876Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -234,6 +234,9 @@ Class | Method | HTTP request | Description
 *MaintenanceWorkOrdersApi* | [**searchMaintenanceWorkOrders**](docs/MaintenanceWorkOrdersApi.md#searchMaintenanceWorkOrders) | **POST** /v2/maintenance_work_order/search | Search maintenance work orders
 *MaintenanceWorkOrdersApi* | [**setMaintenanceWorkOrder**](docs/MaintenanceWorkOrdersApi.md#setMaintenanceWorkOrder) | **POST** /v2/maintenance_work_order/set | Create or update a maintenance work order
 *MetricGroupsApi* | [**searchMetricGroups**](docs/MetricGroupsApi.md#searchMetricGroups) | **POST** /v2/metric_group/search | Search metric groups
+*MetricsApi* | [**deleteMetrics**](docs/MetricsApi.md#deleteMetrics) | **POST** /v2/metrics/delete | Delete raw metrics from a line
+*MetricsApi* | [**searchMetrics**](docs/MetricsApi.md#searchMetrics) | **POST** /v2/metrics/search | Search metrics on a line
+*MetricsApi* | [**setMetrics**](docs/MetricsApi.md#setMetrics) | **POST** /v2/metrics/set | Create or update raw metrics on a line
 *OqlApi* | [**runOqlQuery**](docs/OqlApi.md#runOqlQuery) | **POST** /v2/oql/query | Run an OQL query
 *ProductAttributesApi* | [**searchProductAttributes**](docs/ProductAttributesApi.md#searchProductAttributes) | **POST** /v2/product_attribute/search | Search product attributes
 *ProductAttributesApi* | [**setProductAttribute**](docs/ProductAttributesApi.md#setProductAttribute) | **POST** /v2/product_attribute/set | Create or update a product attribute
@@ -277,6 +280,7 @@ Class | Method | HTTP request | Description
  - [DashboardExecuteRequestDashboard](docs/DashboardExecuteRequestDashboard.md)
  - [DashboardExecuteResult](docs/DashboardExecuteResult.md)
  - [DashboardExecuteResultRange](docs/DashboardExecuteResultRange.md)
+ - [DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
  - [Factory](docs/Factory.md)
  - [GenericError](docs/GenericError.md)
  - [Interval](docs/Interval.md)
@@ -289,7 +293,9 @@ Class | Method | HTTP request | Description
  - [Line](docs/Line.md)
  - [MaintenanceWorkOrder](docs/MaintenanceWorkOrder.md)
  - [Match](docs/Match.md)
+ - [Metric](docs/Metric.md)
  - [MetricGroup](docs/MetricGroup.md)
+ - [MetricType](docs/MetricType.md)
  - [OQLQuery](docs/OQLQuery.md)
  - [ParameterError](docs/ParameterError.md)
  - [Product](docs/Product.md)
@@ -304,7 +310,11 @@ Class | Method | HTTP request | Description
  - [SearchLines409Response](docs/SearchLines409Response.md)
  - [SearchLines500Response](docs/SearchLines500Response.md)
  - [SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
+ - [SearchMetricsRequest](docs/SearchMetricsRequest.md)
+ - [SearchMetricsRequestMachine](docs/SearchMetricsRequestMachine.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
+ - [SetMetricsRequest](docs/SetMetricsRequest.md)
+ - [SetMetricsRequestMetricsInner](docs/SetMetricsRequestMetricsInner.md)
  - [SetScrapYieldRequest](docs/SetScrapYieldRequest.md)
  - [StateCategory](docs/StateCategory.md)
  - [StateCategoryDetail](docs/StateCategoryDetail.md)

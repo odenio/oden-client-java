@@ -50,7 +50,7 @@ import oden.JSON;
 /**
  * BulkDeleteIntervals200Response
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-11T03:43:26.765109921Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T17:39:34.425961876Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class BulkDeleteIntervals200Response {
   public static final String SERIALIZED_NAME_NUM_DELETED = "num_deleted";
   @SerializedName(SERIALIZED_NAME_NUM_DELETED)
