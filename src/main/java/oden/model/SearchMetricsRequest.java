@@ -52,7 +52,7 @@ import oden.JSON;
 /**
  * Filters for a metric search on one line. &#x60;line&#x60; is required; the other filters are combined with AND.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T19:39:33.981397603Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T20:21:31.386220054Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class SearchMetricsRequest {
   public static final String SERIALIZED_NAME_LINE = "line";
   @SerializedName(SERIALIZED_NAME_LINE)

@@ -16,16 +16,23 @@ package oden.api;
 import oden.ApiException;
 import oden.model.BulkDeleteIntervals200Response;
 import oden.model.BulkUpdateIntervals200Response;
+import oden.model.DeleteMetricIntervalTypeMappingRequest;
 import oden.model.GenericError;
 import oden.model.Interval;
 import oden.model.IntervalBulkCreate;
 import oden.model.IntervalBulkDelete;
 import oden.model.IntervalBulkUpdate;
 import oden.model.IntervalType;
+import oden.model.IntervalTypeLineWorkflow;
 import oden.model.IntervalTypeSet;
+import oden.model.MetricIntervalTypeMapping;
+import oden.model.SearchIntervalTypeLineWorkflowsRequest;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines409Response;
 import oden.model.SearchLines500Response;
+import oden.model.SearchMetricIntervalTypeMappingsRequest;
+import oden.model.SetIntervalTypeLineWorkflowsRequest;
+import oden.model.SetMetricIntervalTypeMappingRequest;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -113,6 +120,34 @@ public class IntervalsApiTest {
     }
 
     /**
+     * Unmap a metric from its custom interval type
+     *
+     * Stop a metric from feeding its custom interval type. &#x60;metric_id&#x60; is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type&#39;s workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response&#39;s &#x60;workflow_type&#x60; is the workflow left on the line (&#x60;NONE&#x60; when removed). Requires an organization admin and write permission on the metric&#39;s line. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteMetricIntervalTypeMappingTest() throws ApiException {
+        DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest = null;
+        MetricIntervalTypeMapping response = api.deleteMetricIntervalTypeMapping(deleteMetricIntervalTypeMappingRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Search per-line workflows of custom interval types
+     *
+     * List the per-line workflow (&#x60;AUTO&#x60;, &#x60;MANUAL&#x60;, or &#x60;OFF&#x60;) configured for custom interval types.  Scope the search with either &#x60;lines&#x60; (one or more lines, by id or by name plus factory) or &#x60;factory&#x60; (every line in that factory). One of the two is required. Add &#x60;interval_type&#x60; (id or name, as returned by &#x60;search_interval_types&#x60;) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void searchIntervalTypeLineWorkflowsTest() throws ApiException {
+        SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest = null;
+        List<IntervalTypeLineWorkflow> response = api.searchIntervalTypeLineWorkflows(searchIntervalTypeLineWorkflowsRequest);
+        // TODO: test validations
+    }
+
+    /**
      * Search interval types
      *
      * Search for Interval Types by &#x60;name&#x60;, &#x60;id&#x60;, or just &#x60;match: all&#x60; to return all Interval Types associated with the your organization. Basic Interval Types -- &#x60;RUN&#x60;, &#x60;BATCH&#x60;, and &#x60;STATE&#x60; -- are dedicated interval types that come out-of-the-box with Oden. Custom Interval Types may be created by users. 
@@ -141,6 +176,20 @@ public class IntervalsApiTest {
     }
 
     /**
+     * Search metric to custom interval type mappings
+     *
+     * List the metrics that feed custom interval types. A mapped metric&#39;s values become intervals of the mapped type on the metric&#39;s line (when the type&#39;s workflow on that line is &#x60;AUTO&#x60;).  Scope the search with &#x60;metric_id&#x60;, &#x60;lines&#x60;, or &#x60;factory&#x60;; at least one is required. Add &#x60;interval_type&#x60; (id or name) to only return mappings to that type. Each result includes the type&#39;s current workflow on the metric&#39;s line (&#x60;NONE&#x60; if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void searchMetricIntervalTypeMappingsTest() throws ApiException {
+        SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest = null;
+        List<MetricIntervalTypeMapping> response = api.searchMetricIntervalTypeMappings(searchMetricIntervalTypeMappingsRequest);
+        // TODO: test validations
+    }
+
+    /**
      * Create or update an interval
      *
      * Create or update an Interval.  Must include &#x60;line&#x60; and &#x60;type&#x60;. &#x60;match&#x60; must be omitted, &#x60;unique&#x60; or &#x60;last&#x60;   - If &#x60;id&#x60; is not supplied, a new Interval will be created.   - If &#x60;id&#x60; is supplied, existing Interval will be updated. This interval&#39;s start time can be modified using &#x60;start_time&#x60; field.  To update a specific interval supply the &#x60;id&#x60; of that interval.  If the interval exists with all the same parameters nothing is done.  To update the most recent Interval of a given &#x60;type&#x60; on a &#x60;line&#x60; one may use &#x60;match: last&#x60; and omit &#x60;id&#x60;  For &#x60;RUN&#x60; type: if &#x60;product&#x60; and/or &#x60;product_mapping&#x60; does not exist a new one will be created. Further a &#x60;target&#x60; may be set by adding a &#x60;target&#x60; to the metadata field. The &#x60;line&#x60; and &#x60;product&#x60; for this target will be the same as the interval.  Please see examples for more specific information. 
@@ -165,6 +214,34 @@ public class IntervalsApiTest {
     public void setIntervalTypeTest() throws ApiException {
         IntervalTypeSet intervalTypeSet = null;
         IntervalType response = api.setIntervalType(intervalTypeSet);
+        // TODO: test validations
+    }
+
+    /**
+     * Set per-line workflows of a custom interval type
+     *
+     * Set the workflow of one custom interval type on one or more lines. &#x60;interval_type&#x60; (id or name) and &#x60;workflows&#x60; (at least one &#x60;{line, workflow_type}&#x60; entry) are required.  &#x60;workflow_type&#x60; is the desired state on that line: - &#x60;AUTO&#x60;: intervals of this type are generated automatically (from a mapped metric; see   &#x60;set_metric_interval_type_mapping&#x60;). - &#x60;MANUAL&#x60;: intervals are entered by operators. - &#x60;OFF&#x60;: the type is disabled on the line but its workflow row is kept. - &#x60;NONE&#x60;: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line&#39;s factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through &#x60;set_interval_type&#x60; cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (&#x60;NONE&#x60; for removed). 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setIntervalTypeLineWorkflowsTest() throws ApiException {
+        SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest = null;
+        List<IntervalTypeLineWorkflow> response = api.setIntervalTypeLineWorkflows(setIntervalTypeLineWorkflowsRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Map a metric to a custom interval type
+     *
+     * Make a metric feed a custom interval type on the metric&#39;s line. &#x60;metric_id&#x60; and &#x60;interval_type&#x60; (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type&#39;s workflow on the line is &#x60;AUTO&#x60;, this also sets that workflow to &#x60;AUTO&#x60; on the metric&#39;s line (creating it, or switching it from &#x60;MANUAL&#x60;/&#x60;OFF&#x60;). The workflow of a previously mapped type is left as it was. If the type has never been used on the line&#39;s factory it is registered there first (same rule as &#x60;set_interval_type_line_workflows&#x60;). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller&#39;s organization. Requires an organization admin and write permission on the metric&#39;s line. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setMetricIntervalTypeMappingTest() throws ApiException {
+        SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest = null;
+        MetricIntervalTypeMapping response = api.setMetricIntervalTypeMapping(setMetricIntervalTypeMappingRequest);
         // TODO: test validations
     }
 

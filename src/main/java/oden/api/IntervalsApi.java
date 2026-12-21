@@ -29,16 +29,23 @@ import java.io.IOException;
 
 import oden.model.BulkDeleteIntervals200Response;
 import oden.model.BulkUpdateIntervals200Response;
+import oden.model.DeleteMetricIntervalTypeMappingRequest;
 import oden.model.GenericError;
 import oden.model.Interval;
 import oden.model.IntervalBulkCreate;
 import oden.model.IntervalBulkDelete;
 import oden.model.IntervalBulkUpdate;
 import oden.model.IntervalType;
+import oden.model.IntervalTypeLineWorkflow;
 import oden.model.IntervalTypeSet;
+import oden.model.MetricIntervalTypeMapping;
+import oden.model.SearchIntervalTypeLineWorkflowsRequest;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines409Response;
 import oden.model.SearchLines500Response;
+import oden.model.SearchMetricIntervalTypeMappingsRequest;
+import oden.model.SetIntervalTypeLineWorkflowsRequest;
+import oden.model.SetMetricIntervalTypeMappingRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -831,6 +838,296 @@ public class IntervalsApi {
         return localVarCall;
     }
     /**
+     * Build call for deleteMetricIntervalTypeMapping
+     * @param deleteMetricIntervalTypeMappingRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The removed mapping. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteMetricIntervalTypeMappingCall(@javax.annotation.Nonnull DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = deleteMetricIntervalTypeMappingRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/metric_interval_type_mapping/delete";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteMetricIntervalTypeMappingValidateBeforeCall(@javax.annotation.Nonnull DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'deleteMetricIntervalTypeMappingRequest' is set
+        if (deleteMetricIntervalTypeMappingRequest == null) {
+            throw new ApiException("Missing the required parameter 'deleteMetricIntervalTypeMappingRequest' when calling deleteMetricIntervalTypeMapping(Async)");
+        }
+
+        return deleteMetricIntervalTypeMappingCall(deleteMetricIntervalTypeMappingRequest, _callback);
+
+    }
+
+    /**
+     * Unmap a metric from its custom interval type
+     * Stop a metric from feeding its custom interval type. &#x60;metric_id&#x60; is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type&#39;s workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response&#39;s &#x60;workflow_type&#x60; is the workflow left on the line (&#x60;NONE&#x60; when removed). Requires an organization admin and write permission on the metric&#39;s line. 
+     * @param deleteMetricIntervalTypeMappingRequest  (required)
+     * @return MetricIntervalTypeMapping
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The removed mapping. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public MetricIntervalTypeMapping deleteMetricIntervalTypeMapping(@javax.annotation.Nonnull DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest) throws ApiException {
+        ApiResponse<MetricIntervalTypeMapping> localVarResp = deleteMetricIntervalTypeMappingWithHttpInfo(deleteMetricIntervalTypeMappingRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Unmap a metric from its custom interval type
+     * Stop a metric from feeding its custom interval type. &#x60;metric_id&#x60; is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type&#39;s workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response&#39;s &#x60;workflow_type&#x60; is the workflow left on the line (&#x60;NONE&#x60; when removed). Requires an organization admin and write permission on the metric&#39;s line. 
+     * @param deleteMetricIntervalTypeMappingRequest  (required)
+     * @return ApiResponse&lt;MetricIntervalTypeMapping&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The removed mapping. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<MetricIntervalTypeMapping> deleteMetricIntervalTypeMappingWithHttpInfo(@javax.annotation.Nonnull DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest) throws ApiException {
+        okhttp3.Call localVarCall = deleteMetricIntervalTypeMappingValidateBeforeCall(deleteMetricIntervalTypeMappingRequest, null);
+        Type localVarReturnType = new TypeToken<MetricIntervalTypeMapping>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Unmap a metric from its custom interval type (asynchronously)
+     * Stop a metric from feeding its custom interval type. &#x60;metric_id&#x60; is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type&#39;s workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response&#39;s &#x60;workflow_type&#x60; is the workflow left on the line (&#x60;NONE&#x60; when removed). Requires an organization admin and write permission on the metric&#39;s line. 
+     * @param deleteMetricIntervalTypeMappingRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The removed mapping. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteMetricIntervalTypeMappingAsync(@javax.annotation.Nonnull DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest, final ApiCallback<MetricIntervalTypeMapping> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteMetricIntervalTypeMappingValidateBeforeCall(deleteMetricIntervalTypeMappingRequest, _callback);
+        Type localVarReturnType = new TypeToken<MetricIntervalTypeMapping>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for searchIntervalTypeLineWorkflows
+     * @param searchIntervalTypeLineWorkflowsRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The configured workflows. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchIntervalTypeLineWorkflowsCall(@javax.annotation.Nonnull SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = searchIntervalTypeLineWorkflowsRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/interval_type_line_workflows/search";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call searchIntervalTypeLineWorkflowsValidateBeforeCall(@javax.annotation.Nonnull SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchIntervalTypeLineWorkflowsRequest' is set
+        if (searchIntervalTypeLineWorkflowsRequest == null) {
+            throw new ApiException("Missing the required parameter 'searchIntervalTypeLineWorkflowsRequest' when calling searchIntervalTypeLineWorkflows(Async)");
+        }
+
+        return searchIntervalTypeLineWorkflowsCall(searchIntervalTypeLineWorkflowsRequest, _callback);
+
+    }
+
+    /**
+     * Search per-line workflows of custom interval types
+     * List the per-line workflow (&#x60;AUTO&#x60;, &#x60;MANUAL&#x60;, or &#x60;OFF&#x60;) configured for custom interval types.  Scope the search with either &#x60;lines&#x60; (one or more lines, by id or by name plus factory) or &#x60;factory&#x60; (every line in that factory). One of the two is required. Add &#x60;interval_type&#x60; (id or name, as returned by &#x60;search_interval_types&#x60;) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+     * @param searchIntervalTypeLineWorkflowsRequest  (required)
+     * @return List&lt;IntervalTypeLineWorkflow&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The configured workflows. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public List<IntervalTypeLineWorkflow> searchIntervalTypeLineWorkflows(@javax.annotation.Nonnull SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest) throws ApiException {
+        ApiResponse<List<IntervalTypeLineWorkflow>> localVarResp = searchIntervalTypeLineWorkflowsWithHttpInfo(searchIntervalTypeLineWorkflowsRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Search per-line workflows of custom interval types
+     * List the per-line workflow (&#x60;AUTO&#x60;, &#x60;MANUAL&#x60;, or &#x60;OFF&#x60;) configured for custom interval types.  Scope the search with either &#x60;lines&#x60; (one or more lines, by id or by name plus factory) or &#x60;factory&#x60; (every line in that factory). One of the two is required. Add &#x60;interval_type&#x60; (id or name, as returned by &#x60;search_interval_types&#x60;) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+     * @param searchIntervalTypeLineWorkflowsRequest  (required)
+     * @return ApiResponse&lt;List&lt;IntervalTypeLineWorkflow&gt;&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The configured workflows. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<List<IntervalTypeLineWorkflow>> searchIntervalTypeLineWorkflowsWithHttpInfo(@javax.annotation.Nonnull SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest) throws ApiException {
+        okhttp3.Call localVarCall = searchIntervalTypeLineWorkflowsValidateBeforeCall(searchIntervalTypeLineWorkflowsRequest, null);
+        Type localVarReturnType = new TypeToken<List<IntervalTypeLineWorkflow>>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Search per-line workflows of custom interval types (asynchronously)
+     * List the per-line workflow (&#x60;AUTO&#x60;, &#x60;MANUAL&#x60;, or &#x60;OFF&#x60;) configured for custom interval types.  Scope the search with either &#x60;lines&#x60; (one or more lines, by id or by name plus factory) or &#x60;factory&#x60; (every line in that factory). One of the two is required. Add &#x60;interval_type&#x60; (id or name, as returned by &#x60;search_interval_types&#x60;) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+     * @param searchIntervalTypeLineWorkflowsRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The configured workflows. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchIntervalTypeLineWorkflowsAsync(@javax.annotation.Nonnull SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest, final ApiCallback<List<IntervalTypeLineWorkflow>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = searchIntervalTypeLineWorkflowsValidateBeforeCall(searchIntervalTypeLineWorkflowsRequest, _callback);
+        Type localVarReturnType = new TypeToken<List<IntervalTypeLineWorkflow>>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for searchIntervalTypes
      * @param intervalType  (required)
      * @param _callback Callback for upload/download progress
@@ -1129,6 +1426,153 @@ public class IntervalsApi {
         return localVarCall;
     }
     /**
+     * Build call for searchMetricIntervalTypeMappings
+     * @param searchMetricIntervalTypeMappingsRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The matching mappings. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchMetricIntervalTypeMappingsCall(@javax.annotation.Nonnull SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = searchMetricIntervalTypeMappingsRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/metric_interval_type_mapping/search";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call searchMetricIntervalTypeMappingsValidateBeforeCall(@javax.annotation.Nonnull SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchMetricIntervalTypeMappingsRequest' is set
+        if (searchMetricIntervalTypeMappingsRequest == null) {
+            throw new ApiException("Missing the required parameter 'searchMetricIntervalTypeMappingsRequest' when calling searchMetricIntervalTypeMappings(Async)");
+        }
+
+        return searchMetricIntervalTypeMappingsCall(searchMetricIntervalTypeMappingsRequest, _callback);
+
+    }
+
+    /**
+     * Search metric to custom interval type mappings
+     * List the metrics that feed custom interval types. A mapped metric&#39;s values become intervals of the mapped type on the metric&#39;s line (when the type&#39;s workflow on that line is &#x60;AUTO&#x60;).  Scope the search with &#x60;metric_id&#x60;, &#x60;lines&#x60;, or &#x60;factory&#x60;; at least one is required. Add &#x60;interval_type&#x60; (id or name) to only return mappings to that type. Each result includes the type&#39;s current workflow on the metric&#39;s line (&#x60;NONE&#x60; if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+     * @param searchMetricIntervalTypeMappingsRequest  (required)
+     * @return List&lt;MetricIntervalTypeMapping&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The matching mappings. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public List<MetricIntervalTypeMapping> searchMetricIntervalTypeMappings(@javax.annotation.Nonnull SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest) throws ApiException {
+        ApiResponse<List<MetricIntervalTypeMapping>> localVarResp = searchMetricIntervalTypeMappingsWithHttpInfo(searchMetricIntervalTypeMappingsRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Search metric to custom interval type mappings
+     * List the metrics that feed custom interval types. A mapped metric&#39;s values become intervals of the mapped type on the metric&#39;s line (when the type&#39;s workflow on that line is &#x60;AUTO&#x60;).  Scope the search with &#x60;metric_id&#x60;, &#x60;lines&#x60;, or &#x60;factory&#x60;; at least one is required. Add &#x60;interval_type&#x60; (id or name) to only return mappings to that type. Each result includes the type&#39;s current workflow on the metric&#39;s line (&#x60;NONE&#x60; if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+     * @param searchMetricIntervalTypeMappingsRequest  (required)
+     * @return ApiResponse&lt;List&lt;MetricIntervalTypeMapping&gt;&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The matching mappings. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<List<MetricIntervalTypeMapping>> searchMetricIntervalTypeMappingsWithHttpInfo(@javax.annotation.Nonnull SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest) throws ApiException {
+        okhttp3.Call localVarCall = searchMetricIntervalTypeMappingsValidateBeforeCall(searchMetricIntervalTypeMappingsRequest, null);
+        Type localVarReturnType = new TypeToken<List<MetricIntervalTypeMapping>>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Search metric to custom interval type mappings (asynchronously)
+     * List the metrics that feed custom interval types. A mapped metric&#39;s values become intervals of the mapped type on the metric&#39;s line (when the type&#39;s workflow on that line is &#x60;AUTO&#x60;).  Scope the search with &#x60;metric_id&#x60;, &#x60;lines&#x60;, or &#x60;factory&#x60;; at least one is required. Add &#x60;interval_type&#x60; (id or name) to only return mappings to that type. Each result includes the type&#39;s current workflow on the metric&#39;s line (&#x60;NONE&#x60; if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+     * @param searchMetricIntervalTypeMappingsRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The matching mappings. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchMetricIntervalTypeMappingsAsync(@javax.annotation.Nonnull SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest, final ApiCallback<List<MetricIntervalTypeMapping>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = searchMetricIntervalTypeMappingsValidateBeforeCall(searchMetricIntervalTypeMappingsRequest, _callback);
+        Type localVarReturnType = new TypeToken<List<MetricIntervalTypeMapping>>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for setInterval
      * @param interval  (required)
      * @param _callback Callback for upload/download progress
@@ -1415,6 +1859,300 @@ public class IntervalsApi {
 
         okhttp3.Call localVarCall = setIntervalTypeValidateBeforeCall(intervalTypeSet, _callback);
         Type localVarReturnType = new TypeToken<IntervalType>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setIntervalTypeLineWorkflows
+     * @param setIntervalTypeLineWorkflowsRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The resulting workflow on every requested line. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setIntervalTypeLineWorkflowsCall(@javax.annotation.Nonnull SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = setIntervalTypeLineWorkflowsRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/interval_type_line_workflows/set";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setIntervalTypeLineWorkflowsValidateBeforeCall(@javax.annotation.Nonnull SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'setIntervalTypeLineWorkflowsRequest' is set
+        if (setIntervalTypeLineWorkflowsRequest == null) {
+            throw new ApiException("Missing the required parameter 'setIntervalTypeLineWorkflowsRequest' when calling setIntervalTypeLineWorkflows(Async)");
+        }
+
+        return setIntervalTypeLineWorkflowsCall(setIntervalTypeLineWorkflowsRequest, _callback);
+
+    }
+
+    /**
+     * Set per-line workflows of a custom interval type
+     * Set the workflow of one custom interval type on one or more lines. &#x60;interval_type&#x60; (id or name) and &#x60;workflows&#x60; (at least one &#x60;{line, workflow_type}&#x60; entry) are required.  &#x60;workflow_type&#x60; is the desired state on that line: - &#x60;AUTO&#x60;: intervals of this type are generated automatically (from a mapped metric; see   &#x60;set_metric_interval_type_mapping&#x60;). - &#x60;MANUAL&#x60;: intervals are entered by operators. - &#x60;OFF&#x60;: the type is disabled on the line but its workflow row is kept. - &#x60;NONE&#x60;: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line&#39;s factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through &#x60;set_interval_type&#x60; cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (&#x60;NONE&#x60; for removed). 
+     * @param setIntervalTypeLineWorkflowsRequest  (required)
+     * @return List&lt;IntervalTypeLineWorkflow&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The resulting workflow on every requested line. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public List<IntervalTypeLineWorkflow> setIntervalTypeLineWorkflows(@javax.annotation.Nonnull SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest) throws ApiException {
+        ApiResponse<List<IntervalTypeLineWorkflow>> localVarResp = setIntervalTypeLineWorkflowsWithHttpInfo(setIntervalTypeLineWorkflowsRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Set per-line workflows of a custom interval type
+     * Set the workflow of one custom interval type on one or more lines. &#x60;interval_type&#x60; (id or name) and &#x60;workflows&#x60; (at least one &#x60;{line, workflow_type}&#x60; entry) are required.  &#x60;workflow_type&#x60; is the desired state on that line: - &#x60;AUTO&#x60;: intervals of this type are generated automatically (from a mapped metric; see   &#x60;set_metric_interval_type_mapping&#x60;). - &#x60;MANUAL&#x60;: intervals are entered by operators. - &#x60;OFF&#x60;: the type is disabled on the line but its workflow row is kept. - &#x60;NONE&#x60;: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line&#39;s factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through &#x60;set_interval_type&#x60; cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (&#x60;NONE&#x60; for removed). 
+     * @param setIntervalTypeLineWorkflowsRequest  (required)
+     * @return ApiResponse&lt;List&lt;IntervalTypeLineWorkflow&gt;&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The resulting workflow on every requested line. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<List<IntervalTypeLineWorkflow>> setIntervalTypeLineWorkflowsWithHttpInfo(@javax.annotation.Nonnull SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest) throws ApiException {
+        okhttp3.Call localVarCall = setIntervalTypeLineWorkflowsValidateBeforeCall(setIntervalTypeLineWorkflowsRequest, null);
+        Type localVarReturnType = new TypeToken<List<IntervalTypeLineWorkflow>>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Set per-line workflows of a custom interval type (asynchronously)
+     * Set the workflow of one custom interval type on one or more lines. &#x60;interval_type&#x60; (id or name) and &#x60;workflows&#x60; (at least one &#x60;{line, workflow_type}&#x60; entry) are required.  &#x60;workflow_type&#x60; is the desired state on that line: - &#x60;AUTO&#x60;: intervals of this type are generated automatically (from a mapped metric; see   &#x60;set_metric_interval_type_mapping&#x60;). - &#x60;MANUAL&#x60;: intervals are entered by operators. - &#x60;OFF&#x60;: the type is disabled on the line but its workflow row is kept. - &#x60;NONE&#x60;: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line&#39;s factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through &#x60;set_interval_type&#x60; cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (&#x60;NONE&#x60; for removed). 
+     * @param setIntervalTypeLineWorkflowsRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The resulting workflow on every requested line. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setIntervalTypeLineWorkflowsAsync(@javax.annotation.Nonnull SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest, final ApiCallback<List<IntervalTypeLineWorkflow>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setIntervalTypeLineWorkflowsValidateBeforeCall(setIntervalTypeLineWorkflowsRequest, _callback);
+        Type localVarReturnType = new TypeToken<List<IntervalTypeLineWorkflow>>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setMetricIntervalTypeMapping
+     * @param setMetricIntervalTypeMappingRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The mapping after set. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setMetricIntervalTypeMappingCall(@javax.annotation.Nonnull SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = setMetricIntervalTypeMappingRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/metric_interval_type_mapping/set";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setMetricIntervalTypeMappingValidateBeforeCall(@javax.annotation.Nonnull SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'setMetricIntervalTypeMappingRequest' is set
+        if (setMetricIntervalTypeMappingRequest == null) {
+            throw new ApiException("Missing the required parameter 'setMetricIntervalTypeMappingRequest' when calling setMetricIntervalTypeMapping(Async)");
+        }
+
+        return setMetricIntervalTypeMappingCall(setMetricIntervalTypeMappingRequest, _callback);
+
+    }
+
+    /**
+     * Map a metric to a custom interval type
+     * Make a metric feed a custom interval type on the metric&#39;s line. &#x60;metric_id&#x60; and &#x60;interval_type&#x60; (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type&#39;s workflow on the line is &#x60;AUTO&#x60;, this also sets that workflow to &#x60;AUTO&#x60; on the metric&#39;s line (creating it, or switching it from &#x60;MANUAL&#x60;/&#x60;OFF&#x60;). The workflow of a previously mapped type is left as it was. If the type has never been used on the line&#39;s factory it is registered there first (same rule as &#x60;set_interval_type_line_workflows&#x60;). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller&#39;s organization. Requires an organization admin and write permission on the metric&#39;s line. 
+     * @param setMetricIntervalTypeMappingRequest  (required)
+     * @return MetricIntervalTypeMapping
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The mapping after set. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public MetricIntervalTypeMapping setMetricIntervalTypeMapping(@javax.annotation.Nonnull SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest) throws ApiException {
+        ApiResponse<MetricIntervalTypeMapping> localVarResp = setMetricIntervalTypeMappingWithHttpInfo(setMetricIntervalTypeMappingRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Map a metric to a custom interval type
+     * Make a metric feed a custom interval type on the metric&#39;s line. &#x60;metric_id&#x60; and &#x60;interval_type&#x60; (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type&#39;s workflow on the line is &#x60;AUTO&#x60;, this also sets that workflow to &#x60;AUTO&#x60; on the metric&#39;s line (creating it, or switching it from &#x60;MANUAL&#x60;/&#x60;OFF&#x60;). The workflow of a previously mapped type is left as it was. If the type has never been used on the line&#39;s factory it is registered there first (same rule as &#x60;set_interval_type_line_workflows&#x60;). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller&#39;s organization. Requires an organization admin and write permission on the metric&#39;s line. 
+     * @param setMetricIntervalTypeMappingRequest  (required)
+     * @return ApiResponse&lt;MetricIntervalTypeMapping&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The mapping after set. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<MetricIntervalTypeMapping> setMetricIntervalTypeMappingWithHttpInfo(@javax.annotation.Nonnull SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest) throws ApiException {
+        okhttp3.Call localVarCall = setMetricIntervalTypeMappingValidateBeforeCall(setMetricIntervalTypeMappingRequest, null);
+        Type localVarReturnType = new TypeToken<MetricIntervalTypeMapping>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Map a metric to a custom interval type (asynchronously)
+     * Make a metric feed a custom interval type on the metric&#39;s line. &#x60;metric_id&#x60; and &#x60;interval_type&#x60; (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type&#39;s workflow on the line is &#x60;AUTO&#x60;, this also sets that workflow to &#x60;AUTO&#x60; on the metric&#39;s line (creating it, or switching it from &#x60;MANUAL&#x60;/&#x60;OFF&#x60;). The workflow of a previously mapped type is left as it was. If the type has never been used on the line&#39;s factory it is registered there first (same rule as &#x60;set_interval_type_line_workflows&#x60;). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller&#39;s organization. Requires an organization admin and write permission on the metric&#39;s line. 
+     * @param setMetricIntervalTypeMappingRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The mapping after set. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setMetricIntervalTypeMappingAsync(@javax.annotation.Nonnull SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest, final ApiCallback<MetricIntervalTypeMapping> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setMetricIntervalTypeMappingValidateBeforeCall(setMetricIntervalTypeMappingRequest, _callback);
+        Type localVarReturnType = new TypeToken<MetricIntervalTypeMapping>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

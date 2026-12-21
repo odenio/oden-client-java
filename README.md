@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-21T19:39:33.981397603Z[Etc/UTC]
+  - Build date: 2026-12-21T20:21:31.386220054Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -226,10 +226,15 @@ Class | Method | HTTP request | Description
 *IntervalsApi* | [**bulkUpdateIntervals**](docs/IntervalsApi.md#bulkUpdateIntervals) | **POST** /v2/intervals/update | Update a set of intervals
 *IntervalsApi* | [**deleteInterval**](docs/IntervalsApi.md#deleteInterval) | **POST** /v2/interval/delete | Delete an interval
 *IntervalsApi* | [**deleteIntervalType**](docs/IntervalsApi.md#deleteIntervalType) | **POST** /v2/interval_type/delete | Delete a custom interval type
+*IntervalsApi* | [**deleteMetricIntervalTypeMapping**](docs/IntervalsApi.md#deleteMetricIntervalTypeMapping) | **POST** /v2/metric_interval_type_mapping/delete | Unmap a metric from its custom interval type
+*IntervalsApi* | [**searchIntervalTypeLineWorkflows**](docs/IntervalsApi.md#searchIntervalTypeLineWorkflows) | **POST** /v2/interval_type_line_workflows/search | Search per-line workflows of custom interval types
 *IntervalsApi* | [**searchIntervalTypes**](docs/IntervalsApi.md#searchIntervalTypes) | **POST** /v2/interval_type/search | Search interval types
 *IntervalsApi* | [**searchIntervals**](docs/IntervalsApi.md#searchIntervals) | **POST** /v2/interval/search | Search intervals on a line
+*IntervalsApi* | [**searchMetricIntervalTypeMappings**](docs/IntervalsApi.md#searchMetricIntervalTypeMappings) | **POST** /v2/metric_interval_type_mapping/search | Search metric to custom interval type mappings
 *IntervalsApi* | [**setInterval**](docs/IntervalsApi.md#setInterval) | **POST** /v2/interval/set | Create or update an interval
 *IntervalsApi* | [**setIntervalType**](docs/IntervalsApi.md#setIntervalType) | **POST** /v2/interval_type/set | Create or update a custom interval type
+*IntervalsApi* | [**setIntervalTypeLineWorkflows**](docs/IntervalsApi.md#setIntervalTypeLineWorkflows) | **POST** /v2/interval_type_line_workflows/set | Set per-line workflows of a custom interval type
+*IntervalsApi* | [**setMetricIntervalTypeMapping**](docs/IntervalsApi.md#setMetricIntervalTypeMapping) | **POST** /v2/metric_interval_type_mapping/set | Map a metric to a custom interval type
 *IntervalsApi* | [**updateInterval**](docs/IntervalsApi.md#updateInterval) | **POST** /v2/interval/update | Update an interval
 *MachineGroupsApi* | [**searchDevices**](docs/MachineGroupsApi.md#searchDevices) | **POST** /v2/device/search | Search devices
 *MachineGroupsApi* | [**searchFactories**](docs/MachineGroupsApi.md#searchFactories) | **POST** /v2/factory/search | Search factories
@@ -305,6 +310,7 @@ Class | Method | HTTP request | Description
  - [DashboardExecuteResultRange](docs/DashboardExecuteResultRange.md)
  - [DeleteCalculatedMetricRequest](docs/DeleteCalculatedMetricRequest.md)
  - [DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
+ - [DeleteMetricIntervalTypeMappingRequest](docs/DeleteMetricIntervalTypeMappingRequest.md)
  - [DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
  - [Device](docs/Device.md)
  - [Factory](docs/Factory.md)
@@ -315,7 +321,9 @@ Class | Method | HTTP request | Description
  - [IntervalBulkUpdate](docs/IntervalBulkUpdate.md)
  - [IntervalMetadata](docs/IntervalMetadata.md)
  - [IntervalType](docs/IntervalType.md)
+ - [IntervalTypeLineWorkflow](docs/IntervalTypeLineWorkflow.md)
  - [IntervalTypeSet](docs/IntervalTypeSet.md)
+ - [IntervalTypeWorkflowType](docs/IntervalTypeWorkflowType.md)
  - [Line](docs/Line.md)
  - [Machine](docs/Machine.md)
  - [MaintenanceWorkOrder](docs/MaintenanceWorkOrder.md)
@@ -324,6 +332,7 @@ Class | Method | HTTP request | Description
  - [MetricGroup](docs/MetricGroup.md)
  - [MetricGroupLabel](docs/MetricGroupLabel.md)
  - [MetricGroupMapping](docs/MetricGroupMapping.md)
+ - [MetricIntervalTypeMapping](docs/MetricIntervalTypeMapping.md)
  - [MetricType](docs/MetricType.md)
  - [OQLQuery](docs/OQLQuery.md)
  - [ParameterError](docs/ParameterError.md)
@@ -337,11 +346,13 @@ Class | Method | HTTP request | Description
  - [ScrapYieldSchema](docs/ScrapYieldSchema.md)
  - [SearchCalculatedMetricsRequest](docs/SearchCalculatedMetricsRequest.md)
  - [SearchDevicesRequest](docs/SearchDevicesRequest.md)
+ - [SearchIntervalTypeLineWorkflowsRequest](docs/SearchIntervalTypeLineWorkflowsRequest.md)
  - [SearchLines400Response](docs/SearchLines400Response.md)
  - [SearchLines409Response](docs/SearchLines409Response.md)
  - [SearchLines500Response](docs/SearchLines500Response.md)
  - [SearchMachinesRequest](docs/SearchMachinesRequest.md)
  - [SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
+ - [SearchMetricIntervalTypeMappingsRequest](docs/SearchMetricIntervalTypeMappingsRequest.md)
  - [SearchMetricsRequest](docs/SearchMetricsRequest.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
@@ -350,11 +361,14 @@ Class | Method | HTTP request | Description
  - [SetCalculatedMetricRequestMachine](docs/SetCalculatedMetricRequestMachine.md)
  - [SetDeviceRequest](docs/SetDeviceRequest.md)
  - [SetFactoryRequest](docs/SetFactoryRequest.md)
+ - [SetIntervalTypeLineWorkflowsRequest](docs/SetIntervalTypeLineWorkflowsRequest.md)
+ - [SetIntervalTypeLineWorkflowsRequestWorkflowsInner](docs/SetIntervalTypeLineWorkflowsRequestWorkflowsInner.md)
  - [SetLineRequest](docs/SetLineRequest.md)
  - [SetMachineRequest](docs/SetMachineRequest.md)
  - [SetMetricGroupLabelsRequest](docs/SetMetricGroupLabelsRequest.md)
  - [SetMetricGroupMappingsRequest](docs/SetMetricGroupMappingsRequest.md)
  - [SetMetricGroupRequest](docs/SetMetricGroupRequest.md)
+ - [SetMetricIntervalTypeMappingRequest](docs/SetMetricIntervalTypeMappingRequest.md)
  - [SetMetricsRequest](docs/SetMetricsRequest.md)
  - [SetMetricsRequestMetricsInner](docs/SetMetricsRequestMetricsInner.md)
  - [SetPerformanceTargetRequest](docs/SetPerformanceTargetRequest.md)

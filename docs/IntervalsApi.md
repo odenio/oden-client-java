@@ -9,10 +9,15 @@ All URIs are relative to *https://api.oden.app*
 | [**bulkUpdateIntervals**](IntervalsApi.md#bulkUpdateIntervals) | **POST** /v2/intervals/update | Update a set of intervals |
 | [**deleteInterval**](IntervalsApi.md#deleteInterval) | **POST** /v2/interval/delete | Delete an interval |
 | [**deleteIntervalType**](IntervalsApi.md#deleteIntervalType) | **POST** /v2/interval_type/delete | Delete a custom interval type |
+| [**deleteMetricIntervalTypeMapping**](IntervalsApi.md#deleteMetricIntervalTypeMapping) | **POST** /v2/metric_interval_type_mapping/delete | Unmap a metric from its custom interval type |
+| [**searchIntervalTypeLineWorkflows**](IntervalsApi.md#searchIntervalTypeLineWorkflows) | **POST** /v2/interval_type_line_workflows/search | Search per-line workflows of custom interval types |
 | [**searchIntervalTypes**](IntervalsApi.md#searchIntervalTypes) | **POST** /v2/interval_type/search | Search interval types |
 | [**searchIntervals**](IntervalsApi.md#searchIntervals) | **POST** /v2/interval/search | Search intervals on a line |
+| [**searchMetricIntervalTypeMappings**](IntervalsApi.md#searchMetricIntervalTypeMappings) | **POST** /v2/metric_interval_type_mapping/search | Search metric to custom interval type mappings |
 | [**setInterval**](IntervalsApi.md#setInterval) | **POST** /v2/interval/set | Create or update an interval |
 | [**setIntervalType**](IntervalsApi.md#setIntervalType) | **POST** /v2/interval_type/set | Create or update a custom interval type |
+| [**setIntervalTypeLineWorkflows**](IntervalsApi.md#setIntervalTypeLineWorkflows) | **POST** /v2/interval_type_line_workflows/set | Set per-line workflows of a custom interval type |
+| [**setMetricIntervalTypeMapping**](IntervalsApi.md#setMetricIntervalTypeMapping) | **POST** /v2/metric_interval_type_mapping/set | Map a metric to a custom interval type |
 | [**updateInterval**](IntervalsApi.md#updateInterval) | **POST** /v2/interval/update | Update an interval |
 
 
@@ -389,6 +394,153 @@ public class Example {
 | **404** | Entity not found |  -  |
 | **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
 
+<a id="deleteMetricIntervalTypeMapping"></a>
+# **deleteMetricIntervalTypeMapping**
+> MetricIntervalTypeMapping deleteMetricIntervalTypeMapping(deleteMetricIntervalTypeMappingRequest)
+
+Unmap a metric from its custom interval type
+
+Stop a metric from feeding its custom interval type. &#x60;metric_id&#x60; is required; returns 404 if the metric has no mapping.  If no other metric on the same line still feeds that type, the type&#39;s workflow on the line is removed too (it would no longer produce intervals); otherwise it is kept. The response&#39;s &#x60;workflow_type&#x60; is the workflow left on the line (&#x60;NONE&#x60; when removed). Requires an organization admin and write permission on the metric&#39;s line. 
+
+### Example
+```java
+// Import classes:
+import oden.ApiClient;
+import oden.ApiException;
+import oden.Configuration;
+import oden.auth.*;
+import oden.models.*;
+import oden.api.IntervalsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.oden.app");
+    
+    // Configure API key authorization: APIKeyAuth
+    ApiKeyAuth APIKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("APIKeyAuth");
+    APIKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //APIKeyAuth.setApiKeyPrefix("Token");
+
+    IntervalsApi apiInstance = new IntervalsApi(defaultClient);
+    DeleteMetricIntervalTypeMappingRequest deleteMetricIntervalTypeMappingRequest = new DeleteMetricIntervalTypeMappingRequest(); // DeleteMetricIntervalTypeMappingRequest | 
+    try {
+      MetricIntervalTypeMapping result = apiInstance.deleteMetricIntervalTypeMapping(deleteMetricIntervalTypeMappingRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling IntervalsApi#deleteMetricIntervalTypeMapping");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **deleteMetricIntervalTypeMappingRequest** | [**DeleteMetricIntervalTypeMappingRequest**](DeleteMetricIntervalTypeMappingRequest.md)|  | |
+
+### Return type
+
+[**MetricIntervalTypeMapping**](MetricIntervalTypeMapping.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The removed mapping. |  -  |
+| **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+| **401** | User has provided either no credentials or invalid credentials |  -  |
+| **404** | Entity not found |  -  |
+| **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+<a id="searchIntervalTypeLineWorkflows"></a>
+# **searchIntervalTypeLineWorkflows**
+> List&lt;IntervalTypeLineWorkflow&gt; searchIntervalTypeLineWorkflows(searchIntervalTypeLineWorkflowsRequest)
+
+Search per-line workflows of custom interval types
+
+List the per-line workflow (&#x60;AUTO&#x60;, &#x60;MANUAL&#x60;, or &#x60;OFF&#x60;) configured for custom interval types.  Scope the search with either &#x60;lines&#x60; (one or more lines, by id or by name plus factory) or &#x60;factory&#x60; (every line in that factory). One of the two is required. Add &#x60;interval_type&#x60; (id or name, as returned by &#x60;search_interval_types&#x60;) to only return workflows of that type.  Only lines that have a workflow configured are returned; a line with no entry has no workflow for that type. Built-in interval types (RUN, BATCH, STATE) do not use these workflows and are rejected as a filter.  Requires read permission on every requested line (or on the factory). 
+
+### Example
+```java
+// Import classes:
+import oden.ApiClient;
+import oden.ApiException;
+import oden.Configuration;
+import oden.auth.*;
+import oden.models.*;
+import oden.api.IntervalsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.oden.app");
+    
+    // Configure API key authorization: APIKeyAuth
+    ApiKeyAuth APIKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("APIKeyAuth");
+    APIKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //APIKeyAuth.setApiKeyPrefix("Token");
+
+    IntervalsApi apiInstance = new IntervalsApi(defaultClient);
+    SearchIntervalTypeLineWorkflowsRequest searchIntervalTypeLineWorkflowsRequest = new SearchIntervalTypeLineWorkflowsRequest(); // SearchIntervalTypeLineWorkflowsRequest | 
+    try {
+      List<IntervalTypeLineWorkflow> result = apiInstance.searchIntervalTypeLineWorkflows(searchIntervalTypeLineWorkflowsRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling IntervalsApi#searchIntervalTypeLineWorkflows");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **searchIntervalTypeLineWorkflowsRequest** | [**SearchIntervalTypeLineWorkflowsRequest**](SearchIntervalTypeLineWorkflowsRequest.md)|  | |
+
+### Return type
+
+[**List&lt;IntervalTypeLineWorkflow&gt;**](IntervalTypeLineWorkflow.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The configured workflows. |  -  |
+| **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+| **401** | User has provided either no credentials or invalid credentials |  -  |
+| **404** | Entity not found |  -  |
+| **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+| **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
 <a id="searchIntervalTypes"></a>
 # **searchIntervalTypes**
 > List&lt;IntervalType&gt; searchIntervalTypes(intervalType)
@@ -538,6 +690,80 @@ public class Example {
 | **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
 | **404** | Entity not found |  -  |
 
+<a id="searchMetricIntervalTypeMappings"></a>
+# **searchMetricIntervalTypeMappings**
+> List&lt;MetricIntervalTypeMapping&gt; searchMetricIntervalTypeMappings(searchMetricIntervalTypeMappingsRequest)
+
+Search metric to custom interval type mappings
+
+List the metrics that feed custom interval types. A mapped metric&#39;s values become intervals of the mapped type on the metric&#39;s line (when the type&#39;s workflow on that line is &#x60;AUTO&#x60;).  Scope the search with &#x60;metric_id&#x60;, &#x60;lines&#x60;, or &#x60;factory&#x60;; at least one is required. Add &#x60;interval_type&#x60; (id or name) to only return mappings to that type. Each result includes the type&#39;s current workflow on the metric&#39;s line (&#x60;NONE&#x60; if there is none, in which case the mapping produces no intervals).  Requires read permission on the lines (or factory) searched. 
+
+### Example
+```java
+// Import classes:
+import oden.ApiClient;
+import oden.ApiException;
+import oden.Configuration;
+import oden.auth.*;
+import oden.models.*;
+import oden.api.IntervalsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.oden.app");
+    
+    // Configure API key authorization: APIKeyAuth
+    ApiKeyAuth APIKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("APIKeyAuth");
+    APIKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //APIKeyAuth.setApiKeyPrefix("Token");
+
+    IntervalsApi apiInstance = new IntervalsApi(defaultClient);
+    SearchMetricIntervalTypeMappingsRequest searchMetricIntervalTypeMappingsRequest = new SearchMetricIntervalTypeMappingsRequest(); // SearchMetricIntervalTypeMappingsRequest | 
+    try {
+      List<MetricIntervalTypeMapping> result = apiInstance.searchMetricIntervalTypeMappings(searchMetricIntervalTypeMappingsRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling IntervalsApi#searchMetricIntervalTypeMappings");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **searchMetricIntervalTypeMappingsRequest** | [**SearchMetricIntervalTypeMappingsRequest**](SearchMetricIntervalTypeMappingsRequest.md)|  | |
+
+### Return type
+
+[**List&lt;MetricIntervalTypeMapping&gt;**](MetricIntervalTypeMapping.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The matching mappings. |  -  |
+| **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+| **401** | User has provided either no credentials or invalid credentials |  -  |
+| **404** | Entity not found |  -  |
+| **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+| **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
 <a id="setInterval"></a>
 # **setInterval**
 > List&lt;Interval&gt; setInterval(interval)
@@ -683,6 +909,154 @@ public class Example {
 | **401** | User has provided either no credentials or invalid credentials |  -  |
 | **403** | User has provided valid credentials but is not authorized to access the entity  |  -  |
 | **404** | Entity not found |  -  |
+| **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+<a id="setIntervalTypeLineWorkflows"></a>
+# **setIntervalTypeLineWorkflows**
+> List&lt;IntervalTypeLineWorkflow&gt; setIntervalTypeLineWorkflows(setIntervalTypeLineWorkflowsRequest)
+
+Set per-line workflows of a custom interval type
+
+Set the workflow of one custom interval type on one or more lines. &#x60;interval_type&#x60; (id or name) and &#x60;workflows&#x60; (at least one &#x60;{line, workflow_type}&#x60; entry) are required.  &#x60;workflow_type&#x60; is the desired state on that line: - &#x60;AUTO&#x60;: intervals of this type are generated automatically (from a mapped metric; see   &#x60;set_metric_interval_type_mapping&#x60;). - &#x60;MANUAL&#x60;: intervals are entered by operators. - &#x60;OFF&#x60;: the type is disabled on the line but its workflow row is kept. - &#x60;NONE&#x60;: remove the workflow from the line entirely.  Idempotent: a line already in the requested state is left untouched. Lines not listed are not changed. A line may appear only once. If the interval type has never been used on a line&#39;s factory, it is registered on that factory first (that requires the type to already be registered on another factory of the organization; types that exist only through &#x60;set_interval_type&#x60; cannot be configured per line yet and return 400). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. Requires an organization admin and write permission on every listed line. Returns one entry per requested line, in request order, with the resulting workflow (&#x60;NONE&#x60; for removed). 
+
+### Example
+```java
+// Import classes:
+import oden.ApiClient;
+import oden.ApiException;
+import oden.Configuration;
+import oden.auth.*;
+import oden.models.*;
+import oden.api.IntervalsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.oden.app");
+    
+    // Configure API key authorization: APIKeyAuth
+    ApiKeyAuth APIKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("APIKeyAuth");
+    APIKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //APIKeyAuth.setApiKeyPrefix("Token");
+
+    IntervalsApi apiInstance = new IntervalsApi(defaultClient);
+    SetIntervalTypeLineWorkflowsRequest setIntervalTypeLineWorkflowsRequest = new SetIntervalTypeLineWorkflowsRequest(); // SetIntervalTypeLineWorkflowsRequest | 
+    try {
+      List<IntervalTypeLineWorkflow> result = apiInstance.setIntervalTypeLineWorkflows(setIntervalTypeLineWorkflowsRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling IntervalsApi#setIntervalTypeLineWorkflows");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **setIntervalTypeLineWorkflowsRequest** | [**SetIntervalTypeLineWorkflowsRequest**](SetIntervalTypeLineWorkflowsRequest.md)|  | |
+
+### Return type
+
+[**List&lt;IntervalTypeLineWorkflow&gt;**](IntervalTypeLineWorkflow.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The resulting workflow on every requested line. |  -  |
+| **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+| **401** | User has provided either no credentials or invalid credentials |  -  |
+| **404** | Entity not found |  -  |
+| **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+| **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+<a id="setMetricIntervalTypeMapping"></a>
+# **setMetricIntervalTypeMapping**
+> MetricIntervalTypeMapping setMetricIntervalTypeMapping(setMetricIntervalTypeMappingRequest)
+
+Map a metric to a custom interval type
+
+Make a metric feed a custom interval type on the metric&#39;s line. &#x60;metric_id&#x60; and &#x60;interval_type&#x60; (id or name) are required. A metric feeds at most one type: mapping it again to a different type replaces the previous mapping, and mapping it to the type it already feeds changes nothing.  Because a mapping only produces intervals when the type&#39;s workflow on the line is &#x60;AUTO&#x60;, this also sets that workflow to &#x60;AUTO&#x60; on the metric&#39;s line (creating it, or switching it from &#x60;MANUAL&#x60;/&#x60;OFF&#x60;). The workflow of a previously mapped type is left as it was. If the type has never been used on the line&#39;s factory it is registered there first (same rule as &#x60;set_interval_type_line_workflows&#x60;). All changes are applied in one transaction.  Built-in interval types (RUN, BATCH, STATE) are rejected. The metric and the interval type must belong to the caller&#39;s organization. Requires an organization admin and write permission on the metric&#39;s line. 
+
+### Example
+```java
+// Import classes:
+import oden.ApiClient;
+import oden.ApiException;
+import oden.Configuration;
+import oden.auth.*;
+import oden.models.*;
+import oden.api.IntervalsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.oden.app");
+    
+    // Configure API key authorization: APIKeyAuth
+    ApiKeyAuth APIKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("APIKeyAuth");
+    APIKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //APIKeyAuth.setApiKeyPrefix("Token");
+
+    IntervalsApi apiInstance = new IntervalsApi(defaultClient);
+    SetMetricIntervalTypeMappingRequest setMetricIntervalTypeMappingRequest = new SetMetricIntervalTypeMappingRequest(); // SetMetricIntervalTypeMappingRequest | 
+    try {
+      MetricIntervalTypeMapping result = apiInstance.setMetricIntervalTypeMapping(setMetricIntervalTypeMappingRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling IntervalsApi#setMetricIntervalTypeMapping");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **setMetricIntervalTypeMappingRequest** | [**SetMetricIntervalTypeMappingRequest**](SetMetricIntervalTypeMappingRequest.md)|  | |
+
+### Return type
+
+[**MetricIntervalTypeMapping**](MetricIntervalTypeMapping.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The mapping after set. |  -  |
+| **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+| **401** | User has provided either no credentials or invalid credentials |  -  |
+| **404** | Entity not found |  -  |
+| **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
 | **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
 
 <a id="updateInterval"></a>
