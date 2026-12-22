@@ -50,7 +50,7 @@ import oden.JSON;
 /**
  * One group of labels. Omit &#x60;key&#x60; for plain tags that belong to no group.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:57:13.788375231Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:22:26.147994472Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class SetPageRequestLabelsInner {
   public static final String SERIALIZED_NAME_KEY = "key";
   @SerializedName(SERIALIZED_NAME_KEY)

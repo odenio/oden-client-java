@@ -50,7 +50,7 @@ import oden.JSON;
 /**
  * Create (omit &#x60;id&#x60;; &#x60;factory&#x60; and &#x60;display_name&#x60; required) or update (with &#x60;id&#x60;; omitted, empty or zero fields are preserved) a device. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:57:13.788375231Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:22:26.147994472Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class SetDeviceRequest {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)

@@ -14,11 +14,21 @@
 package oden.api;
 
 import oden.ApiException;
+import oden.model.CloneDashboardRequest;
+import oden.model.CreateDashboardModuleRequest;
+import oden.model.CreateDashboardRequest;
+import oden.model.Dashboard;
 import oden.model.DashboardExecuteRequest;
 import oden.model.DashboardExecuteResult;
+import oden.model.DashboardModule;
+import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
+import oden.model.GetDashboardRequest;
+import oden.model.SearchDashboardsRequest;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines500Response;
+import oden.model.UpdateDashboardModuleRequest;
+import oden.model.UpdateDashboardRequest;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -36,6 +46,76 @@ public class DashboardsApiTest {
     private final DashboardsApi api = new DashboardsApi();
 
     /**
+     * Archive a dashboard
+     *
+     * Archives (deletes) a dashboard by &#x60;id&#x60; together with all its modules, and returns the dashboard as it was. Its history is kept. Archiving a dashboard that is already archived is reported as not found.  Requires an organization admin token. You can only archive a private dashboard if you created it. A dashboard of another organization is reported as not found. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void archiveDashboardTest() throws ApiException {
+        DisableAlertRequest disableAlertRequest = null;
+        Dashboard response = api.archiveDashboard(disableAlertRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Clone a dashboard into your organization
+     *
+     * Creates a new dashboard in your organization that copies every module (OQL and legacy) of &#x60;source_dashboard_id&#x60;. The source must be a dashboard you can read with &#x60;get_dashboard&#x60;. The copy always belongs to your organization and you are its creator. Each call creates a new dashboard; it is not idempotent.  Required: &#x60;source_dashboard_id&#x60;, &#x60;name&#x60;. Optional: - &#x60;num_columns&#x60; (1-3), &#x60;description&#x60;, &#x60;variables&#x60;: copied from the   source when omitted. - &#x60;private&#x60; (default false). - &#x60;usergroup_ids&#x60;: teams that can see the copy; each must be a user   group of your organization. - &#x60;module_name_replacements&#x60;: renames copied modules, keyed by the   exact source module name. Module OQL is copied unchanged.  Requires an organization admin token. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void cloneDashboardTest() throws ApiException {
+        CloneDashboardRequest cloneDashboardRequest = null;
+        Dashboard response = api.cloneDashboard(cloneDashboardRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Create an empty dashboard
+     *
+     * Creates a new dashboard with no modules in your organization, with you as its creator. Add modules with &#x60;create_dashboard_module&#x60;; to copy an existing dashboard use &#x60;clone_dashboard&#x60;. Each call creates a new dashboard; it is not idempotent.  Required: &#x60;name&#x60;. Optional: &#x60;description&#x60;, &#x60;private&#x60; (default false), &#x60;num_columns&#x60; (1-3, default 2), &#x60;variables&#x60;, and &#x60;usergroup_ids&#x60; (teams that can see it; each must be a user group of your organization).  Requires an organization admin token. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void createDashboardTest() throws ApiException {
+        CreateDashboardRequest createDashboardRequest = null;
+        Dashboard response = api.createDashboard(createDashboardRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Add an OQL module to a dashboard
+     *
+     * Adds a new OQL (v2) module to an existing dashboard. Each call creates a new module; it is not idempotent. Validate the OQL with &#x60;run_oql_query&#x60; first.  Required: &#x60;dashboard_id&#x60;, &#x60;name&#x60;, &#x60;statement&#x60;, &#x60;visualization&#x60;. Layout: &#x60;row&#x60; (default 0), &#x60;col&#x60; (0-based, default 0) and &#x60;num_columns&#x60; (default 1) must fit the dashboard&#39;s column count: &#x60;col &lt; dashboard.num_columns&#x60; and &#x60;col + num_columns &lt;&#x3D; dashboard.num_columns&#x60;. &#x60;options&#x60; is the visualization&#39;s options, as a JSON object or a JSON-encoded string.  Requires an organization admin token. You can only change a private dashboard if you created it. &#x60;question&#x60; and &#x60;interpretation&#x60; can only be set by Oden admins. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void createDashboardModuleTest() throws ApiException {
+        CreateDashboardModuleRequest createDashboardModuleRequest = null;
+        DashboardModule response = api.createDashboardModule(createDashboardModuleRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Delete an OQL dashboard module
+     *
+     * Removes an OQL (v2) module from its dashboard by &#x60;id&#x60; and returns the module as it was. The module&#39;s history is kept. Deleting a module that is already deleted, or a legacy (v1) module, is reported as not found.  Requires an organization admin token. You can only change a private dashboard if you created it. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteDashboardModuleTest() throws ApiException {
+        DisableAlertRequest disableAlertRequest = null;
+        DashboardModule response = api.deleteDashboardModule(disableAlertRequest);
+        // TODO: test validations
+    }
+
+    /**
      * Execute a dashboard
      *
      * Execute every module in a dashboard with shared time-range and filter overrides, returning the columns and rows produced by each module.  Modules execute in parallel and are reported in the dashboard&#39;s stored module order. Per-module failures (parse, dispatch) land in the &#x60;error&#x60; field of that module&#39;s result; siblings continue to run.  Known v1 limitations: - Template variables (&#x60;{var_name}&#x60; in stored OQL) are not substituted   server-side. Modules containing unsubstituted placeholders will   fail at parse time. 
@@ -46,6 +126,62 @@ public class DashboardsApiTest {
     public void executeDashboardTest() throws ApiException {
         DashboardExecuteRequest dashboardExecuteRequest = null;
         List<DashboardExecuteResult> response = api.executeDashboard(dashboardExecuteRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Get a dashboard and its modules
+     *
+     * Returns one dashboard&#39;s metadata (name, description, column count, privacy, variables, creator) and its OQL (v2) modules with their full statement, visualization, options and grid layout. Modules are ordered top-to-bottom, left-to-right. Legacy (v1, non-OQL) modules are not included.  &#x60;dashboard.id&#x60; is required. Find it with &#x60;search_dashboards&#x60;, or in the dashboard&#39;s URL in the Oden app.  Requires an organization admin token. A dashboard of another organization is reported as not found. &#x60;question&#x60; and &#x60;interpretation&#x60; on modules are only returned to Oden admins. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getDashboardTest() throws ApiException {
+        GetDashboardRequest getDashboardRequest = null;
+        Dashboard response = api.getDashboard(getDashboardRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * List the dashboards you can see
+     *
+     * Lists the active dashboards of your organization that you can see, without their modules (use &#x60;get_dashboard&#x60; for those). Filter with &#x60;name_contains&#x60; (case-insensitive); omit it to list all. Results are ordered by creation time.  Visibility follows the Oden app&#39;s dashboard list: - Private dashboards are only listed for their creator. - Organization admins and Oden admins see every other dashboard. - Other users see a non-private dashboard only when it has no teams   (&#x60;usergroups&#x60;) or they belong to one of its teams.  Any user of the organization can search; reading a dashboard&#39;s modules with &#x60;get_dashboard&#x60; still requires an organization admin. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void searchDashboardsTest() throws ApiException {
+        SearchDashboardsRequest searchDashboardsRequest = null;
+        List<Dashboard> response = api.searchDashboards(searchDashboardsRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Update a dashboard&#39;s settings
+     *
+     * Updates a dashboard&#39;s &#x60;name&#x60;, &#x60;description&#x60;, &#x60;private&#x60;, &#x60;num_columns&#x60;, &#x60;variables&#x60; and teams (&#x60;usergroup_ids&#x60;) by &#x60;id&#x60;. Fields you omit keep their current value; &#x60;description: \&quot;\&quot;&#x60; clears the description, &#x60;usergroup_ids: []&#x60; detaches every team. Modules are not changed; use the &#x60;*_dashboard_module&#x60; endpoints for those.  &#x60;num_columns&#x60; (1-3) cannot be smaller than the columns the dashboard&#39;s modules already use (400). &#x60;usergroup_ids&#x60; must be user groups of the dashboard&#39;s organization.  Requires an organization admin token. You can only change a private dashboard if you created it. A dashboard of another organization is reported as not found. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void updateDashboardTest() throws ApiException {
+        UpdateDashboardRequest updateDashboardRequest = null;
+        Dashboard response = api.updateDashboard(updateDashboardRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Update an OQL dashboard module
+     *
+     * Updates an OQL (v2) module by &#x60;id&#x60;. Fields you omit keep their current value; send &#x60;description: \&quot;\&quot;&#x60; to clear the description. Legacy (v1) modules cannot be updated here and are reported as not found.  The resulting &#x60;col&#x60; / &#x60;num_columns&#x60; must fit the dashboard&#39;s column count (see &#x60;create_dashboard_module&#x60;).  Requires an organization admin token. You can only change a private dashboard if you created it. &#x60;question&#x60; and &#x60;interpretation&#x60; can only be set by Oden admins. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void updateDashboardModuleTest() throws ApiException {
+        UpdateDashboardModuleRequest updateDashboardModuleRequest = null;
+        DashboardModule response = api.updateDashboardModule(updateDashboardModuleRequest);
         // TODO: test validations
     }
 

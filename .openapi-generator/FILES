@@ -19,7 +19,11 @@ docs/BulkUpdateIntervals200Response.md
 docs/BulkUpdateIntervals200ResponseFailedIntervalsInner.md
 docs/CalculatedMetric.md
 docs/CalculatedMetricsApi.md
+docs/CloneDashboardRequest.md
+docs/CreateDashboardModuleRequest.md
+docs/CreateDashboardRequest.md
 docs/CustomMetadata.md
+docs/Dashboard.md
 docs/DashboardColumnSpec.md
 docs/DashboardExecuteFilters.md
 docs/DashboardExecuteFiltersCustomIntervalsInner.md
@@ -30,6 +34,9 @@ docs/DashboardExecuteRange.md
 docs/DashboardExecuteRequest.md
 docs/DashboardExecuteResult.md
 docs/DashboardExecuteResultRange.md
+docs/DashboardModule.md
+docs/DashboardUsergroupsInner.md
+docs/DashboardVariable.md
 docs/DashboardsApi.md
 docs/DeleteCalculatedMetricRequest.md
 docs/DeleteMetricGroupRequest.md
@@ -40,6 +47,7 @@ docs/Device.md
 docs/DisableAlertRequest.md
 docs/Factory.md
 docs/GenericError.md
+docs/GetDashboardRequest.md
 docs/GetPageRequest.md
 docs/GetProcessAiConfigRequest.md
 docs/Interval.md
@@ -103,6 +111,7 @@ docs/ScrapYieldDataApi.md
 docs/ScrapYieldSchema.md
 docs/SearchAlertsRequest.md
 docs/SearchCalculatedMetricsRequest.md
+docs/SearchDashboardsRequest.md
 docs/SearchDevicesRequest.md
 docs/SearchIntervalTypeLineWorkflowsRequest.md
 docs/SearchLines400Response.md
@@ -164,6 +173,8 @@ docs/Target.md
 docs/TargetsApi.md
 docs/TurbineApi.md
 docs/Unit.md
+docs/UpdateDashboardModuleRequest.md
+docs/UpdateDashboardRequest.md
 docs/UpdateStateReasonsRequest.md
 docs/WindowedMetric.md
 docs/WindowedMetricSourceMetricsInner.md
@@ -228,7 +239,11 @@ src/main/java/oden/model/BulkSetTargetsRequest.java
 src/main/java/oden/model/BulkUpdateIntervals200Response.java
 src/main/java/oden/model/BulkUpdateIntervals200ResponseFailedIntervalsInner.java
 src/main/java/oden/model/CalculatedMetric.java
+src/main/java/oden/model/CloneDashboardRequest.java
+src/main/java/oden/model/CreateDashboardModuleRequest.java
+src/main/java/oden/model/CreateDashboardRequest.java
 src/main/java/oden/model/CustomMetadata.java
+src/main/java/oden/model/Dashboard.java
 src/main/java/oden/model/DashboardColumnSpec.java
 src/main/java/oden/model/DashboardExecuteFilters.java
 src/main/java/oden/model/DashboardExecuteFiltersCustomIntervalsInner.java
@@ -239,6 +254,9 @@ src/main/java/oden/model/DashboardExecuteRange.java
 src/main/java/oden/model/DashboardExecuteRequest.java
 src/main/java/oden/model/DashboardExecuteResult.java
 src/main/java/oden/model/DashboardExecuteResultRange.java
+src/main/java/oden/model/DashboardModule.java
+src/main/java/oden/model/DashboardUsergroupsInner.java
+src/main/java/oden/model/DashboardVariable.java
 src/main/java/oden/model/DeleteCalculatedMetricRequest.java
 src/main/java/oden/model/DeleteMetricGroupRequest.java
 src/main/java/oden/model/DeleteMetricIntervalTypeMappingRequest.java
@@ -248,6 +266,7 @@ src/main/java/oden/model/Device.java
 src/main/java/oden/model/DisableAlertRequest.java
 src/main/java/oden/model/Factory.java
 src/main/java/oden/model/GenericError.java
+src/main/java/oden/model/GetDashboardRequest.java
 src/main/java/oden/model/GetPageRequest.java
 src/main/java/oden/model/GetProcessAiConfigRequest.java
 src/main/java/oden/model/Interval.java
@@ -298,6 +317,7 @@ src/main/java/oden/model/ScrapYieldData.java
 src/main/java/oden/model/ScrapYieldSchema.java
 src/main/java/oden/model/SearchAlertsRequest.java
 src/main/java/oden/model/SearchCalculatedMetricsRequest.java
+src/main/java/oden/model/SearchDashboardsRequest.java
 src/main/java/oden/model/SearchDevicesRequest.java
 src/main/java/oden/model/SearchIntervalTypeLineWorkflowsRequest.java
 src/main/java/oden/model/SearchLines400Response.java
@@ -356,6 +376,8 @@ src/main/java/oden/model/StateReasonSearch.java
 src/main/java/oden/model/StateReasonSet.java
 src/main/java/oden/model/Target.java
 src/main/java/oden/model/Unit.java
+src/main/java/oden/model/UpdateDashboardModuleRequest.java
+src/main/java/oden/model/UpdateDashboardRequest.java
 src/main/java/oden/model/UpdateStateReasonsRequest.java
 src/main/java/oden/model/WindowedMetric.java
 src/main/java/oden/model/WindowedMetricSourceMetricsInner.java
@@ -392,6 +414,9 @@ src/test/java/oden/model/BulkSetTargetsRequestTest.java
 src/test/java/oden/model/BulkUpdateIntervals200ResponseFailedIntervalsInnerTest.java
 src/test/java/oden/model/BulkUpdateIntervals200ResponseTest.java
 src/test/java/oden/model/CalculatedMetricTest.java
+src/test/java/oden/model/CloneDashboardRequestTest.java
+src/test/java/oden/model/CreateDashboardModuleRequestTest.java
+src/test/java/oden/model/CreateDashboardRequestTest.java
 src/test/java/oden/model/CustomMetadataTest.java
 src/test/java/oden/model/DashboardColumnSpecTest.java
 src/test/java/oden/model/DashboardExecuteFiltersCustomIntervalsInnerTest.java
@@ -403,6 +428,10 @@ src/test/java/oden/model/DashboardExecuteRangeTest.java
 src/test/java/oden/model/DashboardExecuteRequestTest.java
 src/test/java/oden/model/DashboardExecuteResultRangeTest.java
 src/test/java/oden/model/DashboardExecuteResultTest.java
+src/test/java/oden/model/DashboardModuleTest.java
+src/test/java/oden/model/DashboardTest.java
+src/test/java/oden/model/DashboardUsergroupsInnerTest.java
+src/test/java/oden/model/DashboardVariableTest.java
 src/test/java/oden/model/DeleteCalculatedMetricRequestTest.java
 src/test/java/oden/model/DeleteMetricGroupRequestTest.java
 src/test/java/oden/model/DeleteMetricIntervalTypeMappingRequestTest.java
@@ -412,6 +441,7 @@ src/test/java/oden/model/DeviceTest.java
 src/test/java/oden/model/DisableAlertRequestTest.java
 src/test/java/oden/model/FactoryTest.java
 src/test/java/oden/model/GenericErrorTest.java
+src/test/java/oden/model/GetDashboardRequestTest.java
 src/test/java/oden/model/GetPageRequestTest.java
 src/test/java/oden/model/GetProcessAiConfigRequestTest.java
 src/test/java/oden/model/IntervalBulkCreateTest.java
@@ -462,6 +492,7 @@ src/test/java/oden/model/ScrapYieldDataTest.java
 src/test/java/oden/model/ScrapYieldSchemaTest.java
 src/test/java/oden/model/SearchAlertsRequestTest.java
 src/test/java/oden/model/SearchCalculatedMetricsRequestTest.java
+src/test/java/oden/model/SearchDashboardsRequestTest.java
 src/test/java/oden/model/SearchDevicesRequestTest.java
 src/test/java/oden/model/SearchIntervalTypeLineWorkflowsRequestTest.java
 src/test/java/oden/model/SearchLines400ResponseTest.java
@@ -520,6 +551,8 @@ src/test/java/oden/model/StateReasonSetTest.java
 src/test/java/oden/model/StateReasonTest.java
 src/test/java/oden/model/TargetTest.java
 src/test/java/oden/model/UnitTest.java
+src/test/java/oden/model/UpdateDashboardModuleRequestTest.java
+src/test/java/oden/model/UpdateDashboardRequestTest.java
 src/test/java/oden/model/UpdateStateReasonsRequestTest.java
 src/test/java/oden/model/WindowedMetricSourceMetricsInnerTest.java
 src/test/java/oden/model/WindowedMetricTemplateFunctionTest.java
