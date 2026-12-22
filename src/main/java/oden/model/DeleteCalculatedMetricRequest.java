@@ -50,7 +50,7 @@ import oden.JSON;
 /**
  * DeleteCalculatedMetricRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:05:48.479559256Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T00:20:16.405906068Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class DeleteCalculatedMetricRequest {
   public static final String SERIALIZED_NAME_LINE = "line";
   @SerializedName(SERIALIZED_NAME_LINE)
