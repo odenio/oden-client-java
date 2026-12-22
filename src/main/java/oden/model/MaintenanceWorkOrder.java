@@ -54,7 +54,7 @@ import oden.JSON;
 /**
  * An object representing a maintenance work order on a line.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:53:50.159773346Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T13:57:13.788375231Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class MaintenanceWorkOrder {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)

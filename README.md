@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-22T11:53:50.159773346Z[Etc/UTC]
+  - Build date: 2026-12-22T13:57:13.788375231Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -265,6 +265,17 @@ Class | Method | HTTP request | Description
 *OqlApi* | [**searchOqlMacroRevisions**](docs/OqlApi.md#searchOqlMacroRevisions) | **POST** /v2/oql_macro_revision/search | List an OQL macro&#39;s revisions
 *OqlApi* | [**searchOqlMacros**](docs/OqlApi.md#searchOqlMacros) | **POST** /v2/oql_macro/search | Search OQL macros
 *OqlApi* | [**setOqlMacro**](docs/OqlApi.md#setOqlMacro) | **POST** /v2/oql_macro/set | Create or update an OQL macro
+*PagesApi* | [**deletePage**](docs/PagesApi.md#deletePage) | **POST** /v2/page/delete | Delete a page
+*PagesApi* | [**deletePageComponentTemplate**](docs/PagesApi.md#deletePageComponentTemplate) | **POST** /v2/page_component_template/delete | Delete a page component template
+*PagesApi* | [**getPage**](docs/PagesApi.md#getPage) | **POST** /v2/page/get | Get a page&#39;s full configuration
+*PagesApi* | [**publishPage**](docs/PagesApi.md#publishPage) | **POST** /v2/page/publish | Publish a page revision
+*PagesApi* | [**restorePageRevision**](docs/PagesApi.md#restorePageRevision) | **POST** /v2/page_revision/restore | Restore an earlier page revision
+*PagesApi* | [**searchPageComponentTemplates**](docs/PagesApi.md#searchPageComponentTemplates) | **POST** /v2/page_component_template/search | Search page component templates
+*PagesApi* | [**searchPageRevisions**](docs/PagesApi.md#searchPageRevisions) | **POST** /v2/page_revision/search | List a page&#39;s revisions
+*PagesApi* | [**searchPageTemplates**](docs/PagesApi.md#searchPageTemplates) | **POST** /v2/page_template/search | Search page templates
+*PagesApi* | [**searchPages**](docs/PagesApi.md#searchPages) | **POST** /v2/page/search | Search Page Builder pages
+*PagesApi* | [**setPage**](docs/PagesApi.md#setPage) | **POST** /v2/page/set | Create a page, or save a new revision of one
+*PagesApi* | [**setPageComponentTemplate**](docs/PagesApi.md#setPageComponentTemplate) | **POST** /v2/page_component_template/set | Create or update a page component template
 *ProcessAiApi* | [**getProcessAiConfig**](docs/ProcessAiApi.md#getProcessAiConfig) | **POST** /v2/process_ai_config/search | Get the Process AI config for a line
 *ProcessAiApi* | [**searchProcessAiConfigRevisions**](docs/ProcessAiApi.md#searchProcessAiConfigRevisions) | **POST** /v2/process_ai_config_revisions/search | List revisions of a line&#39;s Process AI config
 *ProcessAiApi* | [**setProcessAiConfig**](docs/ProcessAiApi.md#setProcessAiConfig) | **POST** /v2/process_ai_config/set | Save and publish a line&#39;s Process AI config
@@ -347,6 +358,7 @@ Class | Method | HTTP request | Description
  - [DisableAlertRequest](docs/DisableAlertRequest.md)
  - [Factory](docs/Factory.md)
  - [GenericError](docs/GenericError.md)
+ - [GetPageRequest](docs/GetPageRequest.md)
  - [GetProcessAiConfigRequest](docs/GetProcessAiConfigRequest.md)
  - [Interval](docs/Interval.md)
  - [IntervalBulkCreate](docs/IntervalBulkCreate.md)
@@ -371,14 +383,22 @@ Class | Method | HTTP request | Description
  - [OQLMacro](docs/OQLMacro.md)
  - [OQLMacroRevision](docs/OQLMacroRevision.md)
  - [OQLQuery](docs/OQLQuery.md)
+ - [Page](docs/Page.md)
+ - [PageComponent](docs/PageComponent.md)
+ - [PageComponentTemplate](docs/PageComponentTemplate.md)
+ - [PageRevision](docs/PageRevision.md)
+ - [PageRevisionStatus](docs/PageRevisionStatus.md)
+ - [PageTemplate](docs/PageTemplate.md)
  - [ParameterError](docs/ParameterError.md)
  - [ProcessAIConfig](docs/ProcessAIConfig.md)
  - [Product](docs/Product.md)
  - [ProductAttribute](docs/ProductAttribute.md)
  - [ProductMapping](docs/ProductMapping.md)
+ - [PublishPageRequest](docs/PublishPageRequest.md)
  - [QualitySchema](docs/QualitySchema.md)
  - [QualityTest](docs/QualityTest.md)
  - [RestoreOqlMacroRevisionRequest](docs/RestoreOqlMacroRevisionRequest.md)
+ - [RestorePageRevisionRequest](docs/RestorePageRevisionRequest.md)
  - [RunMetadata](docs/RunMetadata.md)
  - [ScheduledQuery](docs/ScheduledQuery.md)
  - [ScheduledQueryTask](docs/ScheduledQueryTask.md)
@@ -400,6 +420,8 @@ Class | Method | HTTP request | Description
  - [SearchOqlGeneratedMetricsRequest](docs/SearchOqlGeneratedMetricsRequest.md)
  - [SearchOqlMacroRevisionsRequest](docs/SearchOqlMacroRevisionsRequest.md)
  - [SearchOqlMacrosRequest](docs/SearchOqlMacrosRequest.md)
+ - [SearchPageRevisionsRequest](docs/SearchPageRevisionsRequest.md)
+ - [SearchPagesRequest](docs/SearchPagesRequest.md)
  - [SearchProcessAiConfigRevisionsRequest](docs/SearchProcessAiConfigRevisionsRequest.md)
  - [SearchScheduledQueriesRequest](docs/SearchScheduledQueriesRequest.md)
  - [SearchScheduledQueryTasksRequest](docs/SearchScheduledQueryTasksRequest.md)
@@ -424,6 +446,9 @@ Class | Method | HTTP request | Description
  - [SetMetricsRequest](docs/SetMetricsRequest.md)
  - [SetMetricsRequestMetricsInner](docs/SetMetricsRequestMetricsInner.md)
  - [SetOqlMacroRequest](docs/SetOqlMacroRequest.md)
+ - [SetPageRequest](docs/SetPageRequest.md)
+ - [SetPageRequestComponentsInner](docs/SetPageRequestComponentsInner.md)
+ - [SetPageRequestLabelsInner](docs/SetPageRequestLabelsInner.md)
  - [SetPerformanceTargetRequest](docs/SetPerformanceTargetRequest.md)
  - [SetProcessAiConfigRequest](docs/SetProcessAiConfigRequest.md)
  - [SetScrapCodesRequest](docs/SetScrapCodesRequest.md)
