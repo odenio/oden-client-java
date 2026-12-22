@@ -65,6 +65,7 @@ docs/MetricGroupsApi.md
 docs/MetricIntervalTypeMapping.md
 docs/MetricType.md
 docs/MetricsApi.md
+docs/OQLGeneratedMetric.md
 docs/OQLQuery.md
 docs/OqlApi.md
 docs/ParameterError.md
@@ -80,6 +81,9 @@ docs/QualitySchema.md
 docs/QualityTest.md
 docs/QualityTestApi.md
 docs/RunMetadata.md
+docs/ScheduledQuery.md
+docs/ScheduledQueryTask.md
+docs/ScheduledQueryTaskStatus.md
 docs/ScrapYieldData.md
 docs/ScrapYieldDataApi.md
 docs/ScrapYieldSchema.md
@@ -94,7 +98,10 @@ docs/SearchMachinesRequest.md
 docs/SearchMaintenanceWorkOrdersRequest.md
 docs/SearchMetricIntervalTypeMappingsRequest.md
 docs/SearchMetricsRequest.md
+docs/SearchOqlGeneratedMetricsRequest.md
 docs/SearchProcessAiConfigRevisionsRequest.md
+docs/SearchScheduledQueriesRequest.md
+docs/SearchScheduledQueryTasksRequest.md
 docs/SearchScrapYieldRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
 docs/SetAlertRequest.md
@@ -130,6 +137,7 @@ docs/StateReasonSet.md
 docs/StatesApi.md
 docs/Target.md
 docs/TargetsApi.md
+docs/TurbineApi.md
 docs/Unit.md
 docs/UpdateStateReasonsRequest.md
 docs/WindowedMetric.md
@@ -176,6 +184,7 @@ src/main/java/oden/api/QualityTestApi.java
 src/main/java/oden/api/ScrapYieldDataApi.java
 src/main/java/oden/api/StatesApi.java
 src/main/java/oden/api/TargetsApi.java
+src/main/java/oden/api/TurbineApi.java
 src/main/java/oden/api/WindowedMetricsApi.java
 src/main/java/oden/auth/ApiKeyAuth.java
 src/main/java/oden/auth/Authentication.java
@@ -233,6 +242,7 @@ src/main/java/oden/model/MetricGroupLabel.java
 src/main/java/oden/model/MetricGroupMapping.java
 src/main/java/oden/model/MetricIntervalTypeMapping.java
 src/main/java/oden/model/MetricType.java
+src/main/java/oden/model/OQLGeneratedMetric.java
 src/main/java/oden/model/OQLQuery.java
 src/main/java/oden/model/ParameterError.java
 src/main/java/oden/model/ProcessAIConfig.java
@@ -242,6 +252,9 @@ src/main/java/oden/model/ProductMapping.java
 src/main/java/oden/model/QualitySchema.java
 src/main/java/oden/model/QualityTest.java
 src/main/java/oden/model/RunMetadata.java
+src/main/java/oden/model/ScheduledQuery.java
+src/main/java/oden/model/ScheduledQueryTask.java
+src/main/java/oden/model/ScheduledQueryTaskStatus.java
 src/main/java/oden/model/ScrapYieldData.java
 src/main/java/oden/model/ScrapYieldSchema.java
 src/main/java/oden/model/SearchAlertsRequest.java
@@ -255,7 +268,10 @@ src/main/java/oden/model/SearchMachinesRequest.java
 src/main/java/oden/model/SearchMaintenanceWorkOrdersRequest.java
 src/main/java/oden/model/SearchMetricIntervalTypeMappingsRequest.java
 src/main/java/oden/model/SearchMetricsRequest.java
+src/main/java/oden/model/SearchOqlGeneratedMetricsRequest.java
 src/main/java/oden/model/SearchProcessAiConfigRevisionsRequest.java
+src/main/java/oden/model/SearchScheduledQueriesRequest.java
+src/main/java/oden/model/SearchScheduledQueryTasksRequest.java
 src/main/java/oden/model/SearchScrapYieldRequest.java
 src/main/java/oden/model/SearchWindowedMetricTemplateFunctionsRequest.java
 src/main/java/oden/model/SetAlertRequest.java
@@ -312,6 +328,7 @@ src/test/java/oden/api/QualityTestApiTest.java
 src/test/java/oden/api/ScrapYieldDataApiTest.java
 src/test/java/oden/api/StatesApiTest.java
 src/test/java/oden/api/TargetsApiTest.java
+src/test/java/oden/api/TurbineApiTest.java
 src/test/java/oden/api/WindowedMetricsApiTest.java
 src/test/java/oden/model/AlertBoundTest.java
 src/test/java/oden/model/AlertKindTest.java
@@ -364,6 +381,7 @@ src/test/java/oden/model/MetricGroupTest.java
 src/test/java/oden/model/MetricIntervalTypeMappingTest.java
 src/test/java/oden/model/MetricTest.java
 src/test/java/oden/model/MetricTypeTest.java
+src/test/java/oden/model/OQLGeneratedMetricTest.java
 src/test/java/oden/model/OQLQueryTest.java
 src/test/java/oden/model/ParameterErrorTest.java
 src/test/java/oden/model/ProcessAIConfigTest.java
@@ -373,6 +391,9 @@ src/test/java/oden/model/ProductTest.java
 src/test/java/oden/model/QualitySchemaTest.java
 src/test/java/oden/model/QualityTestTest.java
 src/test/java/oden/model/RunMetadataTest.java
+src/test/java/oden/model/ScheduledQueryTaskStatusTest.java
+src/test/java/oden/model/ScheduledQueryTaskTest.java
+src/test/java/oden/model/ScheduledQueryTest.java
 src/test/java/oden/model/ScrapYieldDataTest.java
 src/test/java/oden/model/ScrapYieldSchemaTest.java
 src/test/java/oden/model/SearchAlertsRequestTest.java
@@ -386,7 +407,10 @@ src/test/java/oden/model/SearchMachinesRequestTest.java
 src/test/java/oden/model/SearchMaintenanceWorkOrdersRequestTest.java
 src/test/java/oden/model/SearchMetricIntervalTypeMappingsRequestTest.java
 src/test/java/oden/model/SearchMetricsRequestTest.java
+src/test/java/oden/model/SearchOqlGeneratedMetricsRequestTest.java
 src/test/java/oden/model/SearchProcessAiConfigRevisionsRequestTest.java
+src/test/java/oden/model/SearchScheduledQueriesRequestTest.java
+src/test/java/oden/model/SearchScheduledQueryTasksRequestTest.java
 src/test/java/oden/model/SearchScrapYieldRequestTest.java
 src/test/java/oden/model/SearchWindowedMetricTemplateFunctionsRequestTest.java
 src/test/java/oden/model/SetAlertRequestSubscriptionsTest.java

@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-22T00:33:38.493994169Z[Etc/UTC]
+  - Build date: 2026-12-22T00:46:04.693350773Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -291,6 +291,13 @@ Class | Method | HTTP request | Description
 *TargetsApi* | [**searchTargets**](docs/TargetsApi.md#searchTargets) | **POST** /v2/target/search | Search metric targets
 *TargetsApi* | [**setPerformanceTarget**](docs/TargetsApi.md#setPerformanceTarget) | **POST** /v2/performance_target/set | Create or update a line&#39;s performance (rate) target for a product
 *TargetsApi* | [**setTarget**](docs/TargetsApi.md#setTarget) | **POST** /v2/target/set | Create or update a metric target
+*TurbineApi* | [**deleteOqlGeneratedMetric**](docs/TurbineApi.md#deleteOqlGeneratedMetric) | **POST** /v2/oql_generated_metric/delete | Delete an OQL-generated metric
+*TurbineApi* | [**deleteScheduledQuery**](docs/TurbineApi.md#deleteScheduledQuery) | **POST** /v2/scheduled_query/delete | Delete a scheduled OQL query
+*TurbineApi* | [**searchOqlGeneratedMetrics**](docs/TurbineApi.md#searchOqlGeneratedMetrics) | **POST** /v2/oql_generated_metric/search | Search OQL-generated metrics
+*TurbineApi* | [**searchScheduledQueries**](docs/TurbineApi.md#searchScheduledQueries) | **POST** /v2/scheduled_query/search | Search scheduled OQL queries
+*TurbineApi* | [**searchScheduledQueryTasks**](docs/TurbineApi.md#searchScheduledQueryTasks) | **POST** /v2/scheduled_query_task/search | Search scheduled query executions
+*TurbineApi* | [**setOqlGeneratedMetric**](docs/TurbineApi.md#setOqlGeneratedMetric) | **POST** /v2/oql_generated_metric/set | Create or update an OQL-generated metric
+*TurbineApi* | [**setScheduledQuery**](docs/TurbineApi.md#setScheduledQuery) | **POST** /v2/scheduled_query/set | Create or update a scheduled OQL query
 *WindowedMetricsApi* | [**deleteWindowedMetric**](docs/WindowedMetricsApi.md#deleteWindowedMetric) | **POST** /v2/windowed_metric/delete | Delete a windowed metric
 *WindowedMetricsApi* | [**searchWindowedMetricTemplateFunctions**](docs/WindowedMetricsApi.md#searchWindowedMetricTemplateFunctions) | **POST** /v2/windowed_metric_template_function/search | List windowed metric template functions
 *WindowedMetricsApi* | [**searchWindowedMetrics**](docs/WindowedMetricsApi.md#searchWindowedMetrics) | **POST** /v2/windowed_metric/search | Search windowed metrics on a line
@@ -349,6 +356,7 @@ Class | Method | HTTP request | Description
  - [MetricGroupMapping](docs/MetricGroupMapping.md)
  - [MetricIntervalTypeMapping](docs/MetricIntervalTypeMapping.md)
  - [MetricType](docs/MetricType.md)
+ - [OQLGeneratedMetric](docs/OQLGeneratedMetric.md)
  - [OQLQuery](docs/OQLQuery.md)
  - [ParameterError](docs/ParameterError.md)
  - [ProcessAIConfig](docs/ProcessAIConfig.md)
@@ -358,6 +366,9 @@ Class | Method | HTTP request | Description
  - [QualitySchema](docs/QualitySchema.md)
  - [QualityTest](docs/QualityTest.md)
  - [RunMetadata](docs/RunMetadata.md)
+ - [ScheduledQuery](docs/ScheduledQuery.md)
+ - [ScheduledQueryTask](docs/ScheduledQueryTask.md)
+ - [ScheduledQueryTaskStatus](docs/ScheduledQueryTaskStatus.md)
  - [ScrapYieldData](docs/ScrapYieldData.md)
  - [ScrapYieldSchema](docs/ScrapYieldSchema.md)
  - [SearchAlertsRequest](docs/SearchAlertsRequest.md)
@@ -371,7 +382,10 @@ Class | Method | HTTP request | Description
  - [SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
  - [SearchMetricIntervalTypeMappingsRequest](docs/SearchMetricIntervalTypeMappingsRequest.md)
  - [SearchMetricsRequest](docs/SearchMetricsRequest.md)
+ - [SearchOqlGeneratedMetricsRequest](docs/SearchOqlGeneratedMetricsRequest.md)
  - [SearchProcessAiConfigRevisionsRequest](docs/SearchProcessAiConfigRevisionsRequest.md)
+ - [SearchScheduledQueriesRequest](docs/SearchScheduledQueriesRequest.md)
+ - [SearchScheduledQueryTasksRequest](docs/SearchScheduledQueryTasksRequest.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
  - [SetAlertRequest](docs/SetAlertRequest.md)

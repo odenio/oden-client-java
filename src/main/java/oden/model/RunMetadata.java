@@ -50,7 +50,7 @@ import oden.JSON;
 /**
  * Metadata associated with a run interval
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T00:33:38.493994169Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T00:46:04.693350773Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class RunMetadata {
   /**
    * Gets or Sets metadataType
