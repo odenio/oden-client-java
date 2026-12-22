@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-22T14:22:26.147994472Z[Etc/UTC]
+  - Build date: 2026-12-22T15:15:22.024644519Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -310,6 +310,9 @@ Class | Method | HTTP request | Description
 *ScrapYieldDataApi* | [**setScrapCodes**](docs/ScrapYieldDataApi.md#setScrapCodes) | **POST** /v2/scrap_codes/set | Create scrap codes for a factory
 *ScrapYieldDataApi* | [**setScrapYield**](docs/ScrapYieldDataApi.md#setScrapYield) | **POST** /v2/scrap_yield/set | Create or update a scrap/yield record
 *ScrapYieldDataApi* | [**setScrapYieldSchema**](docs/ScrapYieldDataApi.md#setScrapYieldSchema) | **POST** /v2/scrap_yield_schema/set | Create or update a factory&#39;s scrap/yield schema
+*ShiftsApi* | [**deleteShiftGroup**](docs/ShiftsApi.md#deleteShiftGroup) | **POST** /v2/shift_group/delete | Delete a shift group and its shifts
+*ShiftsApi* | [**searchShiftGroups**](docs/ShiftsApi.md#searchShiftGroups) | **POST** /v2/shift_group/search | Search shift groups by id, line, or factory
+*ShiftsApi* | [**setShiftGroup**](docs/ShiftsApi.md#setShiftGroup) | **POST** /v2/shift_group/set | Create or update a shift group, its lines, and its shifts
 *StatesApi* | [**deleteStateCategory**](docs/StatesApi.md#deleteStateCategory) | **POST** /v2/state_category/delete | Delete a state category
 *StatesApi* | [**deleteStateReasons**](docs/StatesApi.md#deleteStateReasons) | **POST** /v2/state_reason/delete | Remove a state reason from one or more lines
 *StatesApi* | [**searchStateCategories**](docs/StatesApi.md#searchStateCategories) | **POST** /v2/state_category/search | Search state categories
@@ -369,6 +372,8 @@ Class | Method | HTTP request | Description
  - [DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [DeleteMetricIntervalTypeMappingRequest](docs/DeleteMetricIntervalTypeMappingRequest.md)
  - [DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
+ - [DeleteShiftGroup200Response](docs/DeleteShiftGroup200Response.md)
+ - [DeleteShiftGroupRequest](docs/DeleteShiftGroupRequest.md)
  - [DeleteStateReasonsRequest](docs/DeleteStateReasonsRequest.md)
  - [Device](docs/Device.md)
  - [DisableAlertRequest](docs/DisableAlertRequest.md)
@@ -445,6 +450,7 @@ Class | Method | HTTP request | Description
  - [SearchScheduledQueryTasksRequest](docs/SearchScheduledQueryTasksRequest.md)
  - [SearchScrapCodesRequest](docs/SearchScrapCodesRequest.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
+ - [SearchShiftGroupsRequest](docs/SearchShiftGroupsRequest.md)
  - [SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
  - [SetAlertRequest](docs/SetAlertRequest.md)
  - [SetAlertRequestSubscriptions](docs/SetAlertRequestSubscriptions.md)
@@ -472,6 +478,8 @@ Class | Method | HTTP request | Description
  - [SetScrapCodesRequest](docs/SetScrapCodesRequest.md)
  - [SetScrapCodesRequestScrapCodesInner](docs/SetScrapCodesRequestScrapCodesInner.md)
  - [SetScrapYieldRequest](docs/SetScrapYieldRequest.md)
+ - [Shift](docs/Shift.md)
+ - [ShiftGroup](docs/ShiftGroup.md)
  - [StateCategory](docs/StateCategory.md)
  - [StateCategoryDetail](docs/StateCategoryDetail.md)
  - [StateCategorySearch](docs/StateCategorySearch.md)

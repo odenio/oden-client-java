@@ -52,7 +52,7 @@ import oden.JSON;
 /**
  * An object representing a performance target for a line, product, and metric group.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T14:22:26.147994472Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:15:22.024644519Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class Target {
   public static final String SERIALIZED_NAME_METRIC_GROUP = "metric_group";
   @SerializedName(SERIALIZED_NAME_METRIC_GROUP)
