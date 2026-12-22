@@ -27,11 +27,18 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
+import oden.model.OQLMacro;
+import oden.model.OQLMacroRevision;
 import oden.model.OQLQuery;
+import oden.model.RestoreOqlMacroRevisionRequest;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines409Response;
 import oden.model.SearchLines500Response;
+import oden.model.SearchOqlMacroRevisionsRequest;
+import oden.model.SearchOqlMacrosRequest;
+import oden.model.SetOqlMacroRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -76,6 +83,296 @@ public class OqlApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for deleteOqlMacro
+     * @param disableAlertRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro as it was before deletion. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteOqlMacroCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = disableAlertRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/oql_macro/delete";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteOqlMacroValidateBeforeCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'disableAlertRequest' is set
+        if (disableAlertRequest == null) {
+            throw new ApiException("Missing the required parameter 'disableAlertRequest' when calling deleteOqlMacro(Async)");
+        }
+
+        return deleteOqlMacroCall(disableAlertRequest, _callback);
+
+    }
+
+    /**
+     * Delete an OQL macro
+     * Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
+     * @param disableAlertRequest  (required)
+     * @return OQLMacro
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro as it was before deletion. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public OQLMacro deleteOqlMacro(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
+        ApiResponse<OQLMacro> localVarResp = deleteOqlMacroWithHttpInfo(disableAlertRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Delete an OQL macro
+     * Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
+     * @param disableAlertRequest  (required)
+     * @return ApiResponse&lt;OQLMacro&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro as it was before deletion. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<OQLMacro> deleteOqlMacroWithHttpInfo(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
+        okhttp3.Call localVarCall = deleteOqlMacroValidateBeforeCall(disableAlertRequest, null);
+        Type localVarReturnType = new TypeToken<OQLMacro>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Delete an OQL macro (asynchronously)
+     * Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
+     * @param disableAlertRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro as it was before deletion. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteOqlMacroAsync(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback<OQLMacro> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteOqlMacroValidateBeforeCall(disableAlertRequest, _callback);
+        Type localVarReturnType = new TypeToken<OQLMacro>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for restoreOqlMacroRevision
+     * @param restoreOqlMacroRevisionRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro after the restore. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call restoreOqlMacroRevisionCall(@javax.annotation.Nonnull RestoreOqlMacroRevisionRequest restoreOqlMacroRevisionRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = restoreOqlMacroRevisionRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/oql_macro_revision/restore";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call restoreOqlMacroRevisionValidateBeforeCall(@javax.annotation.Nonnull RestoreOqlMacroRevisionRequest restoreOqlMacroRevisionRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'restoreOqlMacroRevisionRequest' is set
+        if (restoreOqlMacroRevisionRequest == null) {
+            throw new ApiException("Missing the required parameter 'restoreOqlMacroRevisionRequest' when calling restoreOqlMacroRevision(Async)");
+        }
+
+        return restoreOqlMacroRevisionCall(restoreOqlMacroRevisionRequest, _callback);
+
+    }
+
+    /**
+     * Restore an OQL macro to an earlier revision
+     * Writes the &#x60;name&#x60;, &#x60;expansion&#x60;, &#x60;description&#x60;, &#x60;variables&#x60;, &#x60;returns&#x60; and &#x60;update_frequency&#x60; of revision &#x60;revision&#x60; of macro &#x60;id&#x60; as a new revision, and returns the macro after the restore. Earlier revisions are untouched, so a restore can itself be undone. &#x60;forge_enabled&#x60; keeps its current value. Both &#x60;id&#x60; and &#x60;revision&#x60; are required.  A deleted macro cannot be restored (400); create a new one with &#x60;set_oql_macro&#x60; from the revision&#39;s content instead. If the restored &#x60;name&#x60; is now used by another macro of your organization, the restore is a 409.  Requires an organization admin token; global macros can be restored only by Oden admins. Another organization&#39;s macro, or a revision that does not exist, is a 404. 
+     * @param restoreOqlMacroRevisionRequest  (required)
+     * @return OQLMacro
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro after the restore. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public OQLMacro restoreOqlMacroRevision(@javax.annotation.Nonnull RestoreOqlMacroRevisionRequest restoreOqlMacroRevisionRequest) throws ApiException {
+        ApiResponse<OQLMacro> localVarResp = restoreOqlMacroRevisionWithHttpInfo(restoreOqlMacroRevisionRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Restore an OQL macro to an earlier revision
+     * Writes the &#x60;name&#x60;, &#x60;expansion&#x60;, &#x60;description&#x60;, &#x60;variables&#x60;, &#x60;returns&#x60; and &#x60;update_frequency&#x60; of revision &#x60;revision&#x60; of macro &#x60;id&#x60; as a new revision, and returns the macro after the restore. Earlier revisions are untouched, so a restore can itself be undone. &#x60;forge_enabled&#x60; keeps its current value. Both &#x60;id&#x60; and &#x60;revision&#x60; are required.  A deleted macro cannot be restored (400); create a new one with &#x60;set_oql_macro&#x60; from the revision&#39;s content instead. If the restored &#x60;name&#x60; is now used by another macro of your organization, the restore is a 409.  Requires an organization admin token; global macros can be restored only by Oden admins. Another organization&#39;s macro, or a revision that does not exist, is a 404. 
+     * @param restoreOqlMacroRevisionRequest  (required)
+     * @return ApiResponse&lt;OQLMacro&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro after the restore. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<OQLMacro> restoreOqlMacroRevisionWithHttpInfo(@javax.annotation.Nonnull RestoreOqlMacroRevisionRequest restoreOqlMacroRevisionRequest) throws ApiException {
+        okhttp3.Call localVarCall = restoreOqlMacroRevisionValidateBeforeCall(restoreOqlMacroRevisionRequest, null);
+        Type localVarReturnType = new TypeToken<OQLMacro>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Restore an OQL macro to an earlier revision (asynchronously)
+     * Writes the &#x60;name&#x60;, &#x60;expansion&#x60;, &#x60;description&#x60;, &#x60;variables&#x60;, &#x60;returns&#x60; and &#x60;update_frequency&#x60; of revision &#x60;revision&#x60; of macro &#x60;id&#x60; as a new revision, and returns the macro after the restore. Earlier revisions are untouched, so a restore can itself be undone. &#x60;forge_enabled&#x60; keeps its current value. Both &#x60;id&#x60; and &#x60;revision&#x60; are required.  A deleted macro cannot be restored (400); create a new one with &#x60;set_oql_macro&#x60; from the revision&#39;s content instead. If the restored &#x60;name&#x60; is now used by another macro of your organization, the restore is a 409.  Requires an organization admin token; global macros can be restored only by Oden admins. Another organization&#39;s macro, or a revision that does not exist, is a 404. 
+     * @param restoreOqlMacroRevisionRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro after the restore. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call restoreOqlMacroRevisionAsync(@javax.annotation.Nonnull RestoreOqlMacroRevisionRequest restoreOqlMacroRevisionRequest, final ApiCallback<OQLMacro> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = restoreOqlMacroRevisionValidateBeforeCall(restoreOqlMacroRevisionRequest, _callback);
+        Type localVarReturnType = new TypeToken<OQLMacro>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for runOqlQuery
      * @param oqLQuery  (required)
@@ -237,6 +534,435 @@ public class OqlApi {
 
         okhttp3.Call localVarCall = runOqlQueryValidateBeforeCall(oqLQuery, format, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for searchOqlMacroRevisions
+     * @param searchOqlMacroRevisionsRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro&#39;s revisions, newest first. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchOqlMacroRevisionsCall(@javax.annotation.Nonnull SearchOqlMacroRevisionsRequest searchOqlMacroRevisionsRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = searchOqlMacroRevisionsRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/oql_macro_revision/search";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call searchOqlMacroRevisionsValidateBeforeCall(@javax.annotation.Nonnull SearchOqlMacroRevisionsRequest searchOqlMacroRevisionsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchOqlMacroRevisionsRequest' is set
+        if (searchOqlMacroRevisionsRequest == null) {
+            throw new ApiException("Missing the required parameter 'searchOqlMacroRevisionsRequest' when calling searchOqlMacroRevisions(Async)");
+        }
+
+        return searchOqlMacroRevisionsCall(searchOqlMacroRevisionsRequest, _callback);
+
+    }
+
+    /**
+     * List an OQL macro&#39;s revisions
+     * Returns the revision history of one macro (&#x60;id&#x60; required), newest first, including deleted macros. Each revision carries the full macro content at that point, when it was in effect (&#x60;valid_from&#x60;/&#x60;valid_to&#x60;; &#x60;valid_to&#x60; is absent on the current revision) and who wrote it. The final revision of a deleted macro has &#x60;deleted: true&#x60;. &#x60;limit&#x60; caps how many are returned (default 20, maximum 200).  Use a &#x60;revision&#x60; number with &#x60;restore_oql_macro_revision&#x60; to roll back.  Any user of the organization may list revisions of its own and global macros; another organization&#39;s macro is a 404. 
+     * @param searchOqlMacroRevisionsRequest  (required)
+     * @return List&lt;OQLMacroRevision&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro&#39;s revisions, newest first. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public List<OQLMacroRevision> searchOqlMacroRevisions(@javax.annotation.Nonnull SearchOqlMacroRevisionsRequest searchOqlMacroRevisionsRequest) throws ApiException {
+        ApiResponse<List<OQLMacroRevision>> localVarResp = searchOqlMacroRevisionsWithHttpInfo(searchOqlMacroRevisionsRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * List an OQL macro&#39;s revisions
+     * Returns the revision history of one macro (&#x60;id&#x60; required), newest first, including deleted macros. Each revision carries the full macro content at that point, when it was in effect (&#x60;valid_from&#x60;/&#x60;valid_to&#x60;; &#x60;valid_to&#x60; is absent on the current revision) and who wrote it. The final revision of a deleted macro has &#x60;deleted: true&#x60;. &#x60;limit&#x60; caps how many are returned (default 20, maximum 200).  Use a &#x60;revision&#x60; number with &#x60;restore_oql_macro_revision&#x60; to roll back.  Any user of the organization may list revisions of its own and global macros; another organization&#39;s macro is a 404. 
+     * @param searchOqlMacroRevisionsRequest  (required)
+     * @return ApiResponse&lt;List&lt;OQLMacroRevision&gt;&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro&#39;s revisions, newest first. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<List<OQLMacroRevision>> searchOqlMacroRevisionsWithHttpInfo(@javax.annotation.Nonnull SearchOqlMacroRevisionsRequest searchOqlMacroRevisionsRequest) throws ApiException {
+        okhttp3.Call localVarCall = searchOqlMacroRevisionsValidateBeforeCall(searchOqlMacroRevisionsRequest, null);
+        Type localVarReturnType = new TypeToken<List<OQLMacroRevision>>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * List an OQL macro&#39;s revisions (asynchronously)
+     * Returns the revision history of one macro (&#x60;id&#x60; required), newest first, including deleted macros. Each revision carries the full macro content at that point, when it was in effect (&#x60;valid_from&#x60;/&#x60;valid_to&#x60;; &#x60;valid_to&#x60; is absent on the current revision) and who wrote it. The final revision of a deleted macro has &#x60;deleted: true&#x60;. &#x60;limit&#x60; caps how many are returned (default 20, maximum 200).  Use a &#x60;revision&#x60; number with &#x60;restore_oql_macro_revision&#x60; to roll back.  Any user of the organization may list revisions of its own and global macros; another organization&#39;s macro is a 404. 
+     * @param searchOqlMacroRevisionsRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro&#39;s revisions, newest first. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchOqlMacroRevisionsAsync(@javax.annotation.Nonnull SearchOqlMacroRevisionsRequest searchOqlMacroRevisionsRequest, final ApiCallback<List<OQLMacroRevision>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = searchOqlMacroRevisionsValidateBeforeCall(searchOqlMacroRevisionsRequest, _callback);
+        Type localVarReturnType = new TypeToken<List<OQLMacroRevision>>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for searchOqlMacros
+     * @param searchOqlMacrosRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The matching macros. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchOqlMacrosCall(@javax.annotation.Nonnull SearchOqlMacrosRequest searchOqlMacrosRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = searchOqlMacrosRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/oql_macro/search";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call searchOqlMacrosValidateBeforeCall(@javax.annotation.Nonnull SearchOqlMacrosRequest searchOqlMacrosRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchOqlMacrosRequest' is set
+        if (searchOqlMacrosRequest == null) {
+            throw new ApiException("Missing the required parameter 'searchOqlMacrosRequest' when calling searchOqlMacros(Async)");
+        }
+
+        return searchOqlMacrosCall(searchOqlMacrosRequest, _callback);
+
+    }
+
+    /**
+     * Search OQL macros
+     * Lists the OQL macros your organization can use: its own macros plus Oden&#39;s global macros (&#x60;global: true&#x60;). Filter by exact &#x60;id&#x60;, exact &#x60;name&#x60;, or a case-insensitive &#x60;name_contains&#x60; substring; omit all filters to list every macro. Filters combine with AND. No match returns an empty list.  A macro&#39;s &#x60;id&#x60; is the &#x60;datasetId&#x60; Page Builder components reference, and the &#x60;macro_id&#x60; of turbine scheduled queries. Macros with a &#x60;returns&#x60; schema (&#x60;is_dataset: true&#x60;) are usable as Page Builder datasets.  Any user of the organization may search. 
+     * @param searchOqlMacrosRequest  (required)
+     * @return List&lt;OQLMacro&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The matching macros. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public List<OQLMacro> searchOqlMacros(@javax.annotation.Nonnull SearchOqlMacrosRequest searchOqlMacrosRequest) throws ApiException {
+        ApiResponse<List<OQLMacro>> localVarResp = searchOqlMacrosWithHttpInfo(searchOqlMacrosRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Search OQL macros
+     * Lists the OQL macros your organization can use: its own macros plus Oden&#39;s global macros (&#x60;global: true&#x60;). Filter by exact &#x60;id&#x60;, exact &#x60;name&#x60;, or a case-insensitive &#x60;name_contains&#x60; substring; omit all filters to list every macro. Filters combine with AND. No match returns an empty list.  A macro&#39;s &#x60;id&#x60; is the &#x60;datasetId&#x60; Page Builder components reference, and the &#x60;macro_id&#x60; of turbine scheduled queries. Macros with a &#x60;returns&#x60; schema (&#x60;is_dataset: true&#x60;) are usable as Page Builder datasets.  Any user of the organization may search. 
+     * @param searchOqlMacrosRequest  (required)
+     * @return ApiResponse&lt;List&lt;OQLMacro&gt;&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The matching macros. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<List<OQLMacro>> searchOqlMacrosWithHttpInfo(@javax.annotation.Nonnull SearchOqlMacrosRequest searchOqlMacrosRequest) throws ApiException {
+        okhttp3.Call localVarCall = searchOqlMacrosValidateBeforeCall(searchOqlMacrosRequest, null);
+        Type localVarReturnType = new TypeToken<List<OQLMacro>>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Search OQL macros (asynchronously)
+     * Lists the OQL macros your organization can use: its own macros plus Oden&#39;s global macros (&#x60;global: true&#x60;). Filter by exact &#x60;id&#x60;, exact &#x60;name&#x60;, or a case-insensitive &#x60;name_contains&#x60; substring; omit all filters to list every macro. Filters combine with AND. No match returns an empty list.  A macro&#39;s &#x60;id&#x60; is the &#x60;datasetId&#x60; Page Builder components reference, and the &#x60;macro_id&#x60; of turbine scheduled queries. Macros with a &#x60;returns&#x60; schema (&#x60;is_dataset: true&#x60;) are usable as Page Builder datasets.  Any user of the organization may search. 
+     * @param searchOqlMacrosRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The matching macros. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchOqlMacrosAsync(@javax.annotation.Nonnull SearchOqlMacrosRequest searchOqlMacrosRequest, final ApiCallback<List<OQLMacro>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = searchOqlMacrosValidateBeforeCall(searchOqlMacrosRequest, _callback);
+        Type localVarReturnType = new TypeToken<List<OQLMacro>>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setOqlMacro
+     * @param setOqlMacroRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro after set. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setOqlMacroCall(@javax.annotation.Nonnull SetOqlMacroRequest setOqlMacroRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = setOqlMacroRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/oql_macro/set";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setOqlMacroValidateBeforeCall(@javax.annotation.Nonnull SetOqlMacroRequest setOqlMacroRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'setOqlMacroRequest' is set
+        if (setOqlMacroRequest == null) {
+            throw new ApiException("Missing the required parameter 'setOqlMacroRequest' when calling setOqlMacro(Async)");
+        }
+
+        return setOqlMacroCall(setOqlMacroRequest, _callback);
+
+    }
+
+    /**
+     * Create or update an OQL macro
+     * **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;expansion&#x60; are required. The macro is created in your organization. A name already used by another active macro of your organization is a 409; update that macro by &#x60;id&#x60; instead. Create is not idempotent: repeating it after a success returns 409.  **Update** (with &#x60;id&#x60;): fields you omit keep their current value; send &#x60;description: \&quot;\&quot;&#x60; to clear the description, and &#x60;null&#x60; for &#x60;variables&#x60;, &#x60;returns&#x60; or &#x60;update_frequency&#x60; to clear them. Every update writes a new revision (see &#x60;search_oql_macro_revisions&#x60;). Another organization&#39;s macro is reported as not found. Updating a deleted macro is a 404.  &#x60;name&#x60; is the macro&#39;s call signature, e.g. &#x60;line_oee($line_id, $start, $end)&#x60;, and &#x60;expansion&#x60; is the OQL body, with &#x60;$variable&#x60; placeholders for the parameters. The body is not executed or validated here; run it with &#x60;run_oql_query&#x60; first. When a dashboard, page or scheduled query uses the macro, it runs with the permissions of the user viewing or running it.  Requires an organization admin token. Global macros (&#x60;global: true&#x60;) can be created, updated or deleted only by Oden admins, and only Oden admins can set &#x60;forge_enabled&#x60;. 
+     * @param setOqlMacroRequest  (required)
+     * @return OQLMacro
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro after set. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public OQLMacro setOqlMacro(@javax.annotation.Nonnull SetOqlMacroRequest setOqlMacroRequest) throws ApiException {
+        ApiResponse<OQLMacro> localVarResp = setOqlMacroWithHttpInfo(setOqlMacroRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create or update an OQL macro
+     * **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;expansion&#x60; are required. The macro is created in your organization. A name already used by another active macro of your organization is a 409; update that macro by &#x60;id&#x60; instead. Create is not idempotent: repeating it after a success returns 409.  **Update** (with &#x60;id&#x60;): fields you omit keep their current value; send &#x60;description: \&quot;\&quot;&#x60; to clear the description, and &#x60;null&#x60; for &#x60;variables&#x60;, &#x60;returns&#x60; or &#x60;update_frequency&#x60; to clear them. Every update writes a new revision (see &#x60;search_oql_macro_revisions&#x60;). Another organization&#39;s macro is reported as not found. Updating a deleted macro is a 404.  &#x60;name&#x60; is the macro&#39;s call signature, e.g. &#x60;line_oee($line_id, $start, $end)&#x60;, and &#x60;expansion&#x60; is the OQL body, with &#x60;$variable&#x60; placeholders for the parameters. The body is not executed or validated here; run it with &#x60;run_oql_query&#x60; first. When a dashboard, page or scheduled query uses the macro, it runs with the permissions of the user viewing or running it.  Requires an organization admin token. Global macros (&#x60;global: true&#x60;) can be created, updated or deleted only by Oden admins, and only Oden admins can set &#x60;forge_enabled&#x60;. 
+     * @param setOqlMacroRequest  (required)
+     * @return ApiResponse&lt;OQLMacro&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro after set. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<OQLMacro> setOqlMacroWithHttpInfo(@javax.annotation.Nonnull SetOqlMacroRequest setOqlMacroRequest) throws ApiException {
+        okhttp3.Call localVarCall = setOqlMacroValidateBeforeCall(setOqlMacroRequest, null);
+        Type localVarReturnType = new TypeToken<OQLMacro>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create or update an OQL macro (asynchronously)
+     * **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;expansion&#x60; are required. The macro is created in your organization. A name already used by another active macro of your organization is a 409; update that macro by &#x60;id&#x60; instead. Create is not idempotent: repeating it after a success returns 409.  **Update** (with &#x60;id&#x60;): fields you omit keep their current value; send &#x60;description: \&quot;\&quot;&#x60; to clear the description, and &#x60;null&#x60; for &#x60;variables&#x60;, &#x60;returns&#x60; or &#x60;update_frequency&#x60; to clear them. Every update writes a new revision (see &#x60;search_oql_macro_revisions&#x60;). Another organization&#39;s macro is reported as not found. Updating a deleted macro is a 404.  &#x60;name&#x60; is the macro&#39;s call signature, e.g. &#x60;line_oee($line_id, $start, $end)&#x60;, and &#x60;expansion&#x60; is the OQL body, with &#x60;$variable&#x60; placeholders for the parameters. The body is not executed or validated here; run it with &#x60;run_oql_query&#x60; first. When a dashboard, page or scheduled query uses the macro, it runs with the permissions of the user viewing or running it.  Requires an organization admin token. Global macros (&#x60;global: true&#x60;) can be created, updated or deleted only by Oden admins, and only Oden admins can set &#x60;forge_enabled&#x60;. 
+     * @param setOqlMacroRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The macro after set. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The entity already exists in a shape that conflicts with the request, or a concurrent request created it and the conflict did not resolve on retry. The message says which.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setOqlMacroAsync(@javax.annotation.Nonnull SetOqlMacroRequest setOqlMacroRequest, final ApiCallback<OQLMacro> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setOqlMacroValidateBeforeCall(setOqlMacroRequest, _callback);
+        Type localVarReturnType = new TypeToken<OQLMacro>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
 }

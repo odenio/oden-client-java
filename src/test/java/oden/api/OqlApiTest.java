@@ -14,11 +14,18 @@
 package oden.api;
 
 import oden.ApiException;
+import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
+import oden.model.OQLMacro;
+import oden.model.OQLMacroRevision;
 import oden.model.OQLQuery;
+import oden.model.RestoreOqlMacroRevisionRequest;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines409Response;
 import oden.model.SearchLines500Response;
+import oden.model.SearchOqlMacroRevisionsRequest;
+import oden.model.SearchOqlMacrosRequest;
+import oden.model.SetOqlMacroRequest;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -36,6 +43,34 @@ public class OqlApiTest {
     private final OqlApi api = new OqlApi();
 
     /**
+     * Delete an OQL macro
+     *
+     * Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteOqlMacroTest() throws ApiException {
+        DisableAlertRequest disableAlertRequest = null;
+        OQLMacro response = api.deleteOqlMacro(disableAlertRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Restore an OQL macro to an earlier revision
+     *
+     * Writes the &#x60;name&#x60;, &#x60;expansion&#x60;, &#x60;description&#x60;, &#x60;variables&#x60;, &#x60;returns&#x60; and &#x60;update_frequency&#x60; of revision &#x60;revision&#x60; of macro &#x60;id&#x60; as a new revision, and returns the macro after the restore. Earlier revisions are untouched, so a restore can itself be undone. &#x60;forge_enabled&#x60; keeps its current value. Both &#x60;id&#x60; and &#x60;revision&#x60; are required.  A deleted macro cannot be restored (400); create a new one with &#x60;set_oql_macro&#x60; from the revision&#39;s content instead. If the restored &#x60;name&#x60; is now used by another macro of your organization, the restore is a 409.  Requires an organization admin token; global macros can be restored only by Oden admins. Another organization&#39;s macro, or a revision that does not exist, is a 404. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void restoreOqlMacroRevisionTest() throws ApiException {
+        RestoreOqlMacroRevisionRequest restoreOqlMacroRevisionRequest = null;
+        OQLMacro response = api.restoreOqlMacroRevision(restoreOqlMacroRevisionRequest);
+        // TODO: test validations
+    }
+
+    /**
      * Run an OQL query
      *
      * Run an OQL (Oden Query Language) query.  For reference on writing OQL queries, see:  [https://platform.oden.app/knowledge/how-do-i-write-queries-in-oden-query-language-oql](https://platform.oden.app/knowledge/how-do-i-write-queries-in-oden-query-language-oql) 
@@ -47,6 +82,48 @@ public class OqlApiTest {
         OQLQuery oqLQuery = null;
         String format = null;
         api.runOqlQuery(oqLQuery, format);
+        // TODO: test validations
+    }
+
+    /**
+     * List an OQL macro&#39;s revisions
+     *
+     * Returns the revision history of one macro (&#x60;id&#x60; required), newest first, including deleted macros. Each revision carries the full macro content at that point, when it was in effect (&#x60;valid_from&#x60;/&#x60;valid_to&#x60;; &#x60;valid_to&#x60; is absent on the current revision) and who wrote it. The final revision of a deleted macro has &#x60;deleted: true&#x60;. &#x60;limit&#x60; caps how many are returned (default 20, maximum 200).  Use a &#x60;revision&#x60; number with &#x60;restore_oql_macro_revision&#x60; to roll back.  Any user of the organization may list revisions of its own and global macros; another organization&#39;s macro is a 404. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void searchOqlMacroRevisionsTest() throws ApiException {
+        SearchOqlMacroRevisionsRequest searchOqlMacroRevisionsRequest = null;
+        List<OQLMacroRevision> response = api.searchOqlMacroRevisions(searchOqlMacroRevisionsRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Search OQL macros
+     *
+     * Lists the OQL macros your organization can use: its own macros plus Oden&#39;s global macros (&#x60;global: true&#x60;). Filter by exact &#x60;id&#x60;, exact &#x60;name&#x60;, or a case-insensitive &#x60;name_contains&#x60; substring; omit all filters to list every macro. Filters combine with AND. No match returns an empty list.  A macro&#39;s &#x60;id&#x60; is the &#x60;datasetId&#x60; Page Builder components reference, and the &#x60;macro_id&#x60; of turbine scheduled queries. Macros with a &#x60;returns&#x60; schema (&#x60;is_dataset: true&#x60;) are usable as Page Builder datasets.  Any user of the organization may search. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void searchOqlMacrosTest() throws ApiException {
+        SearchOqlMacrosRequest searchOqlMacrosRequest = null;
+        List<OQLMacro> response = api.searchOqlMacros(searchOqlMacrosRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Create or update an OQL macro
+     *
+     * **Create** (no &#x60;id&#x60;): &#x60;name&#x60; and &#x60;expansion&#x60; are required. The macro is created in your organization. A name already used by another active macro of your organization is a 409; update that macro by &#x60;id&#x60; instead. Create is not idempotent: repeating it after a success returns 409.  **Update** (with &#x60;id&#x60;): fields you omit keep their current value; send &#x60;description: \&quot;\&quot;&#x60; to clear the description, and &#x60;null&#x60; for &#x60;variables&#x60;, &#x60;returns&#x60; or &#x60;update_frequency&#x60; to clear them. Every update writes a new revision (see &#x60;search_oql_macro_revisions&#x60;). Another organization&#39;s macro is reported as not found. Updating a deleted macro is a 404.  &#x60;name&#x60; is the macro&#39;s call signature, e.g. &#x60;line_oee($line_id, $start, $end)&#x60;, and &#x60;expansion&#x60; is the OQL body, with &#x60;$variable&#x60; placeholders for the parameters. The body is not executed or validated here; run it with &#x60;run_oql_query&#x60; first. When a dashboard, page or scheduled query uses the macro, it runs with the permissions of the user viewing or running it.  Requires an organization admin token. Global macros (&#x60;global: true&#x60;) can be created, updated or deleted only by Oden admins, and only Oden admins can set &#x60;forge_enabled&#x60;. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setOqlMacroTest() throws ApiException {
+        SetOqlMacroRequest setOqlMacroRequest = null;
+        OQLMacro response = api.setOqlMacro(setOqlMacroRequest);
         // TODO: test validations
     }
 

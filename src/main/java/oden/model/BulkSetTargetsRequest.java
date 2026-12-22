@@ -51,7 +51,7 @@ import oden.JSON;
 /**
  * A list of targets to create or update together.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T00:46:04.693350773Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T01:02:42.789689828Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class BulkSetTargetsRequest {
   public static final String SERIALIZED_NAME_TARGETS = "targets";
   @SerializedName(SERIALIZED_NAME_TARGETS)

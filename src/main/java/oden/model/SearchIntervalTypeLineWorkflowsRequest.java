@@ -53,7 +53,7 @@ import oden.JSON;
 /**
  * Search scope for per-line workflows. &#x60;lines&#x60; or &#x60;factory&#x60; is required.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T00:46:04.693350773Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T01:02:42.789689828Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class SearchIntervalTypeLineWorkflowsRequest {
   public static final String SERIALIZED_NAME_INTERVAL_TYPE = "interval_type";
   @SerializedName(SERIALIZED_NAME_INTERVAL_TYPE)

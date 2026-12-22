@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-22T00:46:04.693350773Z[Etc/UTC]
+  - Build date: 2026-12-22T01:02:42.789689828Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -259,7 +259,12 @@ Class | Method | HTTP request | Description
 *MetricsApi* | [**deleteMetrics**](docs/MetricsApi.md#deleteMetrics) | **POST** /v2/metrics/delete | Delete raw metrics from a line
 *MetricsApi* | [**searchMetrics**](docs/MetricsApi.md#searchMetrics) | **POST** /v2/metrics/search | Search metrics on a line
 *MetricsApi* | [**setMetrics**](docs/MetricsApi.md#setMetrics) | **POST** /v2/metrics/set | Create or update raw metrics on a line
+*OqlApi* | [**deleteOqlMacro**](docs/OqlApi.md#deleteOqlMacro) | **POST** /v2/oql_macro/delete | Delete an OQL macro
+*OqlApi* | [**restoreOqlMacroRevision**](docs/OqlApi.md#restoreOqlMacroRevision) | **POST** /v2/oql_macro_revision/restore | Restore an OQL macro to an earlier revision
 *OqlApi* | [**runOqlQuery**](docs/OqlApi.md#runOqlQuery) | **POST** /v2/oql/query | Run an OQL query
+*OqlApi* | [**searchOqlMacroRevisions**](docs/OqlApi.md#searchOqlMacroRevisions) | **POST** /v2/oql_macro_revision/search | List an OQL macro&#39;s revisions
+*OqlApi* | [**searchOqlMacros**](docs/OqlApi.md#searchOqlMacros) | **POST** /v2/oql_macro/search | Search OQL macros
+*OqlApi* | [**setOqlMacro**](docs/OqlApi.md#setOqlMacro) | **POST** /v2/oql_macro/set | Create or update an OQL macro
 *ProcessAiApi* | [**getProcessAiConfig**](docs/ProcessAiApi.md#getProcessAiConfig) | **POST** /v2/process_ai_config/search | Get the Process AI config for a line
 *ProcessAiApi* | [**searchProcessAiConfigRevisions**](docs/ProcessAiApi.md#searchProcessAiConfigRevisions) | **POST** /v2/process_ai_config_revisions/search | List revisions of a line&#39;s Process AI config
 *ProcessAiApi* | [**setProcessAiConfig**](docs/ProcessAiApi.md#setProcessAiConfig) | **POST** /v2/process_ai_config/set | Save and publish a line&#39;s Process AI config
@@ -357,6 +362,8 @@ Class | Method | HTTP request | Description
  - [MetricIntervalTypeMapping](docs/MetricIntervalTypeMapping.md)
  - [MetricType](docs/MetricType.md)
  - [OQLGeneratedMetric](docs/OQLGeneratedMetric.md)
+ - [OQLMacro](docs/OQLMacro.md)
+ - [OQLMacroRevision](docs/OQLMacroRevision.md)
  - [OQLQuery](docs/OQLQuery.md)
  - [ParameterError](docs/ParameterError.md)
  - [ProcessAIConfig](docs/ProcessAIConfig.md)
@@ -365,6 +372,7 @@ Class | Method | HTTP request | Description
  - [ProductMapping](docs/ProductMapping.md)
  - [QualitySchema](docs/QualitySchema.md)
  - [QualityTest](docs/QualityTest.md)
+ - [RestoreOqlMacroRevisionRequest](docs/RestoreOqlMacroRevisionRequest.md)
  - [RunMetadata](docs/RunMetadata.md)
  - [ScheduledQuery](docs/ScheduledQuery.md)
  - [ScheduledQueryTask](docs/ScheduledQueryTask.md)
@@ -383,6 +391,8 @@ Class | Method | HTTP request | Description
  - [SearchMetricIntervalTypeMappingsRequest](docs/SearchMetricIntervalTypeMappingsRequest.md)
  - [SearchMetricsRequest](docs/SearchMetricsRequest.md)
  - [SearchOqlGeneratedMetricsRequest](docs/SearchOqlGeneratedMetricsRequest.md)
+ - [SearchOqlMacroRevisionsRequest](docs/SearchOqlMacroRevisionsRequest.md)
+ - [SearchOqlMacrosRequest](docs/SearchOqlMacrosRequest.md)
  - [SearchProcessAiConfigRevisionsRequest](docs/SearchProcessAiConfigRevisionsRequest.md)
  - [SearchScheduledQueriesRequest](docs/SearchScheduledQueriesRequest.md)
  - [SearchScheduledQueryTasksRequest](docs/SearchScheduledQueryTasksRequest.md)
@@ -405,6 +415,7 @@ Class | Method | HTTP request | Description
  - [SetMetricIntervalTypeMappingRequest](docs/SetMetricIntervalTypeMappingRequest.md)
  - [SetMetricsRequest](docs/SetMetricsRequest.md)
  - [SetMetricsRequestMetricsInner](docs/SetMetricsRequestMetricsInner.md)
+ - [SetOqlMacroRequest](docs/SetOqlMacroRequest.md)
  - [SetPerformanceTargetRequest](docs/SetPerformanceTargetRequest.md)
  - [SetProcessAiConfigRequest](docs/SetProcessAiConfigRequest.md)
  - [SetScrapYieldRequest](docs/SetScrapYieldRequest.md)
