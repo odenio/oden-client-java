@@ -50,7 +50,7 @@ import oden.JSON;
 /**
  * A target for a product on a line&#39;s performance metric group. The metric group is found from the line, so it is not part of the input. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:15:22.024644519Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:28:41.585732926Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class SetPerformanceTargetRequest {
   public static final String SERIALIZED_NAME_LINE = "line";
   @SerializedName(SERIALIZED_NAME_LINE)

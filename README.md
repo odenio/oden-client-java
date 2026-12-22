@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-22T15:15:22.024644519Z[Etc/UTC]
+  - Build date: 2026-12-22T15:28:41.585732926Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -181,7 +181,7 @@ import oden.ApiException;
 import oden.Configuration;
 import oden.auth.*;
 import oden.model.*;
-import oden.api.AlertsApi;
+import oden.api.ActionSchemasApi;
 
 public class Example {
   public static void main(String[] args) {
@@ -194,13 +194,13 @@ public class Example {
     // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
     //APIKeyAuth.setApiKeyPrefix("Token");
 
-    AlertsApi apiInstance = new AlertsApi(defaultClient);
+    ActionSchemasApi apiInstance = new ActionSchemasApi(defaultClient);
     DisableAlertRequest disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
     try {
-      Alert result = apiInstance.disableAlert(disableAlertRequest);
+      ActionSchema result = apiInstance.deleteActionSchema(disableAlertRequest);
       System.out.println(result);
     } catch (ApiException e) {
-      System.err.println("Exception when calling AlertsApi#disableAlert");
+      System.err.println("Exception when calling ActionSchemasApi#deleteActionSchema");
       System.err.println("Status code: " + e.getCode());
       System.err.println("Reason: " + e.getResponseBody());
       System.err.println("Response headers: " + e.getResponseHeaders());
@@ -217,6 +217,11 @@ All URIs are relative to *https://api.oden.app*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*ActionSchemasApi* | [**deleteActionSchema**](docs/ActionSchemasApi.md#deleteActionSchema) | **POST** /v2/action_schema/delete | Delete an action schema
+*ActionSchemasApi* | [**restoreActionSchemaRevision**](docs/ActionSchemasApi.md#restoreActionSchemaRevision) | **POST** /v2/action_schema_revision/restore | Restore an action schema to an earlier revision
+*ActionSchemasApi* | [**searchActionSchemaRevisions**](docs/ActionSchemasApi.md#searchActionSchemaRevisions) | **POST** /v2/action_schema_revision/search | List an action schema&#39;s revisions
+*ActionSchemasApi* | [**searchActionSchemas**](docs/ActionSchemasApi.md#searchActionSchemas) | **POST** /v2/action_schema/search | Search action schemas
+*ActionSchemasApi* | [**setActionSchema**](docs/ActionSchemasApi.md#setActionSchema) | **POST** /v2/action_schema/set | Create or update an action schema
 *AlertsApi* | [**disableAlert**](docs/AlertsApi.md#disableAlert) | **POST** /v2/alert/disable | Disable a threshold alert
 *AlertsApi* | [**searchAlerts**](docs/AlertsApi.md#searchAlerts) | **POST** /v2/alert/search | Search threshold alerts
 *AlertsApi* | [**setAlert**](docs/AlertsApi.md#setAlert) | **POST** /v2/alert/set | Create or update a threshold alert
@@ -339,6 +344,8 @@ Class | Method | HTTP request | Description
 
 ## Documentation for Models
 
+ - [ActionSchema](docs/ActionSchema.md)
+ - [ActionSchemaRevision](docs/ActionSchemaRevision.md)
  - [Alert](docs/Alert.md)
  - [AlertBound](docs/AlertBound.md)
  - [AlertKind](docs/AlertKind.md)
@@ -419,6 +426,7 @@ Class | Method | HTTP request | Description
  - [PublishPageRequest](docs/PublishPageRequest.md)
  - [QualitySchema](docs/QualitySchema.md)
  - [QualityTest](docs/QualityTest.md)
+ - [RestoreActionSchemaRevisionRequest](docs/RestoreActionSchemaRevisionRequest.md)
  - [RestoreOqlMacroRevisionRequest](docs/RestoreOqlMacroRevisionRequest.md)
  - [RestorePageRevisionRequest](docs/RestorePageRevisionRequest.md)
  - [RunMetadata](docs/RunMetadata.md)
@@ -452,6 +460,7 @@ Class | Method | HTTP request | Description
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [SearchShiftGroupsRequest](docs/SearchShiftGroupsRequest.md)
  - [SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
+ - [SetActionSchemaRequest](docs/SetActionSchemaRequest.md)
  - [SetAlertRequest](docs/SetAlertRequest.md)
  - [SetAlertRequestSubscriptions](docs/SetAlertRequestSubscriptions.md)
  - [SetCalculatedMetricRequest](docs/SetCalculatedMetricRequest.md)

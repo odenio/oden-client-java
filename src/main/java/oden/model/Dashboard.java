@@ -55,7 +55,7 @@ import oden.JSON;
 /**
  * A dashboard and, from &#x60;get_dashboard&#x60;, its OQL modules.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:15:22.024644519Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:28:41.585732926Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class Dashboard {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)

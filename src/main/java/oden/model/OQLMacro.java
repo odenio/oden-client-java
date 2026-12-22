@@ -51,7 +51,7 @@ import oden.JSON;
 /**
  * An OQL macro: a named, parameterized OQL expansion owned by an organization, or global (no organization) and shared by every organization. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:15:22.024644519Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:28:41.585732926Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class OQLMacro {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
