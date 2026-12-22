@@ -14,7 +14,6 @@
 package oden.api;
 
 import oden.ApiException;
-import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
 import oden.model.OQLMacro;
 import oden.model.OQLMacroRevision;
@@ -25,6 +24,7 @@ import oden.model.SearchLines409Response;
 import oden.model.SearchLines500Response;
 import oden.model.SearchOqlMacroRevisionsRequest;
 import oden.model.SearchOqlMacrosRequest;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 import oden.model.SetOqlMacroRequest;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -51,8 +51,8 @@ public class OqlApiTest {
      */
     @Test
     public void deleteOqlMacroTest() throws ApiException {
-        DisableAlertRequest disableAlertRequest = null;
-        OQLMacro response = api.deleteOqlMacro(disableAlertRequest);
+        SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+        OQLMacro response = api.deleteOqlMacro(searchUnmappedTagsRequestDevicesInner);
         // TODO: test validations
     }
 

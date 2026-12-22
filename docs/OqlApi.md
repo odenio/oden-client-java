@@ -14,7 +14,7 @@ All URIs are relative to *https://api.oden.app*
 
 <a id="deleteOqlMacro"></a>
 # **deleteOqlMacro**
-> OQLMacro deleteOqlMacro(disableAlertRequest)
+> OQLMacro deleteOqlMacro(searchUnmappedTagsRequestDevicesInner)
 
 Delete an OQL macro
 
@@ -42,9 +42,9 @@ public class Example {
     //APIKeyAuth.setApiKeyPrefix("Token");
 
     OqlApi apiInstance = new OqlApi(defaultClient);
-    DisableAlertRequest disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+    SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
     try {
-      OQLMacro result = apiInstance.deleteOqlMacro(disableAlertRequest);
+      OQLMacro result = apiInstance.deleteOqlMacro(searchUnmappedTagsRequestDevicesInner);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling OqlApi#deleteOqlMacro");
@@ -61,7 +61,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | |
 
 ### Return type
 

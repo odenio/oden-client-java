@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-22T15:41:19.262719311Z[Etc/UTC]
+  - Build date: 2026-12-22T16:01:35.061414315Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -195,9 +195,9 @@ public class Example {
     //APIKeyAuth.setApiKeyPrefix("Token");
 
     ActionSchemasApi apiInstance = new ActionSchemasApi(defaultClient);
-    DisableAlertRequest disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+    SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
     try {
-      ActionSchema result = apiInstance.deleteActionSchema(disableAlertRequest);
+      ActionSchema result = apiInstance.deleteActionSchema(searchUnmappedTagsRequestDevicesInner);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ActionSchemasApi#deleteActionSchema");
@@ -279,6 +279,7 @@ Class | Method | HTTP request | Description
 *MetricGroupsApi* | [**setMetricGroupMappings**](docs/MetricGroupsApi.md#setMetricGroupMappings) | **POST** /v2/metric_group_mappings/set | Map metrics into metric groups
 *MetricsApi* | [**deleteMetrics**](docs/MetricsApi.md#deleteMetrics) | **POST** /v2/metrics/delete | Delete raw metrics from a line
 *MetricsApi* | [**searchMetrics**](docs/MetricsApi.md#searchMetrics) | **POST** /v2/metrics/search | Search metrics on a line
+*MetricsApi* | [**searchUnmappedTags**](docs/MetricsApi.md#searchUnmappedTags) | **POST** /v2/unmapped_tag/search | Search the unmapped tags devices are streaming
 *MetricsApi* | [**setMetrics**](docs/MetricsApi.md#setMetrics) | **POST** /v2/metrics/set | Create or update raw metrics on a line
 *OqlApi* | [**deleteOqlMacro**](docs/OqlApi.md#deleteOqlMacro) | **POST** /v2/oql_macro/delete | Delete an OQL macro
 *OqlApi* | [**restoreOqlMacroRevision**](docs/OqlApi.md#restoreOqlMacroRevision) | **POST** /v2/oql_macro_revision/restore | Restore an OQL macro to an earlier revision
@@ -392,7 +393,8 @@ Class | Method | HTTP request | Description
  - [DeleteShiftGroupRequest](docs/DeleteShiftGroupRequest.md)
  - [DeleteStateReasonsRequest](docs/DeleteStateReasonsRequest.md)
  - [Device](docs/Device.md)
- - [DisableAlertRequest](docs/DisableAlertRequest.md)
+ - [DeviceTags](docs/DeviceTags.md)
+ - [DeviceTagsDevice](docs/DeviceTagsDevice.md)
  - [Factory](docs/Factory.md)
  - [GenericError](docs/GenericError.md)
  - [GetDashboardRequest](docs/GetDashboardRequest.md)
@@ -473,6 +475,8 @@ Class | Method | HTTP request | Description
  - [SearchScrapCodesRequest](docs/SearchScrapCodesRequest.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [SearchShiftGroupsRequest](docs/SearchShiftGroupsRequest.md)
+ - [SearchUnmappedTagsRequest](docs/SearchUnmappedTagsRequest.md)
+ - [SearchUnmappedTagsRequestDevicesInner](docs/SearchUnmappedTagsRequestDevicesInner.md)
  - [SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
  - [SetActionSchemaRequest](docs/SetActionSchemaRequest.md)
  - [SetAlertRequest](docs/SetAlertRequest.md)

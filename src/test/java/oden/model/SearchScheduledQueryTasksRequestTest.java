@@ -23,8 +23,8 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import oden.model.DisableAlertRequest;
 import oden.model.ScheduledQueryTaskStatus;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 

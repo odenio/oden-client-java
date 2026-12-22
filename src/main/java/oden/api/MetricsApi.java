@@ -28,12 +28,14 @@ import java.io.IOException;
 
 
 import oden.model.DeleteMetricsRequest;
+import oden.model.DeviceTags;
 import oden.model.GenericError;
 import oden.model.Metric;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines409Response;
 import oden.model.SearchLines500Response;
 import oden.model.SearchMetricsRequest;
+import oden.model.SearchUnmappedTagsRequest;
 import oden.model.SetMetricsRequest;
 
 import java.lang.reflect.Type;
@@ -374,6 +376,161 @@ public class MetricsApi {
 
         okhttp3.Call localVarCall = searchMetricsValidateBeforeCall(searchMetricsRequest, _callback);
         Type localVarReturnType = new TypeToken<List<Metric>>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for searchUnmappedTags
+     * @param searchUnmappedTagsRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> One entry per device searched, ordered by device display name then id. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchUnmappedTagsCall(@javax.annotation.Nonnull SearchUnmappedTagsRequest searchUnmappedTagsRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = searchUnmappedTagsRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/unmapped_tag/search";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call searchUnmappedTagsValidateBeforeCall(@javax.annotation.Nonnull SearchUnmappedTagsRequest searchUnmappedTagsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchUnmappedTagsRequest' is set
+        if (searchUnmappedTagsRequest == null) {
+            throw new ApiException("Missing the required parameter 'searchUnmappedTagsRequest' when calling searchUnmappedTags(Async)");
+        }
+
+        return searchUnmappedTagsCall(searchUnmappedTagsRequest, _callback);
+
+    }
+
+    /**
+     * Search the unmapped tags devices are streaming
+     * Lists, per device, the tags the device is currently streaming that are not mapped to any metric, so you can see which data is arriving but not yet usable. Read-only.  Scope the search with &#x60;factory&#x60; (by &#x60;id&#x60;, &#x60;name&#x60; or &#x60;secondary_name&#x60;; every device in that factory), &#x60;devices&#x60; (by &#x60;id&#x60;), or both (only the listed devices, each of which must be in &#x60;factory&#x60;). At least one is required; there is no organization-wide search. At most 100 devices can be searched per request, so a factory with more devices must be searched &#x60;devices&#x60; at a time (device ids are in each result and in the platform&#39;s device settings).  Tags are read from one telemetry message each device sent during the current clock hour (UTC); every message carries the device&#39;s full tag set. A device that has sent nothing this hour has &#x60;has_recent_message: false&#x60; and no &#x60;unmapped_tags&#x60;, which does not mean all of its tags are mapped. Tags that stopped streaming are not reported. A tag counts as mapped when an active metric on the device names it in its protocol config.  Any member of the organization with read access to the device&#39;s factory may call this. Every device and the factory must belong to your organization. This endpoint is rate limited separately from the rest of the API; on 429, wait and retry. 
+     * @param searchUnmappedTagsRequest  (required)
+     * @return List&lt;DeviceTags&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> One entry per device searched, ordered by device display name then id. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public List<DeviceTags> searchUnmappedTags(@javax.annotation.Nonnull SearchUnmappedTagsRequest searchUnmappedTagsRequest) throws ApiException {
+        ApiResponse<List<DeviceTags>> localVarResp = searchUnmappedTagsWithHttpInfo(searchUnmappedTagsRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Search the unmapped tags devices are streaming
+     * Lists, per device, the tags the device is currently streaming that are not mapped to any metric, so you can see which data is arriving but not yet usable. Read-only.  Scope the search with &#x60;factory&#x60; (by &#x60;id&#x60;, &#x60;name&#x60; or &#x60;secondary_name&#x60;; every device in that factory), &#x60;devices&#x60; (by &#x60;id&#x60;), or both (only the listed devices, each of which must be in &#x60;factory&#x60;). At least one is required; there is no organization-wide search. At most 100 devices can be searched per request, so a factory with more devices must be searched &#x60;devices&#x60; at a time (device ids are in each result and in the platform&#39;s device settings).  Tags are read from one telemetry message each device sent during the current clock hour (UTC); every message carries the device&#39;s full tag set. A device that has sent nothing this hour has &#x60;has_recent_message: false&#x60; and no &#x60;unmapped_tags&#x60;, which does not mean all of its tags are mapped. Tags that stopped streaming are not reported. A tag counts as mapped when an active metric on the device names it in its protocol config.  Any member of the organization with read access to the device&#39;s factory may call this. Every device and the factory must belong to your organization. This endpoint is rate limited separately from the rest of the API; on 429, wait and retry. 
+     * @param searchUnmappedTagsRequest  (required)
+     * @return ApiResponse&lt;List&lt;DeviceTags&gt;&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> One entry per device searched, ordered by device display name then id. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<List<DeviceTags>> searchUnmappedTagsWithHttpInfo(@javax.annotation.Nonnull SearchUnmappedTagsRequest searchUnmappedTagsRequest) throws ApiException {
+        okhttp3.Call localVarCall = searchUnmappedTagsValidateBeforeCall(searchUnmappedTagsRequest, null);
+        Type localVarReturnType = new TypeToken<List<DeviceTags>>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Search the unmapped tags devices are streaming (asynchronously)
+     * Lists, per device, the tags the device is currently streaming that are not mapped to any metric, so you can see which data is arriving but not yet usable. Read-only.  Scope the search with &#x60;factory&#x60; (by &#x60;id&#x60;, &#x60;name&#x60; or &#x60;secondary_name&#x60;; every device in that factory), &#x60;devices&#x60; (by &#x60;id&#x60;), or both (only the listed devices, each of which must be in &#x60;factory&#x60;). At least one is required; there is no organization-wide search. At most 100 devices can be searched per request, so a factory with more devices must be searched &#x60;devices&#x60; at a time (device ids are in each result and in the platform&#39;s device settings).  Tags are read from one telemetry message each device sent during the current clock hour (UTC); every message carries the device&#39;s full tag set. A device that has sent nothing this hour has &#x60;has_recent_message: false&#x60; and no &#x60;unmapped_tags&#x60;, which does not mean all of its tags are mapped. Tags that stopped streaming are not reported. A tag counts as mapped when an active metric on the device names it in its protocol config.  Any member of the organization with read access to the device&#39;s factory may call this. Every device and the factory must belong to your organization. This endpoint is rate limited separately from the rest of the API; on 429, wait and retry. 
+     * @param searchUnmappedTagsRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> One entry per device searched, ordered by device display name then id. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 429 </td><td> Too many requests </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchUnmappedTagsAsync(@javax.annotation.Nonnull SearchUnmappedTagsRequest searchUnmappedTagsRequest, final ApiCallback<List<DeviceTags>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = searchUnmappedTagsValidateBeforeCall(searchUnmappedTagsRequest, _callback);
+        Type localVarReturnType = new TypeToken<List<DeviceTags>>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

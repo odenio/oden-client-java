@@ -15,7 +15,7 @@ All URIs are relative to *https://api.oden.app*
 
 <a id="deleteOqlGeneratedMetric"></a>
 # **deleteOqlGeneratedMetric**
-> OQLGeneratedMetric deleteOqlGeneratedMetric(disableAlertRequest)
+> OQLGeneratedMetric deleteOqlGeneratedMetric(searchUnmappedTagsRequestDevicesInner)
 
 Delete an OQL-generated metric
 
@@ -43,9 +43,9 @@ public class Example {
     //APIKeyAuth.setApiKeyPrefix("Token");
 
     TurbineApi apiInstance = new TurbineApi(defaultClient);
-    DisableAlertRequest disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+    SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
     try {
-      OQLGeneratedMetric result = apiInstance.deleteOqlGeneratedMetric(disableAlertRequest);
+      OQLGeneratedMetric result = apiInstance.deleteOqlGeneratedMetric(searchUnmappedTagsRequestDevicesInner);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TurbineApi#deleteOqlGeneratedMetric");
@@ -62,7 +62,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | |
 
 ### Return type
 
@@ -88,7 +88,7 @@ public class Example {
 
 <a id="deleteScheduledQuery"></a>
 # **deleteScheduledQuery**
-> ScheduledQuery deleteScheduledQuery(disableAlertRequest)
+> ScheduledQuery deleteScheduledQuery(searchUnmappedTagsRequestDevicesInner)
 
 Delete a scheduled OQL query
 
@@ -116,9 +116,9 @@ public class Example {
     //APIKeyAuth.setApiKeyPrefix("Token");
 
     TurbineApi apiInstance = new TurbineApi(defaultClient);
-    DisableAlertRequest disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+    SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
     try {
-      ScheduledQuery result = apiInstance.deleteScheduledQuery(disableAlertRequest);
+      ScheduledQuery result = apiInstance.deleteScheduledQuery(searchUnmappedTagsRequestDevicesInner);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling TurbineApi#deleteScheduledQuery");
@@ -135,7 +135,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | |
 
 ### Return type
 

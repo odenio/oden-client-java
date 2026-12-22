@@ -14,7 +14,6 @@
 package oden.api;
 
 import oden.ApiException;
-import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
 import oden.model.GetPageRequest;
 import oden.model.Page;
@@ -27,6 +26,7 @@ import oden.model.SearchLines400Response;
 import oden.model.SearchLines500Response;
 import oden.model.SearchPageRevisionsRequest;
 import oden.model.SearchPagesRequest;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 import oden.model.SetCalculatedMetricRequestMachine;
 import oden.model.SetPageRequest;
 import org.junit.jupiter.api.Disabled;
@@ -54,8 +54,8 @@ public class PagesApiTest {
      */
     @Test
     public void deletePageTest() throws ApiException {
-        DisableAlertRequest disableAlertRequest = null;
-        DisableAlertRequest response = api.deletePage(disableAlertRequest);
+        SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+        SearchUnmappedTagsRequestDevicesInner response = api.deletePage(searchUnmappedTagsRequestDevicesInner);
         // TODO: test validations
     }
 
@@ -68,8 +68,8 @@ public class PagesApiTest {
      */
     @Test
     public void deletePageComponentTemplateTest() throws ApiException {
-        DisableAlertRequest disableAlertRequest = null;
-        DisableAlertRequest response = api.deletePageComponentTemplate(disableAlertRequest);
+        SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+        SearchUnmappedTagsRequestDevicesInner response = api.deletePageComponentTemplate(searchUnmappedTagsRequestDevicesInner);
         // TODO: test validations
     }
 

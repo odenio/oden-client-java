@@ -13,7 +13,7 @@ All URIs are relative to *https://api.oden.app*
 
 <a id="deleteActionSchema"></a>
 # **deleteActionSchema**
-> ActionSchema deleteActionSchema(disableAlertRequest)
+> ActionSchema deleteActionSchema(searchUnmappedTagsRequestDevicesInner)
 
 Delete an action schema
 
@@ -41,9 +41,9 @@ public class Example {
     //APIKeyAuth.setApiKeyPrefix("Token");
 
     ActionSchemasApi apiInstance = new ActionSchemasApi(defaultClient);
-    DisableAlertRequest disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+    SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
     try {
-      ActionSchema result = apiInstance.deleteActionSchema(disableAlertRequest);
+      ActionSchema result = apiInstance.deleteActionSchema(searchUnmappedTagsRequestDevicesInner);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling ActionSchemasApi#deleteActionSchema");
@@ -60,7 +60,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | |
 
 ### Return type
 

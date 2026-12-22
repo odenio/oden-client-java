@@ -16,12 +16,12 @@ package oden.api;
 import oden.ApiException;
 import oden.model.ActionSchema;
 import oden.model.ActionSchemaRevision;
-import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
 import oden.model.RestoreActionSchemaRevisionRequest;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines500Response;
 import oden.model.SearchOqlMacroRevisionsRequest;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 import oden.model.SetActionSchemaRequest;
 import oden.model.SetCalculatedMetricRequestMachine;
 import org.junit.jupiter.api.Disabled;
@@ -49,8 +49,8 @@ public class ActionSchemasApiTest {
      */
     @Test
     public void deleteActionSchemaTest() throws ApiException {
-        DisableAlertRequest disableAlertRequest = null;
-        ActionSchema response = api.deleteActionSchema(disableAlertRequest);
+        SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+        ActionSchema response = api.deleteActionSchema(searchUnmappedTagsRequestDevicesInner);
         // TODO: test validations
     }
 

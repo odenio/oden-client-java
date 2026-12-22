@@ -24,8 +24,8 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import oden.model.DisableAlertRequest;
 import oden.model.ScheduledQueryTaskStatus;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -53,12 +53,12 @@ import oden.JSON;
 /**
  * Filters for a scheduled query task search.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:41:19.262719311Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T16:01:35.061414315Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class SearchScheduledQueryTasksRequest {
   public static final String SERIALIZED_NAME_SCHEDULED_QUERY = "scheduled_query";
   @SerializedName(SERIALIZED_NAME_SCHEDULED_QUERY)
   @javax.annotation.Nullable
-  private DisableAlertRequest scheduledQuery;
+  private SearchUnmappedTagsRequestDevicesInner scheduledQuery;
 
   public static final String SERIALIZED_NAME_START = "start";
   @SerializedName(SERIALIZED_NAME_START)
@@ -78,7 +78,7 @@ public class SearchScheduledQueryTasksRequest {
   public SearchScheduledQueryTasksRequest() {
   }
 
-  public SearchScheduledQueryTasksRequest scheduledQuery(@javax.annotation.Nullable DisableAlertRequest scheduledQuery) {
+  public SearchScheduledQueryTasksRequest scheduledQuery(@javax.annotation.Nullable SearchUnmappedTagsRequestDevicesInner scheduledQuery) {
     this.scheduledQuery = scheduledQuery;
     return this;
   }
@@ -88,11 +88,11 @@ public class SearchScheduledQueryTasksRequest {
    * @return scheduledQuery
    */
   @javax.annotation.Nullable
-  public DisableAlertRequest getScheduledQuery() {
+  public SearchUnmappedTagsRequestDevicesInner getScheduledQuery() {
     return scheduledQuery;
   }
 
-  public void setScheduledQuery(@javax.annotation.Nullable DisableAlertRequest scheduledQuery) {
+  public void setScheduledQuery(@javax.annotation.Nullable SearchUnmappedTagsRequestDevicesInner scheduledQuery) {
     this.scheduledQuery = scheduledQuery;
   }
 
@@ -245,7 +245,7 @@ public class SearchScheduledQueryTasksRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `scheduled_query`
       if (jsonObj.get("scheduled_query") != null && !jsonObj.get("scheduled_query").isJsonNull()) {
-        DisableAlertRequest.validateJsonElement(jsonObj.get("scheduled_query"));
+        SearchUnmappedTagsRequestDevicesInner.validateJsonElement(jsonObj.get("scheduled_query"));
       }
       // ensure the optional json data is an array if present
       if (jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull() && !jsonObj.get("status").isJsonArray()) {

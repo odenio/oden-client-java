@@ -15,12 +15,14 @@ package oden.api;
 
 import oden.ApiException;
 import oden.model.DeleteMetricsRequest;
+import oden.model.DeviceTags;
 import oden.model.GenericError;
 import oden.model.Metric;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines409Response;
 import oden.model.SearchLines500Response;
 import oden.model.SearchMetricsRequest;
+import oden.model.SearchUnmappedTagsRequest;
 import oden.model.SetMetricsRequest;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -63,6 +65,20 @@ public class MetricsApiTest {
     public void searchMetricsTest() throws ApiException {
         SearchMetricsRequest searchMetricsRequest = null;
         List<Metric> response = api.searchMetrics(searchMetricsRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Search the unmapped tags devices are streaming
+     *
+     * Lists, per device, the tags the device is currently streaming that are not mapped to any metric, so you can see which data is arriving but not yet usable. Read-only.  Scope the search with &#x60;factory&#x60; (by &#x60;id&#x60;, &#x60;name&#x60; or &#x60;secondary_name&#x60;; every device in that factory), &#x60;devices&#x60; (by &#x60;id&#x60;), or both (only the listed devices, each of which must be in &#x60;factory&#x60;). At least one is required; there is no organization-wide search. At most 100 devices can be searched per request, so a factory with more devices must be searched &#x60;devices&#x60; at a time (device ids are in each result and in the platform&#39;s device settings).  Tags are read from one telemetry message each device sent during the current clock hour (UTC); every message carries the device&#39;s full tag set. A device that has sent nothing this hour has &#x60;has_recent_message: false&#x60; and no &#x60;unmapped_tags&#x60;, which does not mean all of its tags are mapped. Tags that stopped streaming are not reported. A tag counts as mapped when an active metric on the device names it in its protocol config.  Any member of the organization with read access to the device&#39;s factory may call this. Every device and the factory must belong to your organization. This endpoint is rate limited separately from the rest of the API; on 429, wait and retry. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void searchUnmappedTagsTest() throws ApiException {
+        SearchUnmappedTagsRequest searchUnmappedTagsRequest = null;
+        List<DeviceTags> response = api.searchUnmappedTags(searchUnmappedTagsRequest);
         // TODO: test validations
     }
 

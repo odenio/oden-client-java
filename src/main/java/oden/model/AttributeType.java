@@ -53,7 +53,7 @@ import oden.JSON;
 /**
  * A line attribute type of your organization: a name plus the values it allows (for example \&quot;Process Type\&quot; with values \&quot;Extrusion\&quot; and \&quot;Molding\&quot;). Wherever a request references an attribute type, identify it by &#x60;id&#x60; or exact &#x60;name&#x60;; &#x60;id&#x60; wins when both are sent. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:41:19.262719311Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T16:01:35.061414315Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class AttributeType {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)

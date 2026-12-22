@@ -27,7 +27,6 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
 import oden.model.OQLGeneratedMetric;
 import oden.model.ScheduledQuery;
@@ -38,6 +37,7 @@ import oden.model.SearchLines500Response;
 import oden.model.SearchOqlGeneratedMetricsRequest;
 import oden.model.SearchScheduledQueriesRequest;
 import oden.model.SearchScheduledQueryTasksRequest;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -84,7 +84,7 @@ public class TurbineApi {
 
     /**
      * Build call for deleteOqlGeneratedMetric
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -99,7 +99,7 @@ public class TurbineApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteOqlGeneratedMetricCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call deleteOqlGeneratedMetricCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -113,7 +113,7 @@ public class TurbineApi {
             basePath = null;
         }
 
-        Object localVarPostBody = disableAlertRequest;
+        Object localVarPostBody = searchUnmappedTagsRequestDevicesInner;
 
         // create path and map variables
         String localVarPath = "/v2/oql_generated_metric/delete";
@@ -145,20 +145,20 @@ public class TurbineApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deleteOqlGeneratedMetricValidateBeforeCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'disableAlertRequest' is set
-        if (disableAlertRequest == null) {
-            throw new ApiException("Missing the required parameter 'disableAlertRequest' when calling deleteOqlGeneratedMetric(Async)");
+    private okhttp3.Call deleteOqlGeneratedMetricValidateBeforeCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+        if (searchUnmappedTagsRequestDevicesInner == null) {
+            throw new ApiException("Missing the required parameter 'searchUnmappedTagsRequestDevicesInner' when calling deleteOqlGeneratedMetric(Async)");
         }
 
-        return deleteOqlGeneratedMetricCall(disableAlertRequest, _callback);
+        return deleteOqlGeneratedMetricCall(searchUnmappedTagsRequestDevicesInner, _callback);
 
     }
 
     /**
      * Delete an OQL-generated metric
      * Deletes an OQL-generated metric by &#x60;id&#x60; (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric&#39;s line. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return OQLGeneratedMetric
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -172,15 +172,15 @@ public class TurbineApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public OQLGeneratedMetric deleteOqlGeneratedMetric(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        ApiResponse<OQLGeneratedMetric> localVarResp = deleteOqlGeneratedMetricWithHttpInfo(disableAlertRequest);
+    public OQLGeneratedMetric deleteOqlGeneratedMetric(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        ApiResponse<OQLGeneratedMetric> localVarResp = deleteOqlGeneratedMetricWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
         return localVarResp.getData();
     }
 
     /**
      * Delete an OQL-generated metric
      * Deletes an OQL-generated metric by &#x60;id&#x60; (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric&#39;s line. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return ApiResponse&lt;OQLGeneratedMetric&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -194,8 +194,8 @@ public class TurbineApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<OQLGeneratedMetric> deleteOqlGeneratedMetricWithHttpInfo(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        okhttp3.Call localVarCall = deleteOqlGeneratedMetricValidateBeforeCall(disableAlertRequest, null);
+    public ApiResponse<OQLGeneratedMetric> deleteOqlGeneratedMetricWithHttpInfo(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        okhttp3.Call localVarCall = deleteOqlGeneratedMetricValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, null);
         Type localVarReturnType = new TypeToken<OQLGeneratedMetric>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -203,7 +203,7 @@ public class TurbineApi {
     /**
      * Delete an OQL-generated metric (asynchronously)
      * Deletes an OQL-generated metric by &#x60;id&#x60; (required) and returns it as it was. It stops publishing within about a minute; values already published are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token and write access to the metric&#39;s line. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -218,16 +218,16 @@ public class TurbineApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteOqlGeneratedMetricAsync(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback<OQLGeneratedMetric> _callback) throws ApiException {
+    public okhttp3.Call deleteOqlGeneratedMetricAsync(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback<OQLGeneratedMetric> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deleteOqlGeneratedMetricValidateBeforeCall(disableAlertRequest, _callback);
+        okhttp3.Call localVarCall = deleteOqlGeneratedMetricValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, _callback);
         Type localVarReturnType = new TypeToken<OQLGeneratedMetric>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for deleteScheduledQuery
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -242,7 +242,7 @@ public class TurbineApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteScheduledQueryCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call deleteScheduledQueryCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -256,7 +256,7 @@ public class TurbineApi {
             basePath = null;
         }
 
-        Object localVarPostBody = disableAlertRequest;
+        Object localVarPostBody = searchUnmappedTagsRequestDevicesInner;
 
         // create path and map variables
         String localVarPath = "/v2/scheduled_query/delete";
@@ -288,20 +288,20 @@ public class TurbineApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deleteScheduledQueryValidateBeforeCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'disableAlertRequest' is set
-        if (disableAlertRequest == null) {
-            throw new ApiException("Missing the required parameter 'disableAlertRequest' when calling deleteScheduledQuery(Async)");
+    private okhttp3.Call deleteScheduledQueryValidateBeforeCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+        if (searchUnmappedTagsRequestDevicesInner == null) {
+            throw new ApiException("Missing the required parameter 'searchUnmappedTagsRequestDevicesInner' when calling deleteScheduledQuery(Async)");
         }
 
-        return deleteScheduledQueryCall(disableAlertRequest, _callback);
+        return deleteScheduledQueryCall(searchUnmappedTagsRequestDevicesInner, _callback);
 
     }
 
     /**
      * Delete a scheduled OQL query
      * Deletes a scheduled query by &#x60;id&#x60; (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return ScheduledQuery
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -315,15 +315,15 @@ public class TurbineApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public ScheduledQuery deleteScheduledQuery(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        ApiResponse<ScheduledQuery> localVarResp = deleteScheduledQueryWithHttpInfo(disableAlertRequest);
+    public ScheduledQuery deleteScheduledQuery(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        ApiResponse<ScheduledQuery> localVarResp = deleteScheduledQueryWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
         return localVarResp.getData();
     }
 
     /**
      * Delete a scheduled OQL query
      * Deletes a scheduled query by &#x60;id&#x60; (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return ApiResponse&lt;ScheduledQuery&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -337,8 +337,8 @@ public class TurbineApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ScheduledQuery> deleteScheduledQueryWithHttpInfo(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        okhttp3.Call localVarCall = deleteScheduledQueryValidateBeforeCall(disableAlertRequest, null);
+    public ApiResponse<ScheduledQuery> deleteScheduledQueryWithHttpInfo(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        okhttp3.Call localVarCall = deleteScheduledQueryValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, null);
         Type localVarReturnType = new TypeToken<ScheduledQuery>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -346,7 +346,7 @@ public class TurbineApi {
     /**
      * Delete a scheduled OQL query (asynchronously)
      * Deletes a scheduled query by &#x60;id&#x60; (required) and returns it as it was. It stops running within about a minute. Intervals it already wrote are kept. Deleting an id that does not exist, or was already deleted, is a 404. Requires an organization admin token. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -361,9 +361,9 @@ public class TurbineApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteScheduledQueryAsync(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback<ScheduledQuery> _callback) throws ApiException {
+    public okhttp3.Call deleteScheduledQueryAsync(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback<ScheduledQuery> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deleteScheduledQueryValidateBeforeCall(disableAlertRequest, _callback);
+        okhttp3.Call localVarCall = deleteScheduledQueryValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, _callback);
         Type localVarReturnType = new TypeToken<ScheduledQuery>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

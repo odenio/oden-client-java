@@ -28,11 +28,11 @@ import java.io.IOException;
 
 
 import oden.model.Alert;
-import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
 import oden.model.SearchAlertsRequest;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines500Response;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 import oden.model.SetAlertRequest;
 
 import java.lang.reflect.Type;
@@ -80,7 +80,7 @@ public class AlertsApi {
 
     /**
      * Build call for disableAlert
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -96,7 +96,7 @@ public class AlertsApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call disableAlertCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call disableAlertCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -110,7 +110,7 @@ public class AlertsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = disableAlertRequest;
+        Object localVarPostBody = searchUnmappedTagsRequestDevicesInner;
 
         // create path and map variables
         String localVarPath = "/v2/alert/disable";
@@ -142,20 +142,20 @@ public class AlertsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call disableAlertValidateBeforeCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'disableAlertRequest' is set
-        if (disableAlertRequest == null) {
-            throw new ApiException("Missing the required parameter 'disableAlertRequest' when calling disableAlert(Async)");
+    private okhttp3.Call disableAlertValidateBeforeCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+        if (searchUnmappedTagsRequestDevicesInner == null) {
+            throw new ApiException("Missing the required parameter 'searchUnmappedTagsRequestDevicesInner' when calling disableAlert(Async)");
         }
 
-        return disableAlertCall(disableAlertRequest, _callback);
+        return disableAlertCall(searchUnmappedTagsRequestDevicesInner, _callback);
 
     }
 
     /**
      * Disable a threshold alert
      * Stops an alert from firing by setting &#x60;active: false&#x60;. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in &#x60;search_alerts&#x60;, and comes back with &#x60;set_alert&#x60; and &#x60;active: true&#x60;. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert&#39;s lines. A state-duration alert&#39;s lines cannot be read yet, so disabling one checks only the organization admin role. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return Alert
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -170,15 +170,15 @@ public class AlertsApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public Alert disableAlert(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        ApiResponse<Alert> localVarResp = disableAlertWithHttpInfo(disableAlertRequest);
+    public Alert disableAlert(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        ApiResponse<Alert> localVarResp = disableAlertWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
         return localVarResp.getData();
     }
 
     /**
      * Disable a threshold alert
      * Stops an alert from firing by setting &#x60;active: false&#x60;. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in &#x60;search_alerts&#x60;, and comes back with &#x60;set_alert&#x60; and &#x60;active: true&#x60;. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert&#39;s lines. A state-duration alert&#39;s lines cannot be read yet, so disabling one checks only the organization admin role. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return ApiResponse&lt;Alert&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -193,8 +193,8 @@ public class AlertsApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Alert> disableAlertWithHttpInfo(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        okhttp3.Call localVarCall = disableAlertValidateBeforeCall(disableAlertRequest, null);
+    public ApiResponse<Alert> disableAlertWithHttpInfo(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        okhttp3.Call localVarCall = disableAlertValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, null);
         Type localVarReturnType = new TypeToken<Alert>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -202,7 +202,7 @@ public class AlertsApi {
     /**
      * Disable a threshold alert (asynchronously)
      * Stops an alert from firing by setting &#x60;active: false&#x60;. Alerts cannot be deleted: a disabled alert keeps its definition, lines and subscribers, still appears in &#x60;search_alerts&#x60;, and comes back with &#x60;set_alert&#x60; and &#x60;active: true&#x60;. Disabling an alert that is already disabled returns it unchanged.  Requires an organization admin token, plus write permission on a target alert&#39;s lines. A state-duration alert&#39;s lines cannot be read yet, so disabling one checks only the organization admin role. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -218,9 +218,9 @@ public class AlertsApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call disableAlertAsync(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback<Alert> _callback) throws ApiException {
+    public okhttp3.Call disableAlertAsync(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback<Alert> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = disableAlertValidateBeforeCall(disableAlertRequest, _callback);
+        okhttp3.Call localVarCall = disableAlertValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, _callback);
         Type localVarReturnType = new TypeToken<Alert>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

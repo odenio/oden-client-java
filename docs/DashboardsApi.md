@@ -18,7 +18,7 @@ All URIs are relative to *https://api.oden.app*
 
 <a id="archiveDashboard"></a>
 # **archiveDashboard**
-> Dashboard archiveDashboard(disableAlertRequest)
+> Dashboard archiveDashboard(searchUnmappedTagsRequestDevicesInner)
 
 Archive a dashboard
 
@@ -46,9 +46,9 @@ public class Example {
     //APIKeyAuth.setApiKeyPrefix("Token");
 
     DashboardsApi apiInstance = new DashboardsApi(defaultClient);
-    DisableAlertRequest disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+    SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
     try {
-      Dashboard result = apiInstance.archiveDashboard(disableAlertRequest);
+      Dashboard result = apiInstance.archiveDashboard(searchUnmappedTagsRequestDevicesInner);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DashboardsApi#archiveDashboard");
@@ -65,7 +65,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | |
 
 ### Return type
 
@@ -313,7 +313,7 @@ public class Example {
 
 <a id="deleteDashboardModule"></a>
 # **deleteDashboardModule**
-> DashboardModule deleteDashboardModule(disableAlertRequest)
+> DashboardModule deleteDashboardModule(searchUnmappedTagsRequestDevicesInner)
 
 Delete an OQL dashboard module
 
@@ -341,9 +341,9 @@ public class Example {
     //APIKeyAuth.setApiKeyPrefix("Token");
 
     DashboardsApi apiInstance = new DashboardsApi(defaultClient);
-    DisableAlertRequest disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+    SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
     try {
-      DashboardModule result = apiInstance.deleteDashboardModule(disableAlertRequest);
+      DashboardModule result = apiInstance.deleteDashboardModule(searchUnmappedTagsRequestDevicesInner);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling DashboardsApi#deleteDashboardModule");
@@ -360,7 +360,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | |
 
 ### Return type
 

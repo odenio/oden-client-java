@@ -27,7 +27,6 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
 import oden.model.OQLMacro;
 import oden.model.OQLMacroRevision;
@@ -38,6 +37,7 @@ import oden.model.SearchLines409Response;
 import oden.model.SearchLines500Response;
 import oden.model.SearchOqlMacroRevisionsRequest;
 import oden.model.SearchOqlMacrosRequest;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 import oden.model.SetOqlMacroRequest;
 
 import java.lang.reflect.Type;
@@ -85,7 +85,7 @@ public class OqlApi {
 
     /**
      * Build call for deleteOqlMacro
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -100,7 +100,7 @@ public class OqlApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteOqlMacroCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call deleteOqlMacroCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -114,7 +114,7 @@ public class OqlApi {
             basePath = null;
         }
 
-        Object localVarPostBody = disableAlertRequest;
+        Object localVarPostBody = searchUnmappedTagsRequestDevicesInner;
 
         // create path and map variables
         String localVarPath = "/v2/oql_macro/delete";
@@ -146,20 +146,20 @@ public class OqlApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deleteOqlMacroValidateBeforeCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'disableAlertRequest' is set
-        if (disableAlertRequest == null) {
-            throw new ApiException("Missing the required parameter 'disableAlertRequest' when calling deleteOqlMacro(Async)");
+    private okhttp3.Call deleteOqlMacroValidateBeforeCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+        if (searchUnmappedTagsRequestDevicesInner == null) {
+            throw new ApiException("Missing the required parameter 'searchUnmappedTagsRequestDevicesInner' when calling deleteOqlMacro(Async)");
         }
 
-        return deleteOqlMacroCall(disableAlertRequest, _callback);
+        return deleteOqlMacroCall(searchUnmappedTagsRequestDevicesInner, _callback);
 
     }
 
     /**
      * Delete an OQL macro
      * Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return OQLMacro
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -173,15 +173,15 @@ public class OqlApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public OQLMacro deleteOqlMacro(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        ApiResponse<OQLMacro> localVarResp = deleteOqlMacroWithHttpInfo(disableAlertRequest);
+    public OQLMacro deleteOqlMacro(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        ApiResponse<OQLMacro> localVarResp = deleteOqlMacroWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
         return localVarResp.getData();
     }
 
     /**
      * Delete an OQL macro
      * Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return ApiResponse&lt;OQLMacro&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -195,8 +195,8 @@ public class OqlApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<OQLMacro> deleteOqlMacroWithHttpInfo(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        okhttp3.Call localVarCall = deleteOqlMacroValidateBeforeCall(disableAlertRequest, null);
+    public ApiResponse<OQLMacro> deleteOqlMacroWithHttpInfo(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        okhttp3.Call localVarCall = deleteOqlMacroValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, null);
         Type localVarReturnType = new TypeToken<OQLMacro>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -204,7 +204,7 @@ public class OqlApi {
     /**
      * Delete an OQL macro (asynchronously)
      * Deletes a macro by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder components, dashboards and scheduled queries that reference the macro stop working. The revision history is kept, and &#x60;search_oql_macro_revisions&#x60; still lists it. Deleting an already deleted macro, or another organization&#39;s macro, is a 404.  Requires an organization admin token; global macros can be deleted only by Oden admins. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -219,9 +219,9 @@ public class OqlApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteOqlMacroAsync(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback<OQLMacro> _callback) throws ApiException {
+    public okhttp3.Call deleteOqlMacroAsync(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback<OQLMacro> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deleteOqlMacroValidateBeforeCall(disableAlertRequest, _callback);
+        okhttp3.Call localVarCall = deleteOqlMacroValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, _callback);
         Type localVarReturnType = new TypeToken<OQLMacro>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

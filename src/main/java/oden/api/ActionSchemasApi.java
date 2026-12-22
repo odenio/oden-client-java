@@ -29,12 +29,12 @@ import java.io.IOException;
 
 import oden.model.ActionSchema;
 import oden.model.ActionSchemaRevision;
-import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
 import oden.model.RestoreActionSchemaRevisionRequest;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines500Response;
 import oden.model.SearchOqlMacroRevisionsRequest;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 import oden.model.SetActionSchemaRequest;
 import oden.model.SetCalculatedMetricRequestMachine;
 
@@ -83,7 +83,7 @@ public class ActionSchemasApi {
 
     /**
      * Build call for deleteActionSchema
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -99,7 +99,7 @@ public class ActionSchemasApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteActionSchemaCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call deleteActionSchemaCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -113,7 +113,7 @@ public class ActionSchemasApi {
             basePath = null;
         }
 
-        Object localVarPostBody = disableAlertRequest;
+        Object localVarPostBody = searchUnmappedTagsRequestDevicesInner;
 
         // create path and map variables
         String localVarPath = "/v2/action_schema/delete";
@@ -145,20 +145,20 @@ public class ActionSchemasApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deleteActionSchemaValidateBeforeCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'disableAlertRequest' is set
-        if (disableAlertRequest == null) {
-            throw new ApiException("Missing the required parameter 'disableAlertRequest' when calling deleteActionSchema(Async)");
+    private okhttp3.Call deleteActionSchemaValidateBeforeCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+        if (searchUnmappedTagsRequestDevicesInner == null) {
+            throw new ApiException("Missing the required parameter 'searchUnmappedTagsRequestDevicesInner' when calling deleteActionSchema(Async)");
         }
 
-        return deleteActionSchemaCall(disableAlertRequest, _callback);
+        return deleteActionSchemaCall(searchUnmappedTagsRequestDevicesInner, _callback);
 
     }
 
     /**
      * Delete an action schema
      * Deletes an action schema by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and &#x60;search_action_schema_revisions&#x60; still lists it. Deleting an already deleted schema, or another organization&#39;s schema, is a 404.  Requires an organization admin token. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return ActionSchema
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -173,15 +173,15 @@ public class ActionSchemasApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public ActionSchema deleteActionSchema(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        ApiResponse<ActionSchema> localVarResp = deleteActionSchemaWithHttpInfo(disableAlertRequest);
+    public ActionSchema deleteActionSchema(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        ApiResponse<ActionSchema> localVarResp = deleteActionSchemaWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
         return localVarResp.getData();
     }
 
     /**
      * Delete an action schema
      * Deletes an action schema by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and &#x60;search_action_schema_revisions&#x60; still lists it. Deleting an already deleted schema, or another organization&#39;s schema, is a 404.  Requires an organization admin token. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return ApiResponse&lt;ActionSchema&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -196,8 +196,8 @@ public class ActionSchemasApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<ActionSchema> deleteActionSchemaWithHttpInfo(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        okhttp3.Call localVarCall = deleteActionSchemaValidateBeforeCall(disableAlertRequest, null);
+    public ApiResponse<ActionSchema> deleteActionSchemaWithHttpInfo(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        okhttp3.Call localVarCall = deleteActionSchemaValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, null);
         Type localVarReturnType = new TypeToken<ActionSchema>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -205,7 +205,7 @@ public class ActionSchemasApi {
     /**
      * Delete an action schema (asynchronously)
      * Deletes an action schema by &#x60;id&#x60; (required) and returns it as it was before deletion. Page Builder buttons that reference it stop working; nothing checks for them first. The revision history is kept and &#x60;search_action_schema_revisions&#x60; still lists it. Deleting an already deleted schema, or another organization&#39;s schema, is a 404.  Requires an organization admin token. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -221,9 +221,9 @@ public class ActionSchemasApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteActionSchemaAsync(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback<ActionSchema> _callback) throws ApiException {
+    public okhttp3.Call deleteActionSchemaAsync(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback<ActionSchema> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deleteActionSchemaValidateBeforeCall(disableAlertRequest, _callback);
+        okhttp3.Call localVarCall = deleteActionSchemaValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, _callback);
         Type localVarReturnType = new TypeToken<ActionSchema>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

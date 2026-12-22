@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import oden.model.DisableAlertRequest;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -49,17 +49,17 @@ import oden.JSON;
 /**
  * GetDashboardRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:41:19.262719311Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T16:01:35.061414315Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class GetDashboardRequest {
   public static final String SERIALIZED_NAME_DASHBOARD = "dashboard";
   @SerializedName(SERIALIZED_NAME_DASHBOARD)
   @javax.annotation.Nonnull
-  private DisableAlertRequest dashboard;
+  private SearchUnmappedTagsRequestDevicesInner dashboard;
 
   public GetDashboardRequest() {
   }
 
-  public GetDashboardRequest dashboard(@javax.annotation.Nonnull DisableAlertRequest dashboard) {
+  public GetDashboardRequest dashboard(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner dashboard) {
     this.dashboard = dashboard;
     return this;
   }
@@ -69,11 +69,11 @@ public class GetDashboardRequest {
    * @return dashboard
    */
   @javax.annotation.Nonnull
-  public DisableAlertRequest getDashboard() {
+  public SearchUnmappedTagsRequestDevicesInner getDashboard() {
     return dashboard;
   }
 
-  public void setDashboard(@javax.annotation.Nonnull DisableAlertRequest dashboard) {
+  public void setDashboard(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner dashboard) {
     this.dashboard = dashboard;
   }
 
@@ -154,7 +154,7 @@ public class GetDashboardRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `dashboard`
-      DisableAlertRequest.validateJsonElement(jsonObj.get("dashboard"));
+      SearchUnmappedTagsRequestDevicesInner.validateJsonElement(jsonObj.get("dashboard"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

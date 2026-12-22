@@ -11,7 +11,7 @@ All URIs are relative to *https://api.oden.app*
 
 <a id="disableAlert"></a>
 # **disableAlert**
-> Alert disableAlert(disableAlertRequest)
+> Alert disableAlert(searchUnmappedTagsRequestDevicesInner)
 
 Disable a threshold alert
 
@@ -39,9 +39,9 @@ public class Example {
     //APIKeyAuth.setApiKeyPrefix("Token");
 
     AlertsApi apiInstance = new AlertsApi(defaultClient);
-    DisableAlertRequest disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+    SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
     try {
-      Alert result = apiInstance.disableAlert(disableAlertRequest);
+      Alert result = apiInstance.disableAlert(searchUnmappedTagsRequestDevicesInner);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling AlertsApi#disableAlert");
@@ -58,7 +58,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | |
 
 ### Return type
 

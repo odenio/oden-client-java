@@ -19,7 +19,7 @@ All URIs are relative to *https://api.oden.app*
 
 <a id="deletePage"></a>
 # **deletePage**
-> DisableAlertRequest deletePage(disableAlertRequest)
+> SearchUnmappedTagsRequestDevicesInner deletePage(searchUnmappedTagsRequestDevicesInner)
 
 Delete a page
 
@@ -47,9 +47,9 @@ public class Example {
     //APIKeyAuth.setApiKeyPrefix("Token");
 
     PagesApi apiInstance = new PagesApi(defaultClient);
-    DisableAlertRequest disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+    SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
     try {
-      DisableAlertRequest result = apiInstance.deletePage(disableAlertRequest);
+      SearchUnmappedTagsRequestDevicesInner result = apiInstance.deletePage(searchUnmappedTagsRequestDevicesInner);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PagesApi#deletePage");
@@ -66,11 +66,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | |
 
 ### Return type
 
-[**DisableAlertRequest**](DisableAlertRequest.md)
+[**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)
 
 ### Authorization
 
@@ -93,7 +93,7 @@ public class Example {
 
 <a id="deletePageComponentTemplate"></a>
 # **deletePageComponentTemplate**
-> DisableAlertRequest deletePageComponentTemplate(disableAlertRequest)
+> SearchUnmappedTagsRequestDevicesInner deletePageComponentTemplate(searchUnmappedTagsRequestDevicesInner)
 
 Delete a page component template
 
@@ -121,9 +121,9 @@ public class Example {
     //APIKeyAuth.setApiKeyPrefix("Token");
 
     PagesApi apiInstance = new PagesApi(defaultClient);
-    DisableAlertRequest disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
+    SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = new SearchUnmappedTagsRequestDevicesInner(); // SearchUnmappedTagsRequestDevicesInner | 
     try {
-      DisableAlertRequest result = apiInstance.deletePageComponentTemplate(disableAlertRequest);
+      SearchUnmappedTagsRequestDevicesInner result = apiInstance.deletePageComponentTemplate(searchUnmappedTagsRequestDevicesInner);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling PagesApi#deletePageComponentTemplate");
@@ -140,11 +140,11 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **disableAlertRequest** | [**DisableAlertRequest**](DisableAlertRequest.md)|  | |
+| **searchUnmappedTagsRequestDevicesInner** | [**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)|  | |
 
 ### Return type
 
-[**DisableAlertRequest**](DisableAlertRequest.md)
+[**SearchUnmappedTagsRequestDevicesInner**](SearchUnmappedTagsRequestDevicesInner.md)
 
 ### Authorization
 

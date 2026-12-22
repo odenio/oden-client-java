@@ -52,7 +52,7 @@ import oden.JSON;
 /**
  * An org-level action schema: the form an operator fills in from a Page Builder &#x60;button&#x60; (which references it as &#x60;actionSchemaId&#x60;) and what a submission writes. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:41:19.262719311Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T16:01:35.061414315Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class ActionSchema {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)

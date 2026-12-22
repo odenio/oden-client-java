@@ -21,12 +21,12 @@ import oden.model.Dashboard;
 import oden.model.DashboardExecuteRequest;
 import oden.model.DashboardExecuteResult;
 import oden.model.DashboardModule;
-import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
 import oden.model.GetDashboardRequest;
 import oden.model.SearchDashboardsRequest;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines500Response;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 import oden.model.UpdateDashboardModuleRequest;
 import oden.model.UpdateDashboardRequest;
 import org.junit.jupiter.api.Disabled;
@@ -54,8 +54,8 @@ public class DashboardsApiTest {
      */
     @Test
     public void archiveDashboardTest() throws ApiException {
-        DisableAlertRequest disableAlertRequest = null;
-        Dashboard response = api.archiveDashboard(disableAlertRequest);
+        SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+        Dashboard response = api.archiveDashboard(searchUnmappedTagsRequestDevicesInner);
         // TODO: test validations
     }
 
@@ -110,8 +110,8 @@ public class DashboardsApiTest {
      */
     @Test
     public void deleteDashboardModuleTest() throws ApiException {
-        DisableAlertRequest disableAlertRequest = null;
-        DashboardModule response = api.deleteDashboardModule(disableAlertRequest);
+        SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+        DashboardModule response = api.deleteDashboardModule(searchUnmappedTagsRequestDevicesInner);
         // TODO: test validations
     }
 

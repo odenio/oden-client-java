@@ -1,7 +1,8 @@
 
 
-# DisableAlertRequest
+# SearchUnmappedTagsRequestDevicesInner
 
+A device that streams tags to Oden, identified by `id`.
 
 ## Properties
 

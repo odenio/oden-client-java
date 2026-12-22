@@ -6,6 +6,7 @@ All URIs are relative to *https://api.oden.app*
 |------------- | ------------- | -------------|
 | [**deleteMetrics**](MetricsApi.md#deleteMetrics) | **POST** /v2/metrics/delete | Delete raw metrics from a line |
 | [**searchMetrics**](MetricsApi.md#searchMetrics) | **POST** /v2/metrics/search | Search metrics on a line |
+| [**searchUnmappedTags**](MetricsApi.md#searchUnmappedTags) | **POST** /v2/unmapped_tag/search | Search the unmapped tags devices are streaming |
 | [**setMetrics**](MetricsApi.md#setMetrics) | **POST** /v2/metrics/set | Create or update raw metrics on a line |
 
 
@@ -156,6 +157,82 @@ public class Example {
 | **403** | User has provided valid credentials but is not authorized to access the entity  |  -  |
 | **404** | Entity not found |  -  |
 | **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+| **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
+
+<a id="searchUnmappedTags"></a>
+# **searchUnmappedTags**
+> List&lt;DeviceTags&gt; searchUnmappedTags(searchUnmappedTagsRequest)
+
+Search the unmapped tags devices are streaming
+
+Lists, per device, the tags the device is currently streaming that are not mapped to any metric, so you can see which data is arriving but not yet usable. Read-only.  Scope the search with &#x60;factory&#x60; (by &#x60;id&#x60;, &#x60;name&#x60; or &#x60;secondary_name&#x60;; every device in that factory), &#x60;devices&#x60; (by &#x60;id&#x60;), or both (only the listed devices, each of which must be in &#x60;factory&#x60;). At least one is required; there is no organization-wide search. At most 100 devices can be searched per request, so a factory with more devices must be searched &#x60;devices&#x60; at a time (device ids are in each result and in the platform&#39;s device settings).  Tags are read from one telemetry message each device sent during the current clock hour (UTC); every message carries the device&#39;s full tag set. A device that has sent nothing this hour has &#x60;has_recent_message: false&#x60; and no &#x60;unmapped_tags&#x60;, which does not mean all of its tags are mapped. Tags that stopped streaming are not reported. A tag counts as mapped when an active metric on the device names it in its protocol config.  Any member of the organization with read access to the device&#39;s factory may call this. Every device and the factory must belong to your organization. This endpoint is rate limited separately from the rest of the API; on 429, wait and retry. 
+
+### Example
+```java
+// Import classes:
+import oden.ApiClient;
+import oden.ApiException;
+import oden.Configuration;
+import oden.auth.*;
+import oden.models.*;
+import oden.api.MetricsApi;
+
+public class Example {
+  public static void main(String[] args) {
+    ApiClient defaultClient = Configuration.getDefaultApiClient();
+    defaultClient.setBasePath("https://api.oden.app");
+    
+    // Configure API key authorization: APIKeyAuth
+    ApiKeyAuth APIKeyAuth = (ApiKeyAuth) defaultClient.getAuthentication("APIKeyAuth");
+    APIKeyAuth.setApiKey("YOUR API KEY");
+    // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+    //APIKeyAuth.setApiKeyPrefix("Token");
+
+    MetricsApi apiInstance = new MetricsApi(defaultClient);
+    SearchUnmappedTagsRequest searchUnmappedTagsRequest = new SearchUnmappedTagsRequest(); // SearchUnmappedTagsRequest | 
+    try {
+      List<DeviceTags> result = apiInstance.searchUnmappedTags(searchUnmappedTagsRequest);
+      System.out.println(result);
+    } catch (ApiException e) {
+      System.err.println("Exception when calling MetricsApi#searchUnmappedTags");
+      System.err.println("Status code: " + e.getCode());
+      System.err.println("Reason: " + e.getResponseBody());
+      System.err.println("Response headers: " + e.getResponseHeaders());
+      e.printStackTrace();
+    }
+  }
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **searchUnmappedTagsRequest** | [**SearchUnmappedTagsRequest**](SearchUnmappedTagsRequest.md)|  | |
+
+### Return type
+
+[**List&lt;DeviceTags&gt;**](DeviceTags.md)
+
+### Authorization
+
+[APIKeyAuth](../README.md#APIKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | One entry per device searched, ordered by device display name then id. |  -  |
+| **400** | The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  |  -  |
+| **401** | User has provided either no credentials or invalid credentials |  -  |
+| **403** | User has provided valid credentials but is not authorized to access the entity  |  -  |
+| **404** | Entity not found |  -  |
+| **409** | A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  |  -  |
+| **429** | Too many requests |  -  |
 | **500** | An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  |  -  |
 
 <a id="setMetrics"></a>

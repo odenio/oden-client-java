@@ -15,11 +15,11 @@ package oden.api;
 
 import oden.ApiException;
 import oden.model.Alert;
-import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
 import oden.model.SearchAlertsRequest;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines500Response;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 import oden.model.SetAlertRequest;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -46,8 +46,8 @@ public class AlertsApiTest {
      */
     @Test
     public void disableAlertTest() throws ApiException {
-        DisableAlertRequest disableAlertRequest = null;
-        Alert response = api.disableAlert(disableAlertRequest);
+        SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+        Alert response = api.disableAlert(searchUnmappedTagsRequestDevicesInner);
         // TODO: test validations
     }
 

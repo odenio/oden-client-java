@@ -27,7 +27,6 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
 import oden.model.GetPageRequest;
 import oden.model.Page;
@@ -40,6 +39,7 @@ import oden.model.SearchLines400Response;
 import oden.model.SearchLines500Response;
 import oden.model.SearchPageRevisionsRequest;
 import oden.model.SearchPagesRequest;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 import oden.model.SetCalculatedMetricRequestMachine;
 import oden.model.SetPageRequest;
 
@@ -88,7 +88,7 @@ public class PagesApi {
 
     /**
      * Build call for deletePage
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -104,7 +104,7 @@ public class PagesApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deletePageCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call deletePageCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -118,7 +118,7 @@ public class PagesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = disableAlertRequest;
+        Object localVarPostBody = searchUnmappedTagsRequestDevicesInner;
 
         // create path and map variables
         String localVarPath = "/v2/page/delete";
@@ -150,21 +150,21 @@ public class PagesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deletePageValidateBeforeCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'disableAlertRequest' is set
-        if (disableAlertRequest == null) {
-            throw new ApiException("Missing the required parameter 'disableAlertRequest' when calling deletePage(Async)");
+    private okhttp3.Call deletePageValidateBeforeCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+        if (searchUnmappedTagsRequestDevicesInner == null) {
+            throw new ApiException("Missing the required parameter 'searchUnmappedTagsRequestDevicesInner' when calling deletePage(Async)");
         }
 
-        return deletePageCall(disableAlertRequest, _callback);
+        return deletePageCall(searchUnmappedTagsRequestDevicesInner, _callback);
 
     }
 
     /**
      * Delete a page
      * Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
-     * @param disableAlertRequest  (required)
-     * @return DisableAlertRequest
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
+     * @return SearchUnmappedTagsRequestDevicesInner
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -178,16 +178,16 @@ public class PagesApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public DisableAlertRequest deletePage(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        ApiResponse<DisableAlertRequest> localVarResp = deletePageWithHttpInfo(disableAlertRequest);
+    public SearchUnmappedTagsRequestDevicesInner deletePage(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        ApiResponse<SearchUnmappedTagsRequestDevicesInner> localVarResp = deletePageWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
         return localVarResp.getData();
     }
 
     /**
      * Delete a page
      * Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
-     * @param disableAlertRequest  (required)
-     * @return ApiResponse&lt;DisableAlertRequest&gt;
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
+     * @return ApiResponse&lt;SearchUnmappedTagsRequestDevicesInner&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -201,16 +201,16 @@ public class PagesApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<DisableAlertRequest> deletePageWithHttpInfo(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        okhttp3.Call localVarCall = deletePageValidateBeforeCall(disableAlertRequest, null);
-        Type localVarReturnType = new TypeToken<DisableAlertRequest>(){}.getType();
+    public ApiResponse<SearchUnmappedTagsRequestDevicesInner> deletePageWithHttpInfo(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        okhttp3.Call localVarCall = deletePageValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, null);
+        Type localVarReturnType = new TypeToken<SearchUnmappedTagsRequestDevicesInner>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Delete a page (asynchronously)
      * Deletes a page and its components. The history is kept but the page no longer appears in searches and cannot be read or restored through the API. Deleting a page that does not exist (or was already deleted) is a 404.  Requires an organization admin token. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -226,16 +226,16 @@ public class PagesApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deletePageAsync(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback<DisableAlertRequest> _callback) throws ApiException {
+    public okhttp3.Call deletePageAsync(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback<SearchUnmappedTagsRequestDevicesInner> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deletePageValidateBeforeCall(disableAlertRequest, _callback);
-        Type localVarReturnType = new TypeToken<DisableAlertRequest>(){}.getType();
+        okhttp3.Call localVarCall = deletePageValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, _callback);
+        Type localVarReturnType = new TypeToken<SearchUnmappedTagsRequestDevicesInner>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for deletePageComponentTemplate
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -251,7 +251,7 @@ public class PagesApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deletePageComponentTemplateCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call deletePageComponentTemplateCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -265,7 +265,7 @@ public class PagesApi {
             basePath = null;
         }
 
-        Object localVarPostBody = disableAlertRequest;
+        Object localVarPostBody = searchUnmappedTagsRequestDevicesInner;
 
         // create path and map variables
         String localVarPath = "/v2/page_component_template/delete";
@@ -297,21 +297,21 @@ public class PagesApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deletePageComponentTemplateValidateBeforeCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'disableAlertRequest' is set
-        if (disableAlertRequest == null) {
-            throw new ApiException("Missing the required parameter 'disableAlertRequest' when calling deletePageComponentTemplate(Async)");
+    private okhttp3.Call deletePageComponentTemplateValidateBeforeCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+        if (searchUnmappedTagsRequestDevicesInner == null) {
+            throw new ApiException("Missing the required parameter 'searchUnmappedTagsRequestDevicesInner' when calling deletePageComponentTemplate(Async)");
         }
 
-        return deletePageComponentTemplateCall(disableAlertRequest, _callback);
+        return deletePageComponentTemplateCall(searchUnmappedTagsRequestDevicesInner, _callback);
 
     }
 
     /**
      * Delete a page component template
      * Deletes one of your organization&#39;s component templates. Pages that copied its components keep them; a &#x60;templateLink&#x60; to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
-     * @param disableAlertRequest  (required)
-     * @return DisableAlertRequest
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
+     * @return SearchUnmappedTagsRequestDevicesInner
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -325,16 +325,16 @@ public class PagesApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public DisableAlertRequest deletePageComponentTemplate(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        ApiResponse<DisableAlertRequest> localVarResp = deletePageComponentTemplateWithHttpInfo(disableAlertRequest);
+    public SearchUnmappedTagsRequestDevicesInner deletePageComponentTemplate(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        ApiResponse<SearchUnmappedTagsRequestDevicesInner> localVarResp = deletePageComponentTemplateWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
         return localVarResp.getData();
     }
 
     /**
      * Delete a page component template
      * Deletes one of your organization&#39;s component templates. Pages that copied its components keep them; a &#x60;templateLink&#x60; to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
-     * @param disableAlertRequest  (required)
-     * @return ApiResponse&lt;DisableAlertRequest&gt;
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
+     * @return ApiResponse&lt;SearchUnmappedTagsRequestDevicesInner&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -348,16 +348,16 @@ public class PagesApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<DisableAlertRequest> deletePageComponentTemplateWithHttpInfo(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        okhttp3.Call localVarCall = deletePageComponentTemplateValidateBeforeCall(disableAlertRequest, null);
-        Type localVarReturnType = new TypeToken<DisableAlertRequest>(){}.getType();
+    public ApiResponse<SearchUnmappedTagsRequestDevicesInner> deletePageComponentTemplateWithHttpInfo(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        okhttp3.Call localVarCall = deletePageComponentTemplateValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, null);
+        Type localVarReturnType = new TypeToken<SearchUnmappedTagsRequestDevicesInner>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Delete a page component template (asynchronously)
      * Deletes one of your organization&#39;s component templates. Pages that copied its components keep them; a &#x60;templateLink&#x60; to it no longer resolves. Global templates can only be deleted by Oden admins.  Requires an organization admin token. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -373,10 +373,10 @@ public class PagesApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deletePageComponentTemplateAsync(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback<DisableAlertRequest> _callback) throws ApiException {
+    public okhttp3.Call deletePageComponentTemplateAsync(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback<SearchUnmappedTagsRequestDevicesInner> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deletePageComponentTemplateValidateBeforeCall(disableAlertRequest, _callback);
-        Type localVarReturnType = new TypeToken<DisableAlertRequest>(){}.getType();
+        okhttp3.Call localVarCall = deletePageComponentTemplateValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, _callback);
+        Type localVarReturnType = new TypeToken<SearchUnmappedTagsRequestDevicesInner>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

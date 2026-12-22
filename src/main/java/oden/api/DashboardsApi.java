@@ -34,12 +34,12 @@ import oden.model.Dashboard;
 import oden.model.DashboardExecuteRequest;
 import oden.model.DashboardExecuteResult;
 import oden.model.DashboardModule;
-import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
 import oden.model.GetDashboardRequest;
 import oden.model.SearchDashboardsRequest;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines500Response;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 import oden.model.UpdateDashboardModuleRequest;
 import oden.model.UpdateDashboardRequest;
 
@@ -88,7 +88,7 @@ public class DashboardsApi {
 
     /**
      * Build call for archiveDashboard
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -104,7 +104,7 @@ public class DashboardsApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call archiveDashboardCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call archiveDashboardCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -118,7 +118,7 @@ public class DashboardsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = disableAlertRequest;
+        Object localVarPostBody = searchUnmappedTagsRequestDevicesInner;
 
         // create path and map variables
         String localVarPath = "/v2/dashboard/archive";
@@ -150,20 +150,20 @@ public class DashboardsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call archiveDashboardValidateBeforeCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'disableAlertRequest' is set
-        if (disableAlertRequest == null) {
-            throw new ApiException("Missing the required parameter 'disableAlertRequest' when calling archiveDashboard(Async)");
+    private okhttp3.Call archiveDashboardValidateBeforeCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+        if (searchUnmappedTagsRequestDevicesInner == null) {
+            throw new ApiException("Missing the required parameter 'searchUnmappedTagsRequestDevicesInner' when calling archiveDashboard(Async)");
         }
 
-        return archiveDashboardCall(disableAlertRequest, _callback);
+        return archiveDashboardCall(searchUnmappedTagsRequestDevicesInner, _callback);
 
     }
 
     /**
      * Archive a dashboard
      * Archives (deletes) a dashboard by &#x60;id&#x60; together with all its modules, and returns the dashboard as it was. Its history is kept. Archiving a dashboard that is already archived is reported as not found.  Requires an organization admin token. You can only archive a private dashboard if you created it. A dashboard of another organization is reported as not found. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return Dashboard
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -178,15 +178,15 @@ public class DashboardsApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public Dashboard archiveDashboard(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        ApiResponse<Dashboard> localVarResp = archiveDashboardWithHttpInfo(disableAlertRequest);
+    public Dashboard archiveDashboard(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        ApiResponse<Dashboard> localVarResp = archiveDashboardWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
         return localVarResp.getData();
     }
 
     /**
      * Archive a dashboard
      * Archives (deletes) a dashboard by &#x60;id&#x60; together with all its modules, and returns the dashboard as it was. Its history is kept. Archiving a dashboard that is already archived is reported as not found.  Requires an organization admin token. You can only archive a private dashboard if you created it. A dashboard of another organization is reported as not found. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return ApiResponse&lt;Dashboard&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -201,8 +201,8 @@ public class DashboardsApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<Dashboard> archiveDashboardWithHttpInfo(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        okhttp3.Call localVarCall = archiveDashboardValidateBeforeCall(disableAlertRequest, null);
+    public ApiResponse<Dashboard> archiveDashboardWithHttpInfo(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        okhttp3.Call localVarCall = archiveDashboardValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, null);
         Type localVarReturnType = new TypeToken<Dashboard>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -210,7 +210,7 @@ public class DashboardsApi {
     /**
      * Archive a dashboard (asynchronously)
      * Archives (deletes) a dashboard by &#x60;id&#x60; together with all its modules, and returns the dashboard as it was. Its history is kept. Archiving a dashboard that is already archived is reported as not found.  Requires an organization admin token. You can only archive a private dashboard if you created it. A dashboard of another organization is reported as not found. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -226,9 +226,9 @@ public class DashboardsApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call archiveDashboardAsync(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback<Dashboard> _callback) throws ApiException {
+    public okhttp3.Call archiveDashboardAsync(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback<Dashboard> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = archiveDashboardValidateBeforeCall(disableAlertRequest, _callback);
+        okhttp3.Call localVarCall = archiveDashboardValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, _callback);
         Type localVarReturnType = new TypeToken<Dashboard>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -672,7 +672,7 @@ public class DashboardsApi {
     }
     /**
      * Build call for deleteDashboardModule
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -688,7 +688,7 @@ public class DashboardsApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteDashboardModuleCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call deleteDashboardModuleCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -702,7 +702,7 @@ public class DashboardsApi {
             basePath = null;
         }
 
-        Object localVarPostBody = disableAlertRequest;
+        Object localVarPostBody = searchUnmappedTagsRequestDevicesInner;
 
         // create path and map variables
         String localVarPath = "/v2/dashboard_module/delete";
@@ -734,20 +734,20 @@ public class DashboardsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call deleteDashboardModuleValidateBeforeCall(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'disableAlertRequest' is set
-        if (disableAlertRequest == null) {
-            throw new ApiException("Missing the required parameter 'disableAlertRequest' when calling deleteDashboardModule(Async)");
+    private okhttp3.Call deleteDashboardModuleValidateBeforeCall(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchUnmappedTagsRequestDevicesInner' is set
+        if (searchUnmappedTagsRequestDevicesInner == null) {
+            throw new ApiException("Missing the required parameter 'searchUnmappedTagsRequestDevicesInner' when calling deleteDashboardModule(Async)");
         }
 
-        return deleteDashboardModuleCall(disableAlertRequest, _callback);
+        return deleteDashboardModuleCall(searchUnmappedTagsRequestDevicesInner, _callback);
 
     }
 
     /**
      * Delete an OQL dashboard module
      * Removes an OQL (v2) module from its dashboard by &#x60;id&#x60; and returns the module as it was. The module&#39;s history is kept. Deleting a module that is already deleted, or a legacy (v1) module, is reported as not found.  Requires an organization admin token. You can only change a private dashboard if you created it. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return DashboardModule
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -762,15 +762,15 @@ public class DashboardsApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public DashboardModule deleteDashboardModule(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        ApiResponse<DashboardModule> localVarResp = deleteDashboardModuleWithHttpInfo(disableAlertRequest);
+    public DashboardModule deleteDashboardModule(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        ApiResponse<DashboardModule> localVarResp = deleteDashboardModuleWithHttpInfo(searchUnmappedTagsRequestDevicesInner);
         return localVarResp.getData();
     }
 
     /**
      * Delete an OQL dashboard module
      * Removes an OQL (v2) module from its dashboard by &#x60;id&#x60; and returns the module as it was. The module&#39;s history is kept. Deleting a module that is already deleted, or a legacy (v1) module, is reported as not found.  Requires an organization admin token. You can only change a private dashboard if you created it. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @return ApiResponse&lt;DashboardModule&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -785,8 +785,8 @@ public class DashboardsApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<DashboardModule> deleteDashboardModuleWithHttpInfo(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest) throws ApiException {
-        okhttp3.Call localVarCall = deleteDashboardModuleValidateBeforeCall(disableAlertRequest, null);
+    public ApiResponse<DashboardModule> deleteDashboardModuleWithHttpInfo(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner) throws ApiException {
+        okhttp3.Call localVarCall = deleteDashboardModuleValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, null);
         Type localVarReturnType = new TypeToken<DashboardModule>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
@@ -794,7 +794,7 @@ public class DashboardsApi {
     /**
      * Delete an OQL dashboard module (asynchronously)
      * Removes an OQL (v2) module from its dashboard by &#x60;id&#x60; and returns the module as it was. The module&#39;s history is kept. Deleting a module that is already deleted, or a legacy (v1) module, is reported as not found.  Requires an organization admin token. You can only change a private dashboard if you created it. 
-     * @param disableAlertRequest  (required)
+     * @param searchUnmappedTagsRequestDevicesInner  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -810,9 +810,9 @@ public class DashboardsApi {
         <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call deleteDashboardModuleAsync(@javax.annotation.Nonnull DisableAlertRequest disableAlertRequest, final ApiCallback<DashboardModule> _callback) throws ApiException {
+    public okhttp3.Call deleteDashboardModuleAsync(@javax.annotation.Nonnull SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner, final ApiCallback<DashboardModule> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = deleteDashboardModuleValidateBeforeCall(disableAlertRequest, _callback);
+        okhttp3.Call localVarCall = deleteDashboardModuleValidateBeforeCall(searchUnmappedTagsRequestDevicesInner, _callback);
         Type localVarReturnType = new TypeToken<DashboardModule>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

@@ -14,7 +14,6 @@
 package oden.api;
 
 import oden.ApiException;
-import oden.model.DisableAlertRequest;
 import oden.model.GenericError;
 import oden.model.OQLGeneratedMetric;
 import oden.model.ScheduledQuery;
@@ -25,6 +24,7 @@ import oden.model.SearchLines500Response;
 import oden.model.SearchOqlGeneratedMetricsRequest;
 import oden.model.SearchScheduledQueriesRequest;
 import oden.model.SearchScheduledQueryTasksRequest;
+import oden.model.SearchUnmappedTagsRequestDevicesInner;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -50,8 +50,8 @@ public class TurbineApiTest {
      */
     @Test
     public void deleteOqlGeneratedMetricTest() throws ApiException {
-        DisableAlertRequest disableAlertRequest = null;
-        OQLGeneratedMetric response = api.deleteOqlGeneratedMetric(disableAlertRequest);
+        SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+        OQLGeneratedMetric response = api.deleteOqlGeneratedMetric(searchUnmappedTagsRequestDevicesInner);
         // TODO: test validations
     }
 
@@ -64,8 +64,8 @@ public class TurbineApiTest {
      */
     @Test
     public void deleteScheduledQueryTest() throws ApiException {
-        DisableAlertRequest disableAlertRequest = null;
-        ScheduledQuery response = api.deleteScheduledQuery(disableAlertRequest);
+        SearchUnmappedTagsRequestDevicesInner searchUnmappedTagsRequestDevicesInner = null;
+        ScheduledQuery response = api.deleteScheduledQuery(searchUnmappedTagsRequestDevicesInner);
         // TODO: test validations
     }
 
