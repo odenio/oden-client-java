@@ -53,7 +53,7 @@ import oden.JSON;
 /**
  * One revision of a line&#39;s Process AI config.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T00:20:16.405906068Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T00:33:38.493994169Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class ProcessAIConfig {
   public static final String SERIALIZED_NAME_FRONTEND_CONFIG_ID = "frontend_config_id";
   @SerializedName(SERIALIZED_NAME_FRONTEND_CONFIG_ID)

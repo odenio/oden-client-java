@@ -8,7 +8,7 @@ Request envelope for executing every module in a dashboard.
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**dashboard** | [**DashboardExecuteRequestDashboard**](DashboardExecuteRequestDashboard.md) |  |  |
+|**dashboard** | [**DisableAlertRequest**](DisableAlertRequest.md) |  |  |
 |**range** | [**DashboardExecuteRange**](DashboardExecuteRange.md) |  |  [optional] |
 |**filters** | [**DashboardExecuteFilters**](DashboardExecuteFilters.md) |  |  [optional] |
 

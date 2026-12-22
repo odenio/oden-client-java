@@ -49,7 +49,7 @@ import oden.JSON;
 /**
  * Identifies the line whose Process AI config to return.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T00:20:16.405906068Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T00:33:38.493994169Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class GetProcessAiConfigRequest {
   public static final String SERIALIZED_NAME_LINE = "line";
   @SerializedName(SERIALIZED_NAME_LINE)

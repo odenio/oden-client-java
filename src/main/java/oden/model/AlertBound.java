@@ -13,37 +13,66 @@
 
 package oden.model;
 
-import com.google.gson.TypeAdapter;
-import com.google.gson.annotations.JsonAdapter;
+import java.util.Objects;
 import com.google.gson.annotations.SerializedName;
+
+import java.io.IOException;
+import com.google.gson.TypeAdapter;
+import com.google.gson.JsonElement;
+import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import java.io.IOException;
-import java.util.Arrays;
-import java.util.UUID;
-import org.junit.jupiter.api.Disabled;
-import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for DashboardExecuteRequestDashboard
+ * Which target limit a target alert watches: &#x60;upper&#x60; fires above &#x60;usl * scale + offset&#x60;, &#x60;lower&#x60; fires below &#x60;lsl * scale + offset&#x60;. 
  */
-public class DashboardExecuteRequestDashboardTest {
-    private final DashboardExecuteRequestDashboard model = new DashboardExecuteRequestDashboard();
+@JsonAdapter(AlertBound.Adapter.class)
+public enum AlertBound {
+  
+  AlertBoundUpper("upper"),
+  
+  AlertBoundLower("lower");
 
-    /**
-     * Model tests for DashboardExecuteRequestDashboard
-     */
-    @Test
-    public void testDashboardExecuteRequestDashboard() {
-        // TODO: test DashboardExecuteRequestDashboard
+  private String value;
+
+  AlertBound(String value) {
+    this.value = value;
+  }
+
+  public String getValue() {
+    return value;
+  }
+
+  @Override
+  public String toString() {
+    return String.valueOf(value);
+  }
+
+  public static AlertBound fromValue(String value) {
+    for (AlertBound b : AlertBound.values()) {
+      if (b.value.equals(value)) {
+        return b;
+      }
+    }
+    throw new IllegalArgumentException("Unexpected value '" + value + "'");
+  }
+
+  public static class Adapter extends TypeAdapter<AlertBound> {
+    @Override
+    public void write(final JsonWriter jsonWriter, final AlertBound enumeration) throws IOException {
+      jsonWriter.value(enumeration.getValue());
     }
 
-    /**
-     * Test the property 'id'
-     */
-    @Test
-    public void idTest() {
-        // TODO: test id
+    @Override
+    public AlertBound read(final JsonReader jsonReader) throws IOException {
+      String value = jsonReader.nextString();
+      return AlertBound.fromValue(value);
     }
+  }
 
+  public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+    String value = jsonElement.getAsString();
+    AlertBound.fromValue(value);
+  }
 }
+

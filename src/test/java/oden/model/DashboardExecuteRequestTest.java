@@ -22,7 +22,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import oden.model.DashboardExecuteFilters;
 import oden.model.DashboardExecuteRange;
-import oden.model.DashboardExecuteRequestDashboard;
+import oden.model.DisableAlertRequest;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 

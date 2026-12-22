@@ -20,8 +20,9 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.UUID;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -47,34 +48,91 @@ import java.util.Set;
 import oden.JSON;
 
 /**
- * DashboardExecuteRequestDashboard
+ * Email subscribers to add or update. Emails already subscribed get the settings given here. Subscribers not listed are kept. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T00:20:16.405906068Z[Etc/UTC]", comments = "Generator version: 7.23.0")
-public class DashboardExecuteRequestDashboard {
-  public static final String SERIALIZED_NAME_ID = "id";
-  @SerializedName(SERIALIZED_NAME_ID)
-  @javax.annotation.Nonnull
-  private UUID id;
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T00:33:38.493994169Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+public class SetAlertRequestSubscriptions {
+  public static final String SERIALIZED_NAME_EMAILS = "emails";
+  @SerializedName(SERIALIZED_NAME_EMAILS)
+  @javax.annotation.Nullable
+  private List<String> emails = new ArrayList<>();
 
-  public DashboardExecuteRequestDashboard() {
+  public static final String SERIALIZED_NAME_AUTO_SNOOZE_SECONDS = "auto_snooze_seconds";
+  @SerializedName(SERIALIZED_NAME_AUTO_SNOOZE_SECONDS)
+  @javax.annotation.Nullable
+  private Integer autoSnoozeSeconds;
+
+  public static final String SERIALIZED_NAME_ONCE_PER_VIOLATION = "once_per_violation";
+  @SerializedName(SERIALIZED_NAME_ONCE_PER_VIOLATION)
+  @javax.annotation.Nullable
+  private Boolean oncePerViolation;
+
+  public SetAlertRequestSubscriptions() {
   }
 
-  public DashboardExecuteRequestDashboard id(@javax.annotation.Nonnull UUID id) {
-    this.id = id;
+  public SetAlertRequestSubscriptions emails(@javax.annotation.Nullable List<String> emails) {
+    this.emails = emails;
+    return this;
+  }
+
+  public SetAlertRequestSubscriptions addEmailsItem(String emailsItem) {
+    if (this.emails == null) {
+      this.emails = new ArrayList<>();
+    }
+    this.emails.add(emailsItem);
     return this;
   }
 
   /**
-   * Get id
-   * @return id
+   * Get emails
+   * @return emails
    */
-  @javax.annotation.Nonnull
-  public UUID getId() {
-    return id;
+  @javax.annotation.Nullable
+  public List<String> getEmails() {
+    return emails;
   }
 
-  public void setId(@javax.annotation.Nonnull UUID id) {
-    this.id = id;
+  public void setEmails(@javax.annotation.Nullable List<String> emails) {
+    this.emails = emails;
+  }
+
+
+  public SetAlertRequestSubscriptions autoSnoozeSeconds(@javax.annotation.Nullable Integer autoSnoozeSeconds) {
+    this.autoSnoozeSeconds = autoSnoozeSeconds;
+    return this;
+  }
+
+  /**
+   * Get autoSnoozeSeconds
+   * minimum: 0
+   * @return autoSnoozeSeconds
+   */
+  @javax.annotation.Nullable
+  public Integer getAutoSnoozeSeconds() {
+    return autoSnoozeSeconds;
+  }
+
+  public void setAutoSnoozeSeconds(@javax.annotation.Nullable Integer autoSnoozeSeconds) {
+    this.autoSnoozeSeconds = autoSnoozeSeconds;
+  }
+
+
+  public SetAlertRequestSubscriptions oncePerViolation(@javax.annotation.Nullable Boolean oncePerViolation) {
+    this.oncePerViolation = oncePerViolation;
+    return this;
+  }
+
+  /**
+   * Get oncePerViolation
+   * @return oncePerViolation
+   */
+  @javax.annotation.Nullable
+  public Boolean getOncePerViolation() {
+    return oncePerViolation;
+  }
+
+  public void setOncePerViolation(@javax.annotation.Nullable Boolean oncePerViolation) {
+    this.oncePerViolation = oncePerViolation;
   }
 
 
@@ -87,20 +145,24 @@ public class DashboardExecuteRequestDashboard {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    DashboardExecuteRequestDashboard dashboardExecuteRequestDashboard = (DashboardExecuteRequestDashboard) o;
-    return Objects.equals(this.id, dashboardExecuteRequestDashboard.id);
+    SetAlertRequestSubscriptions setAlertRequestSubscriptions = (SetAlertRequestSubscriptions) o;
+    return Objects.equals(this.emails, setAlertRequestSubscriptions.emails) &&
+        Objects.equals(this.autoSnoozeSeconds, setAlertRequestSubscriptions.autoSnoozeSeconds) &&
+        Objects.equals(this.oncePerViolation, setAlertRequestSubscriptions.oncePerViolation);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id);
+    return Objects.hash(emails, autoSnoozeSeconds, oncePerViolation);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class DashboardExecuteRequestDashboard {\n");
-    sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("class SetAlertRequestSubscriptions {\n");
+    sb.append("    emails: ").append(toIndentedString(emails)).append("\n");
+    sb.append("    autoSnoozeSeconds: ").append(toIndentedString(autoSnoozeSeconds)).append("\n");
+    sb.append("    oncePerViolation: ").append(toIndentedString(oncePerViolation)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -119,42 +181,36 @@ public class DashboardExecuteRequestDashboard {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id"));
+    openapiFields = new HashSet<String>(Arrays.asList("emails", "auto_snooze_seconds", "once_per_violation"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("id"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to DashboardExecuteRequestDashboard
+   * @throws IOException if the JSON Element is invalid with respect to SetAlertRequestSubscriptions
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!DashboardExecuteRequestDashboard.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in DashboardExecuteRequestDashboard is not found in the empty JSON string", DashboardExecuteRequestDashboard.openapiRequiredFields.toString()));
+        if (!SetAlertRequestSubscriptions.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in SetAlertRequestSubscriptions is not found in the empty JSON string", SetAlertRequestSubscriptions.openapiRequiredFields.toString()));
         }
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!DashboardExecuteRequestDashboard.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `DashboardExecuteRequestDashboard` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
-        }
-      }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : DashboardExecuteRequestDashboard.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
+        if (!SetAlertRequestSubscriptions.openapiFields.contains(entry.getKey())) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `SetAlertRequestSubscriptions` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (!jsonObj.get("id").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("emails") != null && !jsonObj.get("emails").isJsonNull() && !jsonObj.get("emails").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `emails` to be an array in the JSON string but got `%s`", jsonObj.get("emails").toString()));
       }
   }
 
@@ -162,22 +218,22 @@ public class DashboardExecuteRequestDashboard {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!DashboardExecuteRequestDashboard.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'DashboardExecuteRequestDashboard' and its subtypes
+       if (!SetAlertRequestSubscriptions.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'SetAlertRequestSubscriptions' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<DashboardExecuteRequestDashboard> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(DashboardExecuteRequestDashboard.class));
+       final TypeAdapter<SetAlertRequestSubscriptions> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(SetAlertRequestSubscriptions.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<DashboardExecuteRequestDashboard>() {
+       return (TypeAdapter<T>) new TypeAdapter<SetAlertRequestSubscriptions>() {
            @Override
-           public void write(JsonWriter out, DashboardExecuteRequestDashboard value) throws IOException {
+           public void write(JsonWriter out, SetAlertRequestSubscriptions value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              elementAdapter.write(out, obj);
            }
 
            @Override
-           public DashboardExecuteRequestDashboard read(JsonReader in) throws IOException {
+           public SetAlertRequestSubscriptions read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              return thisAdapter.fromJsonTree(jsonElement);
@@ -188,18 +244,18 @@ public class DashboardExecuteRequestDashboard {
   }
 
   /**
-   * Create an instance of DashboardExecuteRequestDashboard given an JSON string
+   * Create an instance of SetAlertRequestSubscriptions given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of DashboardExecuteRequestDashboard
-   * @throws IOException if the JSON string is invalid with respect to DashboardExecuteRequestDashboard
+   * @return An instance of SetAlertRequestSubscriptions
+   * @throws IOException if the JSON string is invalid with respect to SetAlertRequestSubscriptions
    */
-  public static DashboardExecuteRequestDashboard fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, DashboardExecuteRequestDashboard.class);
+  public static SetAlertRequestSubscriptions fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, SetAlertRequestSubscriptions.class);
   }
 
   /**
-   * Convert an instance of DashboardExecuteRequestDashboard to an JSON string
+   * Convert an instance of SetAlertRequestSubscriptions to an JSON string
    *
    * @return JSON string
    */

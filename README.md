@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-22T00:20:16.405906068Z[Etc/UTC]
+  - Build date: 2026-12-22T00:33:38.493994169Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -181,7 +181,7 @@ import oden.ApiException;
 import oden.Configuration;
 import oden.auth.*;
 import oden.model.*;
-import oden.api.CalculatedMetricsApi;
+import oden.api.AlertsApi;
 
 public class Example {
   public static void main(String[] args) {
@@ -194,13 +194,13 @@ public class Example {
     // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
     //APIKeyAuth.setApiKeyPrefix("Token");
 
-    CalculatedMetricsApi apiInstance = new CalculatedMetricsApi(defaultClient);
-    DeleteCalculatedMetricRequest deleteCalculatedMetricRequest = new DeleteCalculatedMetricRequest(); // DeleteCalculatedMetricRequest | 
+    AlertsApi apiInstance = new AlertsApi(defaultClient);
+    DisableAlertRequest disableAlertRequest = new DisableAlertRequest(); // DisableAlertRequest | 
     try {
-      CalculatedMetric result = apiInstance.deleteCalculatedMetric(deleteCalculatedMetricRequest);
+      Alert result = apiInstance.disableAlert(disableAlertRequest);
       System.out.println(result);
     } catch (ApiException e) {
-      System.err.println("Exception when calling CalculatedMetricsApi#deleteCalculatedMetric");
+      System.err.println("Exception when calling AlertsApi#disableAlert");
       System.err.println("Status code: " + e.getCode());
       System.err.println("Reason: " + e.getResponseBody());
       System.err.println("Response headers: " + e.getResponseHeaders());
@@ -217,6 +217,9 @@ All URIs are relative to *https://api.oden.app*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AlertsApi* | [**disableAlert**](docs/AlertsApi.md#disableAlert) | **POST** /v2/alert/disable | Disable a threshold alert
+*AlertsApi* | [**searchAlerts**](docs/AlertsApi.md#searchAlerts) | **POST** /v2/alert/search | Search threshold alerts
+*AlertsApi* | [**setAlert**](docs/AlertsApi.md#setAlert) | **POST** /v2/alert/set | Create or update a threshold alert
 *CalculatedMetricsApi* | [**deleteCalculatedMetric**](docs/CalculatedMetricsApi.md#deleteCalculatedMetric) | **POST** /v2/calculated_metric/delete | Delete a calculated metric
 *CalculatedMetricsApi* | [**searchCalculatedMetrics**](docs/CalculatedMetricsApi.md#searchCalculatedMetrics) | **POST** /v2/calculated_metric/search | Search calculated metrics on a line
 *CalculatedMetricsApi* | [**setCalculatedMetric**](docs/CalculatedMetricsApi.md#setCalculatedMetric) | **POST** /v2/calculated_metric/set | Create or update a calculated metric
@@ -295,6 +298,10 @@ Class | Method | HTTP request | Description
 
 ## Documentation for Models
 
+ - [Alert](docs/Alert.md)
+ - [AlertBound](docs/AlertBound.md)
+ - [AlertKind](docs/AlertKind.md)
+ - [AlertSubscription](docs/AlertSubscription.md)
  - [BatchMetadata](docs/BatchMetadata.md)
  - [BulkDeleteIntervals200Response](docs/BulkDeleteIntervals200Response.md)
  - [BulkDeleteQualityTestsRequest](docs/BulkDeleteQualityTestsRequest.md)
@@ -311,7 +318,6 @@ Class | Method | HTTP request | Description
  - [DashboardExecuteFiltersStatesStateCategoryAndReasonsInner](docs/DashboardExecuteFiltersStatesStateCategoryAndReasonsInner.md)
  - [DashboardExecuteRange](docs/DashboardExecuteRange.md)
  - [DashboardExecuteRequest](docs/DashboardExecuteRequest.md)
- - [DashboardExecuteRequestDashboard](docs/DashboardExecuteRequestDashboard.md)
  - [DashboardExecuteResult](docs/DashboardExecuteResult.md)
  - [DashboardExecuteResultRange](docs/DashboardExecuteResultRange.md)
  - [DeleteCalculatedMetricRequest](docs/DeleteCalculatedMetricRequest.md)
@@ -320,6 +326,7 @@ Class | Method | HTTP request | Description
  - [DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
  - [DeleteStateReasonsRequest](docs/DeleteStateReasonsRequest.md)
  - [Device](docs/Device.md)
+ - [DisableAlertRequest](docs/DisableAlertRequest.md)
  - [Factory](docs/Factory.md)
  - [GenericError](docs/GenericError.md)
  - [GetProcessAiConfigRequest](docs/GetProcessAiConfigRequest.md)
@@ -353,6 +360,7 @@ Class | Method | HTTP request | Description
  - [RunMetadata](docs/RunMetadata.md)
  - [ScrapYieldData](docs/ScrapYieldData.md)
  - [ScrapYieldSchema](docs/ScrapYieldSchema.md)
+ - [SearchAlertsRequest](docs/SearchAlertsRequest.md)
  - [SearchCalculatedMetricsRequest](docs/SearchCalculatedMetricsRequest.md)
  - [SearchDevicesRequest](docs/SearchDevicesRequest.md)
  - [SearchIntervalTypeLineWorkflowsRequest](docs/SearchIntervalTypeLineWorkflowsRequest.md)
@@ -366,6 +374,8 @@ Class | Method | HTTP request | Description
  - [SearchProcessAiConfigRevisionsRequest](docs/SearchProcessAiConfigRevisionsRequest.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
+ - [SetAlertRequest](docs/SetAlertRequest.md)
+ - [SetAlertRequestSubscriptions](docs/SetAlertRequestSubscriptions.md)
  - [SetCalculatedMetricRequest](docs/SetCalculatedMetricRequest.md)
  - [SetCalculatedMetricRequestComponentsInner](docs/SetCalculatedMetricRequestComponentsInner.md)
  - [SetCalculatedMetricRequestMachine](docs/SetCalculatedMetricRequestMachine.md)

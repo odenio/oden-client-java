@@ -6,6 +6,11 @@ README.md
 api/openapi.yaml
 build.gradle
 build.sbt
+docs/Alert.md
+docs/AlertBound.md
+docs/AlertKind.md
+docs/AlertSubscription.md
+docs/AlertsApi.md
 docs/BatchMetadata.md
 docs/BulkDeleteIntervals200Response.md
 docs/BulkDeleteQualityTestsRequest.md
@@ -23,7 +28,6 @@ docs/DashboardExecuteFiltersStates.md
 docs/DashboardExecuteFiltersStatesStateCategoryAndReasonsInner.md
 docs/DashboardExecuteRange.md
 docs/DashboardExecuteRequest.md
-docs/DashboardExecuteRequestDashboard.md
 docs/DashboardExecuteResult.md
 docs/DashboardExecuteResultRange.md
 docs/DashboardsApi.md
@@ -33,6 +37,7 @@ docs/DeleteMetricIntervalTypeMappingRequest.md
 docs/DeleteMetricsRequest.md
 docs/DeleteStateReasonsRequest.md
 docs/Device.md
+docs/DisableAlertRequest.md
 docs/Factory.md
 docs/GenericError.md
 docs/GetProcessAiConfigRequest.md
@@ -78,6 +83,7 @@ docs/RunMetadata.md
 docs/ScrapYieldData.md
 docs/ScrapYieldDataApi.md
 docs/ScrapYieldSchema.md
+docs/SearchAlertsRequest.md
 docs/SearchCalculatedMetricsRequest.md
 docs/SearchDevicesRequest.md
 docs/SearchIntervalTypeLineWorkflowsRequest.md
@@ -91,6 +97,8 @@ docs/SearchMetricsRequest.md
 docs/SearchProcessAiConfigRevisionsRequest.md
 docs/SearchScrapYieldRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
+docs/SetAlertRequest.md
+docs/SetAlertRequestSubscriptions.md
 docs/SetCalculatedMetricRequest.md
 docs/SetCalculatedMetricRequestComponentsInner.md
 docs/SetCalculatedMetricRequestMachine.md
@@ -151,6 +159,7 @@ src/main/java/oden/ProgressResponseBody.java
 src/main/java/oden/ServerConfiguration.java
 src/main/java/oden/ServerVariable.java
 src/main/java/oden/StringUtil.java
+src/main/java/oden/api/AlertsApi.java
 src/main/java/oden/api/CalculatedMetricsApi.java
 src/main/java/oden/api/DashboardsApi.java
 src/main/java/oden/api/IntervalsApi.java
@@ -173,6 +182,10 @@ src/main/java/oden/auth/Authentication.java
 src/main/java/oden/auth/HttpBasicAuth.java
 src/main/java/oden/auth/HttpBearerAuth.java
 src/main/java/oden/model/AbstractOpenApiSchema.java
+src/main/java/oden/model/Alert.java
+src/main/java/oden/model/AlertBound.java
+src/main/java/oden/model/AlertKind.java
+src/main/java/oden/model/AlertSubscription.java
 src/main/java/oden/model/BatchMetadata.java
 src/main/java/oden/model/BulkDeleteIntervals200Response.java
 src/main/java/oden/model/BulkDeleteQualityTestsRequest.java
@@ -189,7 +202,6 @@ src/main/java/oden/model/DashboardExecuteFiltersStates.java
 src/main/java/oden/model/DashboardExecuteFiltersStatesStateCategoryAndReasonsInner.java
 src/main/java/oden/model/DashboardExecuteRange.java
 src/main/java/oden/model/DashboardExecuteRequest.java
-src/main/java/oden/model/DashboardExecuteRequestDashboard.java
 src/main/java/oden/model/DashboardExecuteResult.java
 src/main/java/oden/model/DashboardExecuteResultRange.java
 src/main/java/oden/model/DeleteCalculatedMetricRequest.java
@@ -198,6 +210,7 @@ src/main/java/oden/model/DeleteMetricIntervalTypeMappingRequest.java
 src/main/java/oden/model/DeleteMetricsRequest.java
 src/main/java/oden/model/DeleteStateReasonsRequest.java
 src/main/java/oden/model/Device.java
+src/main/java/oden/model/DisableAlertRequest.java
 src/main/java/oden/model/Factory.java
 src/main/java/oden/model/GenericError.java
 src/main/java/oden/model/GetProcessAiConfigRequest.java
@@ -231,6 +244,7 @@ src/main/java/oden/model/QualityTest.java
 src/main/java/oden/model/RunMetadata.java
 src/main/java/oden/model/ScrapYieldData.java
 src/main/java/oden/model/ScrapYieldSchema.java
+src/main/java/oden/model/SearchAlertsRequest.java
 src/main/java/oden/model/SearchCalculatedMetricsRequest.java
 src/main/java/oden/model/SearchDevicesRequest.java
 src/main/java/oden/model/SearchIntervalTypeLineWorkflowsRequest.java
@@ -244,6 +258,8 @@ src/main/java/oden/model/SearchMetricsRequest.java
 src/main/java/oden/model/SearchProcessAiConfigRevisionsRequest.java
 src/main/java/oden/model/SearchScrapYieldRequest.java
 src/main/java/oden/model/SearchWindowedMetricTemplateFunctionsRequest.java
+src/main/java/oden/model/SetAlertRequest.java
+src/main/java/oden/model/SetAlertRequestSubscriptions.java
 src/main/java/oden/model/SetCalculatedMetricRequest.java
 src/main/java/oden/model/SetCalculatedMetricRequestComponentsInner.java
 src/main/java/oden/model/SetCalculatedMetricRequestMachine.java
@@ -279,6 +295,7 @@ src/main/java/oden/model/WindowedMetric.java
 src/main/java/oden/model/WindowedMetricSourceMetricsInner.java
 src/main/java/oden/model/WindowedMetricTemplateFunction.java
 src/main/java/oden/model/WorkflowMode.java
+src/test/java/oden/api/AlertsApiTest.java
 src/test/java/oden/api/CalculatedMetricsApiTest.java
 src/test/java/oden/api/DashboardsApiTest.java
 src/test/java/oden/api/IntervalsApiTest.java
@@ -296,6 +313,10 @@ src/test/java/oden/api/ScrapYieldDataApiTest.java
 src/test/java/oden/api/StatesApiTest.java
 src/test/java/oden/api/TargetsApiTest.java
 src/test/java/oden/api/WindowedMetricsApiTest.java
+src/test/java/oden/model/AlertBoundTest.java
+src/test/java/oden/model/AlertKindTest.java
+src/test/java/oden/model/AlertSubscriptionTest.java
+src/test/java/oden/model/AlertTest.java
 src/test/java/oden/model/BatchMetadataTest.java
 src/test/java/oden/model/BulkDeleteIntervals200ResponseTest.java
 src/test/java/oden/model/BulkDeleteQualityTestsRequestTest.java
@@ -311,7 +332,6 @@ src/test/java/oden/model/DashboardExecuteFiltersStatesStateCategoryAndReasonsInn
 src/test/java/oden/model/DashboardExecuteFiltersStatesTest.java
 src/test/java/oden/model/DashboardExecuteFiltersTest.java
 src/test/java/oden/model/DashboardExecuteRangeTest.java
-src/test/java/oden/model/DashboardExecuteRequestDashboardTest.java
 src/test/java/oden/model/DashboardExecuteRequestTest.java
 src/test/java/oden/model/DashboardExecuteResultRangeTest.java
 src/test/java/oden/model/DashboardExecuteResultTest.java
@@ -321,6 +341,7 @@ src/test/java/oden/model/DeleteMetricIntervalTypeMappingRequestTest.java
 src/test/java/oden/model/DeleteMetricsRequestTest.java
 src/test/java/oden/model/DeleteStateReasonsRequestTest.java
 src/test/java/oden/model/DeviceTest.java
+src/test/java/oden/model/DisableAlertRequestTest.java
 src/test/java/oden/model/FactoryTest.java
 src/test/java/oden/model/GenericErrorTest.java
 src/test/java/oden/model/GetProcessAiConfigRequestTest.java
@@ -354,6 +375,7 @@ src/test/java/oden/model/QualityTestTest.java
 src/test/java/oden/model/RunMetadataTest.java
 src/test/java/oden/model/ScrapYieldDataTest.java
 src/test/java/oden/model/ScrapYieldSchemaTest.java
+src/test/java/oden/model/SearchAlertsRequestTest.java
 src/test/java/oden/model/SearchCalculatedMetricsRequestTest.java
 src/test/java/oden/model/SearchDevicesRequestTest.java
 src/test/java/oden/model/SearchIntervalTypeLineWorkflowsRequestTest.java
@@ -367,6 +389,8 @@ src/test/java/oden/model/SearchMetricsRequestTest.java
 src/test/java/oden/model/SearchProcessAiConfigRevisionsRequestTest.java
 src/test/java/oden/model/SearchScrapYieldRequestTest.java
 src/test/java/oden/model/SearchWindowedMetricTemplateFunctionsRequestTest.java
+src/test/java/oden/model/SetAlertRequestSubscriptionsTest.java
+src/test/java/oden/model/SetAlertRequestTest.java
 src/test/java/oden/model/SetCalculatedMetricRequestComponentsInnerTest.java
 src/test/java/oden/model/SetCalculatedMetricRequestMachineTest.java
 src/test/java/oden/model/SetCalculatedMetricRequestTest.java
