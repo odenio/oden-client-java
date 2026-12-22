@@ -113,6 +113,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new oden.model.ActionSchemaRevision.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.Alert.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.AlertSubscription.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new oden.model.AttributeType.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.BatchMetadata.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.BulkDeleteIntervals200Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.BulkDeleteQualityTestsRequest.CustomTypeAdapterFactory());
@@ -139,6 +140,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new oden.model.DashboardUsergroupsInner.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.DashboardVariable.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.DeleteCalculatedMetricRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new oden.model.DeleteLineAttributesRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.DeleteMetricGroupRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.DeleteMetricIntervalTypeMappingRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.DeleteMetricsRequest.CustomTypeAdapterFactory());
@@ -161,6 +163,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new oden.model.IntervalTypeLineWorkflow.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.IntervalTypeSet.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.Line.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new oden.model.LineAttribute.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.Machine.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.MaintenanceWorkOrder.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.Metric.CustomTypeAdapterFactory());
@@ -199,9 +202,13 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchDashboardsRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchDevicesRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchIntervalTypeLineWorkflowsRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchLineAttributes200ResponseInner.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchLineAttributesRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchLines400Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchLines409Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchLines500Response.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchLinesByAttributeRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchLinesByAttributeRequestConditionsInner.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchMachinesRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchMaintenanceWorkOrdersRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchMetricIntervalTypeMappingsRequest.CustomTypeAdapterFactory());
@@ -228,6 +235,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SetFactoryRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SetIntervalTypeLineWorkflowsRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SetIntervalTypeLineWorkflowsRequestWorkflowsInner.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new oden.model.SetLineAttributesRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SetLineRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SetMachineRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SetMetricGroupLabelsRequest.CustomTypeAdapterFactory());

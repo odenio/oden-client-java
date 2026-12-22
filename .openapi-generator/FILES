@@ -14,6 +14,7 @@ docs/AlertBound.md
 docs/AlertKind.md
 docs/AlertSubscription.md
 docs/AlertsApi.md
+docs/AttributeType.md
 docs/BatchMetadata.md
 docs/BulkDeleteIntervals200Response.md
 docs/BulkDeleteQualityTestsRequest.md
@@ -42,6 +43,7 @@ docs/DashboardUsergroupsInner.md
 docs/DashboardVariable.md
 docs/DashboardsApi.md
 docs/DeleteCalculatedMetricRequest.md
+docs/DeleteLineAttributesRequest.md
 docs/DeleteMetricGroupRequest.md
 docs/DeleteMetricIntervalTypeMappingRequest.md
 docs/DeleteMetricsRequest.md
@@ -66,6 +68,8 @@ docs/IntervalTypeSet.md
 docs/IntervalTypeWorkflowType.md
 docs/IntervalsApi.md
 docs/Line.md
+docs/LineAttribute.md
+docs/LineAttributesApi.md
 docs/Machine.md
 docs/MachineGroupsApi.md
 docs/MaintenanceWorkOrder.md
@@ -120,9 +124,13 @@ docs/SearchCalculatedMetricsRequest.md
 docs/SearchDashboardsRequest.md
 docs/SearchDevicesRequest.md
 docs/SearchIntervalTypeLineWorkflowsRequest.md
+docs/SearchLineAttributes200ResponseInner.md
+docs/SearchLineAttributesRequest.md
 docs/SearchLines400Response.md
 docs/SearchLines409Response.md
 docs/SearchLines500Response.md
+docs/SearchLinesByAttributeRequest.md
+docs/SearchLinesByAttributeRequestConditionsInner.md
 docs/SearchMachinesRequest.md
 docs/SearchMaintenanceWorkOrdersRequest.md
 docs/SearchMetricIntervalTypeMappingsRequest.md
@@ -149,6 +157,7 @@ docs/SetDeviceRequest.md
 docs/SetFactoryRequest.md
 docs/SetIntervalTypeLineWorkflowsRequest.md
 docs/SetIntervalTypeLineWorkflowsRequestWorkflowsInner.md
+docs/SetLineAttributesRequest.md
 docs/SetLineRequest.md
 docs/SetMachineRequest.md
 docs/SetMetricGroupLabelsRequest.md
@@ -219,6 +228,7 @@ src/main/java/oden/api/AlertsApi.java
 src/main/java/oden/api/CalculatedMetricsApi.java
 src/main/java/oden/api/DashboardsApi.java
 src/main/java/oden/api/IntervalsApi.java
+src/main/java/oden/api/LineAttributesApi.java
 src/main/java/oden/api/MachineGroupsApi.java
 src/main/java/oden/api/MaintenanceWorkOrdersApi.java
 src/main/java/oden/api/MetricGroupsApi.java
@@ -247,6 +257,7 @@ src/main/java/oden/model/Alert.java
 src/main/java/oden/model/AlertBound.java
 src/main/java/oden/model/AlertKind.java
 src/main/java/oden/model/AlertSubscription.java
+src/main/java/oden/model/AttributeType.java
 src/main/java/oden/model/BatchMetadata.java
 src/main/java/oden/model/BulkDeleteIntervals200Response.java
 src/main/java/oden/model/BulkDeleteQualityTestsRequest.java
@@ -273,6 +284,7 @@ src/main/java/oden/model/DashboardModule.java
 src/main/java/oden/model/DashboardUsergroupsInner.java
 src/main/java/oden/model/DashboardVariable.java
 src/main/java/oden/model/DeleteCalculatedMetricRequest.java
+src/main/java/oden/model/DeleteLineAttributesRequest.java
 src/main/java/oden/model/DeleteMetricGroupRequest.java
 src/main/java/oden/model/DeleteMetricIntervalTypeMappingRequest.java
 src/main/java/oden/model/DeleteMetricsRequest.java
@@ -296,6 +308,7 @@ src/main/java/oden/model/IntervalTypeLineWorkflow.java
 src/main/java/oden/model/IntervalTypeSet.java
 src/main/java/oden/model/IntervalTypeWorkflowType.java
 src/main/java/oden/model/Line.java
+src/main/java/oden/model/LineAttribute.java
 src/main/java/oden/model/Machine.java
 src/main/java/oden/model/MaintenanceWorkOrder.java
 src/main/java/oden/model/Match.java
@@ -338,9 +351,13 @@ src/main/java/oden/model/SearchCalculatedMetricsRequest.java
 src/main/java/oden/model/SearchDashboardsRequest.java
 src/main/java/oden/model/SearchDevicesRequest.java
 src/main/java/oden/model/SearchIntervalTypeLineWorkflowsRequest.java
+src/main/java/oden/model/SearchLineAttributes200ResponseInner.java
+src/main/java/oden/model/SearchLineAttributesRequest.java
 src/main/java/oden/model/SearchLines400Response.java
 src/main/java/oden/model/SearchLines409Response.java
 src/main/java/oden/model/SearchLines500Response.java
+src/main/java/oden/model/SearchLinesByAttributeRequest.java
+src/main/java/oden/model/SearchLinesByAttributeRequestConditionsInner.java
 src/main/java/oden/model/SearchMachinesRequest.java
 src/main/java/oden/model/SearchMaintenanceWorkOrdersRequest.java
 src/main/java/oden/model/SearchMetricIntervalTypeMappingsRequest.java
@@ -367,6 +384,7 @@ src/main/java/oden/model/SetDeviceRequest.java
 src/main/java/oden/model/SetFactoryRequest.java
 src/main/java/oden/model/SetIntervalTypeLineWorkflowsRequest.java
 src/main/java/oden/model/SetIntervalTypeLineWorkflowsRequestWorkflowsInner.java
+src/main/java/oden/model/SetLineAttributesRequest.java
 src/main/java/oden/model/SetLineRequest.java
 src/main/java/oden/model/SetMachineRequest.java
 src/main/java/oden/model/SetMetricGroupLabelsRequest.java
@@ -410,6 +428,7 @@ src/test/java/oden/api/AlertsApiTest.java
 src/test/java/oden/api/CalculatedMetricsApiTest.java
 src/test/java/oden/api/DashboardsApiTest.java
 src/test/java/oden/api/IntervalsApiTest.java
+src/test/java/oden/api/LineAttributesApiTest.java
 src/test/java/oden/api/MachineGroupsApiTest.java
 src/test/java/oden/api/MaintenanceWorkOrdersApiTest.java
 src/test/java/oden/api/MetricGroupsApiTest.java
@@ -433,6 +452,7 @@ src/test/java/oden/model/AlertBoundTest.java
 src/test/java/oden/model/AlertKindTest.java
 src/test/java/oden/model/AlertSubscriptionTest.java
 src/test/java/oden/model/AlertTest.java
+src/test/java/oden/model/AttributeTypeTest.java
 src/test/java/oden/model/BatchMetadataTest.java
 src/test/java/oden/model/BulkDeleteIntervals200ResponseTest.java
 src/test/java/oden/model/BulkDeleteQualityTestsRequestTest.java
@@ -459,6 +479,7 @@ src/test/java/oden/model/DashboardTest.java
 src/test/java/oden/model/DashboardUsergroupsInnerTest.java
 src/test/java/oden/model/DashboardVariableTest.java
 src/test/java/oden/model/DeleteCalculatedMetricRequestTest.java
+src/test/java/oden/model/DeleteLineAttributesRequestTest.java
 src/test/java/oden/model/DeleteMetricGroupRequestTest.java
 src/test/java/oden/model/DeleteMetricIntervalTypeMappingRequestTest.java
 src/test/java/oden/model/DeleteMetricsRequestTest.java
@@ -481,6 +502,7 @@ src/test/java/oden/model/IntervalTypeLineWorkflowTest.java
 src/test/java/oden/model/IntervalTypeSetTest.java
 src/test/java/oden/model/IntervalTypeTest.java
 src/test/java/oden/model/IntervalTypeWorkflowTypeTest.java
+src/test/java/oden/model/LineAttributeTest.java
 src/test/java/oden/model/LineTest.java
 src/test/java/oden/model/MachineTest.java
 src/test/java/oden/model/MaintenanceWorkOrderTest.java
@@ -524,9 +546,13 @@ src/test/java/oden/model/SearchCalculatedMetricsRequestTest.java
 src/test/java/oden/model/SearchDashboardsRequestTest.java
 src/test/java/oden/model/SearchDevicesRequestTest.java
 src/test/java/oden/model/SearchIntervalTypeLineWorkflowsRequestTest.java
+src/test/java/oden/model/SearchLineAttributes200ResponseInnerTest.java
+src/test/java/oden/model/SearchLineAttributesRequestTest.java
 src/test/java/oden/model/SearchLines400ResponseTest.java
 src/test/java/oden/model/SearchLines409ResponseTest.java
 src/test/java/oden/model/SearchLines500ResponseTest.java
+src/test/java/oden/model/SearchLinesByAttributeRequestConditionsInnerTest.java
+src/test/java/oden/model/SearchLinesByAttributeRequestTest.java
 src/test/java/oden/model/SearchMachinesRequestTest.java
 src/test/java/oden/model/SearchMaintenanceWorkOrdersRequestTest.java
 src/test/java/oden/model/SearchMetricIntervalTypeMappingsRequestTest.java
@@ -553,6 +579,7 @@ src/test/java/oden/model/SetDeviceRequestTest.java
 src/test/java/oden/model/SetFactoryRequestTest.java
 src/test/java/oden/model/SetIntervalTypeLineWorkflowsRequestTest.java
 src/test/java/oden/model/SetIntervalTypeLineWorkflowsRequestWorkflowsInnerTest.java
+src/test/java/oden/model/SetLineAttributesRequestTest.java
 src/test/java/oden/model/SetLineRequestTest.java
 src/test/java/oden/model/SetMachineRequestTest.java
 src/test/java/oden/model/SetMetricGroupLabelsRequestTest.java

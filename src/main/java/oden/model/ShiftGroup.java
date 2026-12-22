@@ -53,7 +53,7 @@ import oden.JSON;
 /**
  * A shift group: a factory&#39;s set of shifts for the ISO weekdays in &#x60;days&#x60;, applied to the lines in &#x60;lines&#x60;. As a &#x60;set_shift_group&#x60; body, &#x60;id&#x60; selects the group to update; without &#x60;id&#x60; the group is found by &#x60;name&#x60; in &#x60;factory&#x60;, or created (&#x60;name&#x60; and &#x60;days&#x60; required). Omitted fields are kept. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:28:41.585732926Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T15:41:19.262719311Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class ShiftGroup {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)

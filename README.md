@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-22T15:28:41.585732926Z[Etc/UTC]
+  - Build date: 2026-12-22T15:41:19.262719311Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -253,6 +253,13 @@ Class | Method | HTTP request | Description
 *IntervalsApi* | [**setIntervalTypeLineWorkflows**](docs/IntervalsApi.md#setIntervalTypeLineWorkflows) | **POST** /v2/interval_type_line_workflows/set | Set per-line workflows of a custom interval type
 *IntervalsApi* | [**setMetricIntervalTypeMapping**](docs/IntervalsApi.md#setMetricIntervalTypeMapping) | **POST** /v2/metric_interval_type_mapping/set | Map a metric to a custom interval type
 *IntervalsApi* | [**updateInterval**](docs/IntervalsApi.md#updateInterval) | **POST** /v2/interval/update | Update an interval
+*LineAttributesApi* | [**deleteAttributeType**](docs/LineAttributesApi.md#deleteAttributeType) | **POST** /v2/attribute_type/delete | Delete a line attribute type
+*LineAttributesApi* | [**deleteLineAttributes**](docs/LineAttributesApi.md#deleteLineAttributes) | **POST** /v2/line_attributes/delete | Remove attribute values from a line
+*LineAttributesApi* | [**searchAttributeTypes**](docs/LineAttributesApi.md#searchAttributeTypes) | **POST** /v2/attribute_type/search | Search line attribute types
+*LineAttributesApi* | [**searchLineAttributes**](docs/LineAttributesApi.md#searchLineAttributes) | **POST** /v2/line_attributes/search | Get the attribute values set on lines
+*LineAttributesApi* | [**searchLinesByAttribute**](docs/LineAttributesApi.md#searchLinesByAttribute) | **POST** /v2/line/search_by_attributes | Find lines by attribute value
+*LineAttributesApi* | [**setAttributeType**](docs/LineAttributesApi.md#setAttributeType) | **POST** /v2/attribute_type/set | Create or update a line attribute type
+*LineAttributesApi* | [**setLineAttributes**](docs/LineAttributesApi.md#setLineAttributes) | **POST** /v2/line_attributes/set | Set attribute values on a line
 *MachineGroupsApi* | [**searchDevices**](docs/MachineGroupsApi.md#searchDevices) | **POST** /v2/device/search | Search devices
 *MachineGroupsApi* | [**searchFactories**](docs/MachineGroupsApi.md#searchFactories) | **POST** /v2/factory/search | Search factories
 *MachineGroupsApi* | [**searchLines**](docs/MachineGroupsApi.md#searchLines) | **POST** /v2/line/search | Search production lines
@@ -350,6 +357,7 @@ Class | Method | HTTP request | Description
  - [AlertBound](docs/AlertBound.md)
  - [AlertKind](docs/AlertKind.md)
  - [AlertSubscription](docs/AlertSubscription.md)
+ - [AttributeType](docs/AttributeType.md)
  - [BatchMetadata](docs/BatchMetadata.md)
  - [BulkDeleteIntervals200Response](docs/BulkDeleteIntervals200Response.md)
  - [BulkDeleteQualityTestsRequest](docs/BulkDeleteQualityTestsRequest.md)
@@ -376,6 +384,7 @@ Class | Method | HTTP request | Description
  - [DashboardUsergroupsInner](docs/DashboardUsergroupsInner.md)
  - [DashboardVariable](docs/DashboardVariable.md)
  - [DeleteCalculatedMetricRequest](docs/DeleteCalculatedMetricRequest.md)
+ - [DeleteLineAttributesRequest](docs/DeleteLineAttributesRequest.md)
  - [DeleteMetricGroupRequest](docs/DeleteMetricGroupRequest.md)
  - [DeleteMetricIntervalTypeMappingRequest](docs/DeleteMetricIntervalTypeMappingRequest.md)
  - [DeleteMetricsRequest](docs/DeleteMetricsRequest.md)
@@ -399,6 +408,7 @@ Class | Method | HTTP request | Description
  - [IntervalTypeSet](docs/IntervalTypeSet.md)
  - [IntervalTypeWorkflowType](docs/IntervalTypeWorkflowType.md)
  - [Line](docs/Line.md)
+ - [LineAttribute](docs/LineAttribute.md)
  - [Machine](docs/Machine.md)
  - [MaintenanceWorkOrder](docs/MaintenanceWorkOrder.md)
  - [Match](docs/Match.md)
@@ -441,9 +451,13 @@ Class | Method | HTTP request | Description
  - [SearchDashboardsRequest](docs/SearchDashboardsRequest.md)
  - [SearchDevicesRequest](docs/SearchDevicesRequest.md)
  - [SearchIntervalTypeLineWorkflowsRequest](docs/SearchIntervalTypeLineWorkflowsRequest.md)
+ - [SearchLineAttributes200ResponseInner](docs/SearchLineAttributes200ResponseInner.md)
+ - [SearchLineAttributesRequest](docs/SearchLineAttributesRequest.md)
  - [SearchLines400Response](docs/SearchLines400Response.md)
  - [SearchLines409Response](docs/SearchLines409Response.md)
  - [SearchLines500Response](docs/SearchLines500Response.md)
+ - [SearchLinesByAttributeRequest](docs/SearchLinesByAttributeRequest.md)
+ - [SearchLinesByAttributeRequestConditionsInner](docs/SearchLinesByAttributeRequestConditionsInner.md)
  - [SearchMachinesRequest](docs/SearchMachinesRequest.md)
  - [SearchMaintenanceWorkOrdersRequest](docs/SearchMaintenanceWorkOrdersRequest.md)
  - [SearchMetricIntervalTypeMappingsRequest](docs/SearchMetricIntervalTypeMappingsRequest.md)
@@ -470,6 +484,7 @@ Class | Method | HTTP request | Description
  - [SetFactoryRequest](docs/SetFactoryRequest.md)
  - [SetIntervalTypeLineWorkflowsRequest](docs/SetIntervalTypeLineWorkflowsRequest.md)
  - [SetIntervalTypeLineWorkflowsRequestWorkflowsInner](docs/SetIntervalTypeLineWorkflowsRequestWorkflowsInner.md)
+ - [SetLineAttributesRequest](docs/SetLineAttributesRequest.md)
  - [SetLineRequest](docs/SetLineRequest.md)
  - [SetMachineRequest](docs/SetMachineRequest.md)
  - [SetMetricGroupLabelsRequest](docs/SetMetricGroupLabelsRequest.md)
