@@ -170,6 +170,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new oden.model.RunMetadata.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.ScheduledQuery.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.ScheduledQueryTask.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new oden.model.ScrapCode.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.ScrapYieldData.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.ScrapYieldSchema.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchAlertsRequest.CustomTypeAdapterFactory());
@@ -189,6 +190,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchProcessAiConfigRevisionsRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchScheduledQueriesRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchScheduledQueryTasksRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchScrapCodesRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchScrapYieldRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SearchWindowedMetricTemplateFunctionsRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SetAlertRequest.CustomTypeAdapterFactory());
@@ -211,6 +213,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SetOqlMacroRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SetPerformanceTargetRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SetProcessAiConfigRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new oden.model.SetScrapCodesRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new oden.model.SetScrapCodesRequestScrapCodesInner.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.SetScrapYieldRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.StateCategory.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new oden.model.StateCategoryDetail.CustomTypeAdapterFactory());

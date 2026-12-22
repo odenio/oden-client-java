@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-22T01:02:42.789689828Z[Etc/UTC]
+  - Build date: 2026-12-22T11:53:50.159773346Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -280,10 +280,16 @@ Class | Method | HTTP request | Description
 *QualityTestApi* | [**deleteQualityTest**](docs/QualityTestApi.md#deleteQualityTest) | **POST** /v2/quality_test/delete | Delete a quality test
 *QualityTestApi* | [**searchQualitySchemas**](docs/QualityTestApi.md#searchQualitySchemas) | **POST** /v2/quality_schema/search | Search quality schemas for a factory
 *QualityTestApi* | [**searchQualityTests**](docs/QualityTestApi.md#searchQualityTests) | **POST** /v2/quality_test/search | Search quality tests
+*QualityTestApi* | [**setQualitySchema**](docs/QualityTestApi.md#setQualitySchema) | **POST** /v2/quality_schema/set | Create or update an offline quality schema
 *QualityTestApi* | [**setQualityTest**](docs/QualityTestApi.md#setQualityTest) | **POST** /v2/quality_test/set | Create or update a quality test result
 *ScrapYieldDataApi* | [**deleteScrapYield**](docs/ScrapYieldDataApi.md#deleteScrapYield) | **POST** /v2/scrap_yield/delete | Delete a scrap/yield record
+*ScrapYieldDataApi* | [**deleteScrapYieldSchema**](docs/ScrapYieldDataApi.md#deleteScrapYieldSchema) | **POST** /v2/scrap_yield_schema/delete | Delete a factory&#39;s scrap/yield schema
+*ScrapYieldDataApi* | [**searchScrapCodes**](docs/ScrapYieldDataApi.md#searchScrapCodes) | **POST** /v2/scrap_code/search | Search a factory&#39;s scrap codes
 *ScrapYieldDataApi* | [**searchScrapYield**](docs/ScrapYieldDataApi.md#searchScrapYield) | **POST** /v2/scrap_yield/search | Search scrap/yield records
+*ScrapYieldDataApi* | [**searchScrapYieldSchemas**](docs/ScrapYieldDataApi.md#searchScrapYieldSchemas) | **POST** /v2/scrap_yield_schema/search | Get a factory&#39;s scrap/yield schema
+*ScrapYieldDataApi* | [**setScrapCodes**](docs/ScrapYieldDataApi.md#setScrapCodes) | **POST** /v2/scrap_codes/set | Create scrap codes for a factory
 *ScrapYieldDataApi* | [**setScrapYield**](docs/ScrapYieldDataApi.md#setScrapYield) | **POST** /v2/scrap_yield/set | Create or update a scrap/yield record
+*ScrapYieldDataApi* | [**setScrapYieldSchema**](docs/ScrapYieldDataApi.md#setScrapYieldSchema) | **POST** /v2/scrap_yield_schema/set | Create or update a factory&#39;s scrap/yield schema
 *StatesApi* | [**deleteStateCategory**](docs/StatesApi.md#deleteStateCategory) | **POST** /v2/state_category/delete | Delete a state category
 *StatesApi* | [**deleteStateReasons**](docs/StatesApi.md#deleteStateReasons) | **POST** /v2/state_reason/delete | Remove a state reason from one or more lines
 *StatesApi* | [**searchStateCategories**](docs/StatesApi.md#searchStateCategories) | **POST** /v2/state_category/search | Search state categories
@@ -377,6 +383,7 @@ Class | Method | HTTP request | Description
  - [ScheduledQuery](docs/ScheduledQuery.md)
  - [ScheduledQueryTask](docs/ScheduledQueryTask.md)
  - [ScheduledQueryTaskStatus](docs/ScheduledQueryTaskStatus.md)
+ - [ScrapCode](docs/ScrapCode.md)
  - [ScrapYieldData](docs/ScrapYieldData.md)
  - [ScrapYieldSchema](docs/ScrapYieldSchema.md)
  - [SearchAlertsRequest](docs/SearchAlertsRequest.md)
@@ -396,6 +403,7 @@ Class | Method | HTTP request | Description
  - [SearchProcessAiConfigRevisionsRequest](docs/SearchProcessAiConfigRevisionsRequest.md)
  - [SearchScheduledQueriesRequest](docs/SearchScheduledQueriesRequest.md)
  - [SearchScheduledQueryTasksRequest](docs/SearchScheduledQueryTasksRequest.md)
+ - [SearchScrapCodesRequest](docs/SearchScrapCodesRequest.md)
  - [SearchScrapYieldRequest](docs/SearchScrapYieldRequest.md)
  - [SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
  - [SetAlertRequest](docs/SetAlertRequest.md)
@@ -418,6 +426,8 @@ Class | Method | HTTP request | Description
  - [SetOqlMacroRequest](docs/SetOqlMacroRequest.md)
  - [SetPerformanceTargetRequest](docs/SetPerformanceTargetRequest.md)
  - [SetProcessAiConfigRequest](docs/SetProcessAiConfigRequest.md)
+ - [SetScrapCodesRequest](docs/SetScrapCodesRequest.md)
+ - [SetScrapCodesRequestScrapCodesInner](docs/SetScrapCodesRequestScrapCodesInner.md)
  - [SetScrapYieldRequest](docs/SetScrapYieldRequest.md)
  - [StateCategory](docs/StateCategory.md)
  - [StateCategoryDetail](docs/StateCategoryDetail.md)

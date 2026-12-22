@@ -49,9 +49,9 @@ import java.util.Set;
 import oden.JSON;
 
 /**
- * Scrap yield schema represents a factory&#39;s scrap/yield data ingestion configuration. 
+ * Scrap yield schema represents a factory&#39;s scrap/yield data ingestion configuration. The json paths are top-level keys of a scrap/yield record&#39;s &#x60;raw_data&#x60;. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T01:02:42.789689828Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:53:50.159773346Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class ScrapYieldSchema {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)
@@ -63,6 +63,11 @@ public class ScrapYieldSchema {
   @javax.annotation.Nullable
   private Factory factory;
 
+  public static final String SERIALIZED_NAME_SCRAP_JSON_PATH = "scrap_json_path";
+  @SerializedName(SERIALIZED_NAME_SCRAP_JSON_PATH)
+  @javax.annotation.Nullable
+  private String scrapJsonPath;
+
   public static final String SERIALIZED_NAME_SCRAP_CONVERSION_FACTOR = "scrap_conversion_factor";
   @SerializedName(SERIALIZED_NAME_SCRAP_CONVERSION_FACTOR)
   @javax.annotation.Nullable
@@ -73,6 +78,11 @@ public class ScrapYieldSchema {
   @javax.annotation.Nullable
   private Unit scrapUnit;
 
+  public static final String SERIALIZED_NAME_YIELD_JSON_PATH = "yield_json_path";
+  @SerializedName(SERIALIZED_NAME_YIELD_JSON_PATH)
+  @javax.annotation.Nullable
+  private String yieldJsonPath;
+
   public static final String SERIALIZED_NAME_YIELD_CONVERSION_FACTOR = "yield_conversion_factor";
   @SerializedName(SERIALIZED_NAME_YIELD_CONVERSION_FACTOR)
   @javax.annotation.Nullable
@@ -82,6 +92,11 @@ public class ScrapYieldSchema {
   @SerializedName(SERIALIZED_NAME_YIELD_UNIT)
   @javax.annotation.Nullable
   private Unit yieldUnit;
+
+  public static final String SERIALIZED_NAME_SCRAP_CODE_JSON_PATH = "scrap_code_json_path";
+  @SerializedName(SERIALIZED_NAME_SCRAP_CODE_JSON_PATH)
+  @javax.annotation.Nullable
+  private String scrapCodeJsonPath;
 
   public ScrapYieldSchema() {
   }
@@ -124,6 +139,25 @@ public class ScrapYieldSchema {
   }
 
 
+  public ScrapYieldSchema scrapJsonPath(@javax.annotation.Nullable String scrapJsonPath) {
+    this.scrapJsonPath = scrapJsonPath;
+    return this;
+  }
+
+  /**
+   * Top-level raw_data key holding the scrap amount.
+   * @return scrapJsonPath
+   */
+  @javax.annotation.Nullable
+  public String getScrapJsonPath() {
+    return scrapJsonPath;
+  }
+
+  public void setScrapJsonPath(@javax.annotation.Nullable String scrapJsonPath) {
+    this.scrapJsonPath = scrapJsonPath;
+  }
+
+
   public ScrapYieldSchema scrapConversionFactor(@javax.annotation.Nullable Double scrapConversionFactor) {
     this.scrapConversionFactor = scrapConversionFactor;
     return this;
@@ -159,6 +193,25 @@ public class ScrapYieldSchema {
 
   public void setScrapUnit(@javax.annotation.Nullable Unit scrapUnit) {
     this.scrapUnit = scrapUnit;
+  }
+
+
+  public ScrapYieldSchema yieldJsonPath(@javax.annotation.Nullable String yieldJsonPath) {
+    this.yieldJsonPath = yieldJsonPath;
+    return this;
+  }
+
+  /**
+   * Top-level raw_data key holding the yield amount.
+   * @return yieldJsonPath
+   */
+  @javax.annotation.Nullable
+  public String getYieldJsonPath() {
+    return yieldJsonPath;
+  }
+
+  public void setYieldJsonPath(@javax.annotation.Nullable String yieldJsonPath) {
+    this.yieldJsonPath = yieldJsonPath;
   }
 
 
@@ -200,6 +253,25 @@ public class ScrapYieldSchema {
   }
 
 
+  public ScrapYieldSchema scrapCodeJsonPath(@javax.annotation.Nullable String scrapCodeJsonPath) {
+    this.scrapCodeJsonPath = scrapCodeJsonPath;
+    return this;
+  }
+
+  /**
+   * Top-level raw_data key holding the scrap code; empty when unused.
+   * @return scrapCodeJsonPath
+   */
+  @javax.annotation.Nullable
+  public String getScrapCodeJsonPath() {
+    return scrapCodeJsonPath;
+  }
+
+  public void setScrapCodeJsonPath(@javax.annotation.Nullable String scrapCodeJsonPath) {
+    this.scrapCodeJsonPath = scrapCodeJsonPath;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -212,15 +284,18 @@ public class ScrapYieldSchema {
     ScrapYieldSchema scrapYieldSchema = (ScrapYieldSchema) o;
     return Objects.equals(this.id, scrapYieldSchema.id) &&
         Objects.equals(this.factory, scrapYieldSchema.factory) &&
+        Objects.equals(this.scrapJsonPath, scrapYieldSchema.scrapJsonPath) &&
         Objects.equals(this.scrapConversionFactor, scrapYieldSchema.scrapConversionFactor) &&
         Objects.equals(this.scrapUnit, scrapYieldSchema.scrapUnit) &&
+        Objects.equals(this.yieldJsonPath, scrapYieldSchema.yieldJsonPath) &&
         Objects.equals(this.yieldConversionFactor, scrapYieldSchema.yieldConversionFactor) &&
-        Objects.equals(this.yieldUnit, scrapYieldSchema.yieldUnit);
+        Objects.equals(this.yieldUnit, scrapYieldSchema.yieldUnit) &&
+        Objects.equals(this.scrapCodeJsonPath, scrapYieldSchema.scrapCodeJsonPath);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, factory, scrapConversionFactor, scrapUnit, yieldConversionFactor, yieldUnit);
+    return Objects.hash(id, factory, scrapJsonPath, scrapConversionFactor, scrapUnit, yieldJsonPath, yieldConversionFactor, yieldUnit, scrapCodeJsonPath);
   }
 
   @Override
@@ -229,10 +304,13 @@ public class ScrapYieldSchema {
     sb.append("class ScrapYieldSchema {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    factory: ").append(toIndentedString(factory)).append("\n");
+    sb.append("    scrapJsonPath: ").append(toIndentedString(scrapJsonPath)).append("\n");
     sb.append("    scrapConversionFactor: ").append(toIndentedString(scrapConversionFactor)).append("\n");
     sb.append("    scrapUnit: ").append(toIndentedString(scrapUnit)).append("\n");
+    sb.append("    yieldJsonPath: ").append(toIndentedString(yieldJsonPath)).append("\n");
     sb.append("    yieldConversionFactor: ").append(toIndentedString(yieldConversionFactor)).append("\n");
     sb.append("    yieldUnit: ").append(toIndentedString(yieldUnit)).append("\n");
+    sb.append("    scrapCodeJsonPath: ").append(toIndentedString(scrapCodeJsonPath)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -251,7 +329,7 @@ public class ScrapYieldSchema {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "factory", "scrap_conversion_factor", "scrap_unit", "yield_conversion_factor", "yield_unit"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "factory", "scrap_json_path", "scrap_conversion_factor", "scrap_unit", "yield_json_path", "yield_conversion_factor", "yield_unit", "scrap_code_json_path"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -285,13 +363,22 @@ public class ScrapYieldSchema {
       if (jsonObj.get("factory") != null && !jsonObj.get("factory").isJsonNull()) {
         Factory.validateJsonElement(jsonObj.get("factory"));
       }
+      if ((jsonObj.get("scrap_json_path") != null && !jsonObj.get("scrap_json_path").isJsonNull()) && !jsonObj.get("scrap_json_path").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scrap_json_path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scrap_json_path").toString()));
+      }
       // validate the optional field `scrap_unit`
       if (jsonObj.get("scrap_unit") != null && !jsonObj.get("scrap_unit").isJsonNull()) {
         Unit.validateJsonElement(jsonObj.get("scrap_unit"));
       }
+      if ((jsonObj.get("yield_json_path") != null && !jsonObj.get("yield_json_path").isJsonNull()) && !jsonObj.get("yield_json_path").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `yield_json_path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("yield_json_path").toString()));
+      }
       // validate the optional field `yield_unit`
       if (jsonObj.get("yield_unit") != null && !jsonObj.get("yield_unit").isJsonNull()) {
         Unit.validateJsonElement(jsonObj.get("yield_unit"));
+      }
+      if ((jsonObj.get("scrap_code_json_path") != null && !jsonObj.get("scrap_code_json_path").isJsonNull()) && !jsonObj.get("scrap_code_json_path").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scrap_code_json_path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scrap_code_json_path").toString()));
       }
   }
 

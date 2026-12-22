@@ -94,6 +94,20 @@ public class QualityTestApiTest {
     }
 
     /**
+     * Create or update an offline quality schema
+     *
+     * Creates or updates a quality schema, which defines the fields of the offline quality (lab) test results sent to &#x60;set_quality_test&#x60;. A factory can have several schemas; tests reference one by its &#x60;id&#x60;.  &#x60;schema&#x60; is a JSON array (or a string containing one) of field definitions, each an object with: - &#x60;name&#x60; (required, unique): the key in the test results - &#x60;type&#x60; (required): one of &#x60;string&#x60;, &#x60;integer&#x60;, &#x60;float&#x60;, &#x60;bool&#x60;,   &#x60;object&#x60;, &#x60;array&#x60; - &#x60;label&#x60;: display name; &#x60;required&#x60;, &#x60;identifier&#x60;: booleans   (&#x60;identifier&#x60; fields together identify a test)  **Create** (no &#x60;id&#x60;): &#x60;factory&#x60; and &#x60;schema&#x60; are required. If the factory already has a schema with the same &#x60;schema&#x60; and &#x60;description&#x60;, that one is returned instead of creating a duplicate.  **Update** (with &#x60;id&#x60;, the stringified integer returned on create): &#x60;factory&#x60; is still required and must be the schema&#39;s factory. Fields you omit keep their current value.  Requires an organization admin token and write access to the factory. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setQualitySchemaTest() throws ApiException {
+        QualitySchema qualitySchema = null;
+        QualitySchema response = api.setQualitySchema(qualitySchema);
+        // TODO: test validations
+    }
+
+    /**
      * Create or update a quality test result
      *
      * Create or update a Quality Test record: - To update &#x60;id&#x60; must be supplied. Only the supplied fields will be updated, the rest will remain unchanged. - If &#x60;id&#x60; is not supplied, a new &#x60;quality_test_record&#x60; will be created. 

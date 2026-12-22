@@ -28,10 +28,14 @@ import java.io.IOException;
 
 
 import oden.model.GenericError;
+import oden.model.ScrapCode;
+import oden.model.ScrapYieldSchema;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines409Response;
 import oden.model.SearchLines500Response;
+import oden.model.SearchScrapCodesRequest;
 import oden.model.SearchScrapYieldRequest;
+import oden.model.SetScrapCodesRequest;
 import oden.model.SetScrapYieldRequest;
 
 import java.lang.reflect.Type;
@@ -225,6 +229,308 @@ public class ScrapYieldDataApi {
         return localVarCall;
     }
     /**
+     * Build call for deleteScrapYieldSchema
+     * @param scrapYieldSchema  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The deleted schema. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteScrapYieldSchemaCall(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scrapYieldSchema;
+
+        // create path and map variables
+        String localVarPath = "/v2/scrap_yield_schema/delete";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteScrapYieldSchemaValidateBeforeCall(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scrapYieldSchema' is set
+        if (scrapYieldSchema == null) {
+            throw new ApiException("Missing the required parameter 'scrapYieldSchema' when calling deleteScrapYieldSchema(Async)");
+        }
+
+        return deleteScrapYieldSchemaCall(scrapYieldSchema, _callback);
+
+    }
+
+    /**
+     * Delete a factory&#39;s scrap/yield schema
+     * Deletes the factory&#39;s scrap/yield schema, identified by &#x60;factory&#x60; or by schema &#x60;id&#x60;. Scrap/yield records already sent are kept, but the factory has no schema to read new ones until another is set. Returns the deleted schema; deleting a factory with no schema is a 404.  Requires an organization admin token and write access to the factory. 
+     * @param scrapYieldSchema  (required)
+     * @return ScrapYieldSchema
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The deleted schema. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScrapYieldSchema deleteScrapYieldSchema(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema) throws ApiException {
+        ApiResponse<ScrapYieldSchema> localVarResp = deleteScrapYieldSchemaWithHttpInfo(scrapYieldSchema);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Delete a factory&#39;s scrap/yield schema
+     * Deletes the factory&#39;s scrap/yield schema, identified by &#x60;factory&#x60; or by schema &#x60;id&#x60;. Scrap/yield records already sent are kept, but the factory has no schema to read new ones until another is set. Returns the deleted schema; deleting a factory with no schema is a 404.  Requires an organization admin token and write access to the factory. 
+     * @param scrapYieldSchema  (required)
+     * @return ApiResponse&lt;ScrapYieldSchema&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The deleted schema. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ScrapYieldSchema> deleteScrapYieldSchemaWithHttpInfo(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema) throws ApiException {
+        okhttp3.Call localVarCall = deleteScrapYieldSchemaValidateBeforeCall(scrapYieldSchema, null);
+        Type localVarReturnType = new TypeToken<ScrapYieldSchema>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Delete a factory&#39;s scrap/yield schema (asynchronously)
+     * Deletes the factory&#39;s scrap/yield schema, identified by &#x60;factory&#x60; or by schema &#x60;id&#x60;. Scrap/yield records already sent are kept, but the factory has no schema to read new ones until another is set. Returns the deleted schema; deleting a factory with no schema is a 404.  Requires an organization admin token and write access to the factory. 
+     * @param scrapYieldSchema  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The deleted schema. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteScrapYieldSchemaAsync(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema, final ApiCallback<ScrapYieldSchema> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteScrapYieldSchemaValidateBeforeCall(scrapYieldSchema, _callback);
+        Type localVarReturnType = new TypeToken<ScrapYieldSchema>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for searchScrapCodes
+     * @param searchScrapCodesRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The matching scrap codes. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchScrapCodesCall(@javax.annotation.Nonnull SearchScrapCodesRequest searchScrapCodesRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = searchScrapCodesRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/scrap_code/search";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call searchScrapCodesValidateBeforeCall(@javax.annotation.Nonnull SearchScrapCodesRequest searchScrapCodesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'searchScrapCodesRequest' is set
+        if (searchScrapCodesRequest == null) {
+            throw new ApiException("Missing the required parameter 'searchScrapCodesRequest' when calling searchScrapCodes(Async)");
+        }
+
+        return searchScrapCodesCall(searchScrapCodesRequest, _callback);
+
+    }
+
+    /**
+     * Search a factory&#39;s scrap codes
+     * Lists the scrap codes (scrap reasons) defined for a factory, sorted by &#x60;code&#x60;. &#x60;factory&#x60; is required; optionally filter by exact &#x60;code&#x60; or &#x60;display_name&#x60;. Returns an empty list when nothing matches.  Requires read access to the factory. 
+     * @param searchScrapCodesRequest  (required)
+     * @return List&lt;ScrapCode&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The matching scrap codes. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public List<ScrapCode> searchScrapCodes(@javax.annotation.Nonnull SearchScrapCodesRequest searchScrapCodesRequest) throws ApiException {
+        ApiResponse<List<ScrapCode>> localVarResp = searchScrapCodesWithHttpInfo(searchScrapCodesRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Search a factory&#39;s scrap codes
+     * Lists the scrap codes (scrap reasons) defined for a factory, sorted by &#x60;code&#x60;. &#x60;factory&#x60; is required; optionally filter by exact &#x60;code&#x60; or &#x60;display_name&#x60;. Returns an empty list when nothing matches.  Requires read access to the factory. 
+     * @param searchScrapCodesRequest  (required)
+     * @return ApiResponse&lt;List&lt;ScrapCode&gt;&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The matching scrap codes. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<List<ScrapCode>> searchScrapCodesWithHttpInfo(@javax.annotation.Nonnull SearchScrapCodesRequest searchScrapCodesRequest) throws ApiException {
+        okhttp3.Call localVarCall = searchScrapCodesValidateBeforeCall(searchScrapCodesRequest, null);
+        Type localVarReturnType = new TypeToken<List<ScrapCode>>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Search a factory&#39;s scrap codes (asynchronously)
+     * Lists the scrap codes (scrap reasons) defined for a factory, sorted by &#x60;code&#x60;. &#x60;factory&#x60; is required; optionally filter by exact &#x60;code&#x60; or &#x60;display_name&#x60;. Returns an empty list when nothing matches.  Requires read access to the factory. 
+     * @param searchScrapCodesRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The matching scrap codes. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchScrapCodesAsync(@javax.annotation.Nonnull SearchScrapCodesRequest searchScrapCodesRequest, final ApiCallback<List<ScrapCode>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = searchScrapCodesValidateBeforeCall(searchScrapCodesRequest, _callback);
+        Type localVarReturnType = new TypeToken<List<ScrapCode>>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for searchScrapYield
      * @param searchScrapYieldRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -369,6 +675,308 @@ public class ScrapYieldDataApi {
 
         okhttp3.Call localVarCall = searchScrapYieldValidateBeforeCall(searchScrapYieldRequest, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for searchScrapYieldSchemas
+     * @param scrapYieldSchema  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The factory&#39;s schema, or an empty list if it has none. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchScrapYieldSchemasCall(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scrapYieldSchema;
+
+        // create path and map variables
+        String localVarPath = "/v2/scrap_yield_schema/search";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call searchScrapYieldSchemasValidateBeforeCall(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scrapYieldSchema' is set
+        if (scrapYieldSchema == null) {
+            throw new ApiException("Missing the required parameter 'scrapYieldSchema' when calling searchScrapYieldSchemas(Async)");
+        }
+
+        return searchScrapYieldSchemasCall(scrapYieldSchema, _callback);
+
+    }
+
+    /**
+     * Get a factory&#39;s scrap/yield schema
+     * Returns the scrap/yield schema that tells Oden how to read the &#x60;raw_data&#x60; of scrap/yield records sent to &#x60;set_scrap_yield&#x60;. A factory has at most one active schema.  Identify it by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) or by the schema &#x60;id&#x60;. Searching by factory returns an empty list when the factory has no schema; an unknown schema &#x60;id&#x60; is a 404.  Requires read access to the factory. 
+     * @param scrapYieldSchema  (required)
+     * @return List&lt;ScrapYieldSchema&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The factory&#39;s schema, or an empty list if it has none. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public List<ScrapYieldSchema> searchScrapYieldSchemas(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema) throws ApiException {
+        ApiResponse<List<ScrapYieldSchema>> localVarResp = searchScrapYieldSchemasWithHttpInfo(scrapYieldSchema);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Get a factory&#39;s scrap/yield schema
+     * Returns the scrap/yield schema that tells Oden how to read the &#x60;raw_data&#x60; of scrap/yield records sent to &#x60;set_scrap_yield&#x60;. A factory has at most one active schema.  Identify it by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) or by the schema &#x60;id&#x60;. Searching by factory returns an empty list when the factory has no schema; an unknown schema &#x60;id&#x60; is a 404.  Requires read access to the factory. 
+     * @param scrapYieldSchema  (required)
+     * @return ApiResponse&lt;List&lt;ScrapYieldSchema&gt;&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The factory&#39;s schema, or an empty list if it has none. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<List<ScrapYieldSchema>> searchScrapYieldSchemasWithHttpInfo(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema) throws ApiException {
+        okhttp3.Call localVarCall = searchScrapYieldSchemasValidateBeforeCall(scrapYieldSchema, null);
+        Type localVarReturnType = new TypeToken<List<ScrapYieldSchema>>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Get a factory&#39;s scrap/yield schema (asynchronously)
+     * Returns the scrap/yield schema that tells Oden how to read the &#x60;raw_data&#x60; of scrap/yield records sent to &#x60;set_scrap_yield&#x60;. A factory has at most one active schema.  Identify it by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) or by the schema &#x60;id&#x60;. Searching by factory returns an empty list when the factory has no schema; an unknown schema &#x60;id&#x60; is a 404.  Requires read access to the factory. 
+     * @param scrapYieldSchema  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The factory&#39;s schema, or an empty list if it has none. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call searchScrapYieldSchemasAsync(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema, final ApiCallback<List<ScrapYieldSchema>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = searchScrapYieldSchemasValidateBeforeCall(scrapYieldSchema, _callback);
+        Type localVarReturnType = new TypeToken<List<ScrapYieldSchema>>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setScrapCodes
+     * @param setScrapCodesRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Every requested code as stored, in request order. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setScrapCodesCall(@javax.annotation.Nonnull SetScrapCodesRequest setScrapCodesRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = setScrapCodesRequest;
+
+        // create path and map variables
+        String localVarPath = "/v2/scrap_codes/set";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setScrapCodesValidateBeforeCall(@javax.annotation.Nonnull SetScrapCodesRequest setScrapCodesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'setScrapCodesRequest' is set
+        if (setScrapCodesRequest == null) {
+            throw new ApiException("Missing the required parameter 'setScrapCodesRequest' when calling setScrapCodes(Async)");
+        }
+
+        return setScrapCodesCall(setScrapCodesRequest, _callback);
+
+    }
+
+    /**
+     * Create scrap codes for a factory
+     * Ensures each listed scrap code exists in the factory, creating the missing ones. Idempotent: a code that already exists is returned as it is, and its &#x60;display_name&#x60; is NOT changed (renaming existing codes is not supported). Codes not in the list are left alone.  &#x60;factory&#x60; and at least one entry in &#x60;scrap_codes&#x60; are required; each entry needs a non-empty &#x60;code&#x60;, unique within the request (at most 500 per call). The scrap code values in scrap/yield &#x60;raw_data&#x60; (see &#x60;scrap_code_json_path&#x60; on the factory&#39;s scrap/yield schema) refer to &#x60;code&#x60;.  Requires an organization admin token and write access to the factory. 
+     * @param setScrapCodesRequest  (required)
+     * @return List&lt;ScrapCode&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Every requested code as stored, in request order. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public List<ScrapCode> setScrapCodes(@javax.annotation.Nonnull SetScrapCodesRequest setScrapCodesRequest) throws ApiException {
+        ApiResponse<List<ScrapCode>> localVarResp = setScrapCodesWithHttpInfo(setScrapCodesRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create scrap codes for a factory
+     * Ensures each listed scrap code exists in the factory, creating the missing ones. Idempotent: a code that already exists is returned as it is, and its &#x60;display_name&#x60; is NOT changed (renaming existing codes is not supported). Codes not in the list are left alone.  &#x60;factory&#x60; and at least one entry in &#x60;scrap_codes&#x60; are required; each entry needs a non-empty &#x60;code&#x60;, unique within the request (at most 500 per call). The scrap code values in scrap/yield &#x60;raw_data&#x60; (see &#x60;scrap_code_json_path&#x60; on the factory&#39;s scrap/yield schema) refer to &#x60;code&#x60;.  Requires an organization admin token and write access to the factory. 
+     * @param setScrapCodesRequest  (required)
+     * @return ApiResponse&lt;List&lt;ScrapCode&gt;&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Every requested code as stored, in request order. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<List<ScrapCode>> setScrapCodesWithHttpInfo(@javax.annotation.Nonnull SetScrapCodesRequest setScrapCodesRequest) throws ApiException {
+        okhttp3.Call localVarCall = setScrapCodesValidateBeforeCall(setScrapCodesRequest, null);
+        Type localVarReturnType = new TypeToken<List<ScrapCode>>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create scrap codes for a factory (asynchronously)
+     * Ensures each listed scrap code exists in the factory, creating the missing ones. Idempotent: a code that already exists is returned as it is, and its &#x60;display_name&#x60; is NOT changed (renaming existing codes is not supported). Codes not in the list are left alone.  &#x60;factory&#x60; and at least one entry in &#x60;scrap_codes&#x60; are required; each entry needs a non-empty &#x60;code&#x60;, unique within the request (at most 500 per call). The scrap code values in scrap/yield &#x60;raw_data&#x60; (see &#x60;scrap_code_json_path&#x60; on the factory&#39;s scrap/yield schema) refer to &#x60;code&#x60;.  Requires an organization admin token and write access to the factory. 
+     * @param setScrapCodesRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Every requested code as stored, in request order. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setScrapCodesAsync(@javax.annotation.Nonnull SetScrapCodesRequest setScrapCodesRequest, final ApiCallback<List<ScrapCode>> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setScrapCodesValidateBeforeCall(setScrapCodesRequest, _callback);
+        Type localVarReturnType = new TypeToken<List<ScrapCode>>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
@@ -524,6 +1132,157 @@ public class ScrapYieldDataApi {
 
         okhttp3.Call localVarCall = setScrapYieldValidateBeforeCall(setScrapYieldRequest, pattern, _callback);
         localVarApiClient.executeAsync(localVarCall, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setScrapYieldSchema
+     * @param scrapYieldSchema  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The schema after set. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setScrapYieldSchemaCall(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scrapYieldSchema;
+
+        // create path and map variables
+        String localVarPath = "/v2/scrap_yield_schema/set";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "APIKeyAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setScrapYieldSchemaValidateBeforeCall(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scrapYieldSchema' is set
+        if (scrapYieldSchema == null) {
+            throw new ApiException("Missing the required parameter 'scrapYieldSchema' when calling setScrapYieldSchema(Async)");
+        }
+
+        return setScrapYieldSchemaCall(scrapYieldSchema, _callback);
+
+    }
+
+    /**
+     * Create or update a factory&#39;s scrap/yield schema
+     * Configures how scrap/yield &#x60;raw_data&#x60; is read for a factory. A factory has at most one schema, so this is an upsert keyed on the factory.  - &#x60;scrap_json_path&#x60; / &#x60;yield_json_path&#x60;: the top-level key in   &#x60;raw_data&#x60; holding the scrap / yield amount, e.g. &#x60;scrap&#x60; for   &#x60;{\&quot;scrap\&quot;: 12.5, \&quot;yield\&quot;: 300}&#x60;. This is a plain key name, not a   JSONPath expression (no &#x60;$.&#x60;), and nested keys are not supported. - &#x60;scrap_code_json_path&#x60;: optional top-level key holding the scrap code   (reason); send an empty string to clear it. - &#x60;scrap_conversion_factor&#x60; / &#x60;yield_conversion_factor&#x60;: multipliers   (greater than 0) applied to the raw amounts. - &#x60;scrap_unit&#x60; / &#x60;yield_unit&#x60;: the unit of the converted amounts, by   &#x60;id&#x60;. Unit ids are not validated against the unit catalog.  **Create** (the factory has no schema yet): &#x60;factory&#x60; and every field above except &#x60;scrap_code_json_path&#x60; are required.  **Update** (the factory already has a schema, or &#x60;id&#x60; is given): fields you omit keep their current value. A schema cannot be moved to another factory. Sending the current values again is a no-op.  Requires an organization admin token and write access to the factory. 
+     * @param scrapYieldSchema  (required)
+     * @return ScrapYieldSchema
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The schema after set. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScrapYieldSchema setScrapYieldSchema(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema) throws ApiException {
+        ApiResponse<ScrapYieldSchema> localVarResp = setScrapYieldSchemaWithHttpInfo(scrapYieldSchema);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create or update a factory&#39;s scrap/yield schema
+     * Configures how scrap/yield &#x60;raw_data&#x60; is read for a factory. A factory has at most one schema, so this is an upsert keyed on the factory.  - &#x60;scrap_json_path&#x60; / &#x60;yield_json_path&#x60;: the top-level key in   &#x60;raw_data&#x60; holding the scrap / yield amount, e.g. &#x60;scrap&#x60; for   &#x60;{\&quot;scrap\&quot;: 12.5, \&quot;yield\&quot;: 300}&#x60;. This is a plain key name, not a   JSONPath expression (no &#x60;$.&#x60;), and nested keys are not supported. - &#x60;scrap_code_json_path&#x60;: optional top-level key holding the scrap code   (reason); send an empty string to clear it. - &#x60;scrap_conversion_factor&#x60; / &#x60;yield_conversion_factor&#x60;: multipliers   (greater than 0) applied to the raw amounts. - &#x60;scrap_unit&#x60; / &#x60;yield_unit&#x60;: the unit of the converted amounts, by   &#x60;id&#x60;. Unit ids are not validated against the unit catalog.  **Create** (the factory has no schema yet): &#x60;factory&#x60; and every field above except &#x60;scrap_code_json_path&#x60; are required.  **Update** (the factory already has a schema, or &#x60;id&#x60; is given): fields you omit keep their current value. A schema cannot be moved to another factory. Sending the current values again is a no-op.  Requires an organization admin token and write access to the factory. 
+     * @param scrapYieldSchema  (required)
+     * @return ApiResponse&lt;ScrapYieldSchema&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The schema after set. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<ScrapYieldSchema> setScrapYieldSchemaWithHttpInfo(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema) throws ApiException {
+        okhttp3.Call localVarCall = setScrapYieldSchemaValidateBeforeCall(scrapYieldSchema, null);
+        Type localVarReturnType = new TypeToken<ScrapYieldSchema>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create or update a factory&#39;s scrap/yield schema (asynchronously)
+     * Configures how scrap/yield &#x60;raw_data&#x60; is read for a factory. A factory has at most one schema, so this is an upsert keyed on the factory.  - &#x60;scrap_json_path&#x60; / &#x60;yield_json_path&#x60;: the top-level key in   &#x60;raw_data&#x60; holding the scrap / yield amount, e.g. &#x60;scrap&#x60; for   &#x60;{\&quot;scrap\&quot;: 12.5, \&quot;yield\&quot;: 300}&#x60;. This is a plain key name, not a   JSONPath expression (no &#x60;$.&#x60;), and nested keys are not supported. - &#x60;scrap_code_json_path&#x60;: optional top-level key holding the scrap code   (reason); send an empty string to clear it. - &#x60;scrap_conversion_factor&#x60; / &#x60;yield_conversion_factor&#x60;: multipliers   (greater than 0) applied to the raw amounts. - &#x60;scrap_unit&#x60; / &#x60;yield_unit&#x60;: the unit of the converted amounts, by   &#x60;id&#x60;. Unit ids are not validated against the unit catalog.  **Create** (the factory has no schema yet): &#x60;factory&#x60; and every field above except &#x60;scrap_code_json_path&#x60; are required.  **Update** (the factory already has a schema, or &#x60;id&#x60; is given): fields you omit keep their current value. A schema cannot be moved to another factory. Sending the current values again is a no-op.  Requires an organization admin token and write access to the factory. 
+     * @param scrapYieldSchema  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The schema after set. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The request is malformed. Either one of the input parameters is invalid (ParameterError body), or this endpoint does not support the combination of inputs supplied (GenericError body, error message prefixed \&quot;Unimplemented:\&quot;).  </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> User has provided either no credentials or invalid credentials </td><td>  -  </td></tr>
+        <tr><td> 403 </td><td> User has provided valid credentials but is not authorized to access the entity  </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Entity not found </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> A {match: \&quot;unique\&quot;} was requested, but multiple entities matched the search parameters.  </td><td>  -  </td></tr>
+        <tr><td> 500 </td><td> An internal server error has occurred. If reporting the error to Oden, include the ID returned in this response to aid in debugging.  </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setScrapYieldSchemaAsync(@javax.annotation.Nonnull ScrapYieldSchema scrapYieldSchema, final ApiCallback<ScrapYieldSchema> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setScrapYieldSchemaValidateBeforeCall(scrapYieldSchema, _callback);
+        Type localVarReturnType = new TypeToken<ScrapYieldSchema>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
 }

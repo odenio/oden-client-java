@@ -55,7 +55,7 @@ import oden.JSON;
 /**
  * A calculated metric: &#x60;formula&#x60; evaluated over &#x60;components&#x60;, each bound to a metric on a machine of the same line. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T01:02:42.789689828Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-22T11:53:50.159773346Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class CalculatedMetric {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)

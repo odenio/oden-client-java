@@ -15,10 +15,14 @@ package oden.api;
 
 import oden.ApiException;
 import oden.model.GenericError;
+import oden.model.ScrapCode;
+import oden.model.ScrapYieldSchema;
 import oden.model.SearchLines400Response;
 import oden.model.SearchLines409Response;
 import oden.model.SearchLines500Response;
+import oden.model.SearchScrapCodesRequest;
 import oden.model.SearchScrapYieldRequest;
+import oden.model.SetScrapCodesRequest;
 import oden.model.SetScrapYieldRequest;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -51,6 +55,34 @@ public class ScrapYieldDataApiTest {
     }
 
     /**
+     * Delete a factory&#39;s scrap/yield schema
+     *
+     * Deletes the factory&#39;s scrap/yield schema, identified by &#x60;factory&#x60; or by schema &#x60;id&#x60;. Scrap/yield records already sent are kept, but the factory has no schema to read new ones until another is set. Returns the deleted schema; deleting a factory with no schema is a 404.  Requires an organization admin token and write access to the factory. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteScrapYieldSchemaTest() throws ApiException {
+        ScrapYieldSchema scrapYieldSchema = null;
+        ScrapYieldSchema response = api.deleteScrapYieldSchema(scrapYieldSchema);
+        // TODO: test validations
+    }
+
+    /**
+     * Search a factory&#39;s scrap codes
+     *
+     * Lists the scrap codes (scrap reasons) defined for a factory, sorted by &#x60;code&#x60;. &#x60;factory&#x60; is required; optionally filter by exact &#x60;code&#x60; or &#x60;display_name&#x60;. Returns an empty list when nothing matches.  Requires read access to the factory. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void searchScrapCodesTest() throws ApiException {
+        SearchScrapCodesRequest searchScrapCodesRequest = null;
+        List<ScrapCode> response = api.searchScrapCodes(searchScrapCodesRequest);
+        // TODO: test validations
+    }
+
+    /**
      * Search scrap/yield records
      *
      * Searches for scrap/yield records for a given Interval 
@@ -61,6 +93,34 @@ public class ScrapYieldDataApiTest {
     public void searchScrapYieldTest() throws ApiException {
         SearchScrapYieldRequest searchScrapYieldRequest = null;
         api.searchScrapYield(searchScrapYieldRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Get a factory&#39;s scrap/yield schema
+     *
+     * Returns the scrap/yield schema that tells Oden how to read the &#x60;raw_data&#x60; of scrap/yield records sent to &#x60;set_scrap_yield&#x60;. A factory has at most one active schema.  Identify it by &#x60;factory&#x60; (by &#x60;id&#x60; or &#x60;name&#x60;) or by the schema &#x60;id&#x60;. Searching by factory returns an empty list when the factory has no schema; an unknown schema &#x60;id&#x60; is a 404.  Requires read access to the factory. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void searchScrapYieldSchemasTest() throws ApiException {
+        ScrapYieldSchema scrapYieldSchema = null;
+        List<ScrapYieldSchema> response = api.searchScrapYieldSchemas(scrapYieldSchema);
+        // TODO: test validations
+    }
+
+    /**
+     * Create scrap codes for a factory
+     *
+     * Ensures each listed scrap code exists in the factory, creating the missing ones. Idempotent: a code that already exists is returned as it is, and its &#x60;display_name&#x60; is NOT changed (renaming existing codes is not supported). Codes not in the list are left alone.  &#x60;factory&#x60; and at least one entry in &#x60;scrap_codes&#x60; are required; each entry needs a non-empty &#x60;code&#x60;, unique within the request (at most 500 per call). The scrap code values in scrap/yield &#x60;raw_data&#x60; (see &#x60;scrap_code_json_path&#x60; on the factory&#39;s scrap/yield schema) refer to &#x60;code&#x60;.  Requires an organization admin token and write access to the factory. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setScrapCodesTest() throws ApiException {
+        SetScrapCodesRequest setScrapCodesRequest = null;
+        List<ScrapCode> response = api.setScrapCodes(setScrapCodesRequest);
         // TODO: test validations
     }
 
@@ -76,6 +136,20 @@ public class ScrapYieldDataApiTest {
         SetScrapYieldRequest setScrapYieldRequest = null;
         String pattern = null;
         api.setScrapYield(setScrapYieldRequest, pattern);
+        // TODO: test validations
+    }
+
+    /**
+     * Create or update a factory&#39;s scrap/yield schema
+     *
+     * Configures how scrap/yield &#x60;raw_data&#x60; is read for a factory. A factory has at most one schema, so this is an upsert keyed on the factory.  - &#x60;scrap_json_path&#x60; / &#x60;yield_json_path&#x60;: the top-level key in   &#x60;raw_data&#x60; holding the scrap / yield amount, e.g. &#x60;scrap&#x60; for   &#x60;{\&quot;scrap\&quot;: 12.5, \&quot;yield\&quot;: 300}&#x60;. This is a plain key name, not a   JSONPath expression (no &#x60;$.&#x60;), and nested keys are not supported. - &#x60;scrap_code_json_path&#x60;: optional top-level key holding the scrap code   (reason); send an empty string to clear it. - &#x60;scrap_conversion_factor&#x60; / &#x60;yield_conversion_factor&#x60;: multipliers   (greater than 0) applied to the raw amounts. - &#x60;scrap_unit&#x60; / &#x60;yield_unit&#x60;: the unit of the converted amounts, by   &#x60;id&#x60;. Unit ids are not validated against the unit catalog.  **Create** (the factory has no schema yet): &#x60;factory&#x60; and every field above except &#x60;scrap_code_json_path&#x60; are required.  **Update** (the factory already has a schema, or &#x60;id&#x60; is given): fields you omit keep their current value. A schema cannot be moved to another factory. Sending the current values again is a no-op.  Requires an organization admin token and write access to the factory. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void setScrapYieldSchemaTest() throws ApiException {
+        ScrapYieldSchema scrapYieldSchema = null;
+        ScrapYieldSchema response = api.setScrapYieldSchema(scrapYieldSchema);
         // TODO: test validations
     }
 

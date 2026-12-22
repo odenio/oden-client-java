@@ -57,6 +57,14 @@ public class ScrapYieldSchemaTest {
     }
 
     /**
+     * Test the property 'scrapJsonPath'
+     */
+    @Test
+    public void scrapJsonPathTest() {
+        // TODO: test scrapJsonPath
+    }
+
+    /**
      * Test the property 'scrapConversionFactor'
      */
     @Test
@@ -73,6 +81,14 @@ public class ScrapYieldSchemaTest {
     }
 
     /**
+     * Test the property 'yieldJsonPath'
+     */
+    @Test
+    public void yieldJsonPathTest() {
+        // TODO: test yieldJsonPath
+    }
+
+    /**
      * Test the property 'yieldConversionFactor'
      */
     @Test
@@ -86,6 +102,14 @@ public class ScrapYieldSchemaTest {
     @Test
     public void yieldUnitTest() {
         // TODO: test yieldUnit
+    }
+
+    /**
+     * Test the property 'scrapCodeJsonPath'
+     */
+    @Test
+    public void scrapCodeJsonPathTest() {
+        // TODO: test scrapCodeJsonPath
     }
 
 }
