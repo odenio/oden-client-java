@@ -49,7 +49,7 @@ import oden.JSON;
 /**
  * Filters for a factory&#39;s scrap codes. &#x60;factory&#x60; is required.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:18:19.304523155Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:07:32.365219871Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class SearchScrapCodesRequest {
   public static final String SERIALIZED_NAME_FACTORY = "factory";
   @SerializedName(SERIALIZED_NAME_FACTORY)

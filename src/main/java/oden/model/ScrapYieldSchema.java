@@ -51,7 +51,7 @@ import oden.JSON;
 /**
  * Scrap yield schema represents a factory&#39;s scrap/yield data ingestion configuration. The json paths are top-level keys of a scrap/yield record&#39;s &#x60;raw_data&#x60;. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:18:19.304523155Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:07:32.365219871Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class ScrapYieldSchema {
   public static final String SERIALIZED_NAME_ID = "id";
   @SerializedName(SERIALIZED_NAME_ID)

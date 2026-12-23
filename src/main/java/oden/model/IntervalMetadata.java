@@ -66,7 +66,7 @@ import com.google.gson.JsonParseException;
 
 import oden.JSON;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:18:19.304523155Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:07:32.365219871Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class IntervalMetadata extends AbstractOpenApiSchema {
     private static final Logger log = Logger.getLogger(IntervalMetadata.class.getName());
 

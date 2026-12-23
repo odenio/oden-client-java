@@ -52,7 +52,7 @@ import oden.JSON;
 /**
  * Change the existing reason &#x60;name&#x60; under &#x60;category&#x60; on every line in &#x60;lines&#x60;. At least one of &#x60;new_name&#x60; and &#x60;active&#x60; is required. 
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T18:18:19.304523155Z[Etc/UTC]", comments = "Generator version: 7.23.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T19:07:32.365219871Z[Etc/UTC]", comments = "Generator version: 7.23.0")
 public class UpdateStateReasonsRequest {
   public static final String SERIALIZED_NAME_LINES = "lines";
   @SerializedName(SERIALIZED_NAME_LINES)
