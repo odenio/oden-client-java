@@ -26,6 +26,8 @@ docs/CalculatedMetricsApi.md
 docs/CloneDashboardRequest.md
 docs/CreateDashboardModuleRequest.md
 docs/CreateDashboardRequest.md
+docs/CreateFactoryUserRequest.md
+docs/CreateUserRequest.md
 docs/CustomMetadata.md
 docs/Dashboard.md
 docs/DashboardColumnSpec.md
@@ -50,6 +52,7 @@ docs/DeleteMetricsRequest.md
 docs/DeleteShiftGroup200Response.md
 docs/DeleteShiftGroupRequest.md
 docs/DeleteStateReasonsRequest.md
+docs/DeleteUser200Response.md
 docs/Device.md
 docs/DeviceTags.md
 docs/DeviceTagsDevice.md
@@ -149,6 +152,7 @@ docs/SearchScrapYieldRequest.md
 docs/SearchShiftGroupsRequest.md
 docs/SearchUnmappedTagsRequest.md
 docs/SearchUnmappedTagsRequestDevicesInner.md
+docs/SearchUsersRequest.md
 docs/SearchWindowedMetricTemplateFunctionsRequest.md
 docs/SetActionSchemaRequest.md
 docs/SetAlertRequest.md
@@ -198,7 +202,13 @@ docs/TurbineApi.md
 docs/Unit.md
 docs/UpdateDashboardModuleRequest.md
 docs/UpdateDashboardRequest.md
+docs/UpdateFactoryUserRequest.md
 docs/UpdateStateReasonsRequest.md
+docs/UpdateUserRequest.md
+docs/User.md
+docs/UserTeam.md
+docs/UserType.md
+docs/UsersApi.md
 docs/WindowedMetric.md
 docs/WindowedMetricSourceMetricsInner.md
 docs/WindowedMetricTemplateFunction.md
@@ -248,6 +258,7 @@ src/main/java/oden/api/ShiftsApi.java
 src/main/java/oden/api/StatesApi.java
 src/main/java/oden/api/TargetsApi.java
 src/main/java/oden/api/TurbineApi.java
+src/main/java/oden/api/UsersApi.java
 src/main/java/oden/api/WindowedMetricsApi.java
 src/main/java/oden/auth/ApiKeyAuth.java
 src/main/java/oden/auth/Authentication.java
@@ -271,6 +282,8 @@ src/main/java/oden/model/CalculatedMetric.java
 src/main/java/oden/model/CloneDashboardRequest.java
 src/main/java/oden/model/CreateDashboardModuleRequest.java
 src/main/java/oden/model/CreateDashboardRequest.java
+src/main/java/oden/model/CreateFactoryUserRequest.java
+src/main/java/oden/model/CreateUserRequest.java
 src/main/java/oden/model/CustomMetadata.java
 src/main/java/oden/model/Dashboard.java
 src/main/java/oden/model/DashboardColumnSpec.java
@@ -294,6 +307,7 @@ src/main/java/oden/model/DeleteMetricsRequest.java
 src/main/java/oden/model/DeleteShiftGroup200Response.java
 src/main/java/oden/model/DeleteShiftGroupRequest.java
 src/main/java/oden/model/DeleteStateReasonsRequest.java
+src/main/java/oden/model/DeleteUser200Response.java
 src/main/java/oden/model/Device.java
 src/main/java/oden/model/DeviceTags.java
 src/main/java/oden/model/DeviceTagsDevice.java
@@ -379,6 +393,7 @@ src/main/java/oden/model/SearchScrapYieldRequest.java
 src/main/java/oden/model/SearchShiftGroupsRequest.java
 src/main/java/oden/model/SearchUnmappedTagsRequest.java
 src/main/java/oden/model/SearchUnmappedTagsRequestDevicesInner.java
+src/main/java/oden/model/SearchUsersRequest.java
 src/main/java/oden/model/SearchWindowedMetricTemplateFunctionsRequest.java
 src/main/java/oden/model/SetActionSchemaRequest.java
 src/main/java/oden/model/SetAlertRequest.java
@@ -424,7 +439,12 @@ src/main/java/oden/model/Target.java
 src/main/java/oden/model/Unit.java
 src/main/java/oden/model/UpdateDashboardModuleRequest.java
 src/main/java/oden/model/UpdateDashboardRequest.java
+src/main/java/oden/model/UpdateFactoryUserRequest.java
 src/main/java/oden/model/UpdateStateReasonsRequest.java
+src/main/java/oden/model/UpdateUserRequest.java
+src/main/java/oden/model/User.java
+src/main/java/oden/model/UserTeam.java
+src/main/java/oden/model/UserType.java
 src/main/java/oden/model/WindowedMetric.java
 src/main/java/oden/model/WindowedMetricSourceMetricsInner.java
 src/main/java/oden/model/WindowedMetricTemplateFunction.java
@@ -451,6 +471,7 @@ src/test/java/oden/api/ShiftsApiTest.java
 src/test/java/oden/api/StatesApiTest.java
 src/test/java/oden/api/TargetsApiTest.java
 src/test/java/oden/api/TurbineApiTest.java
+src/test/java/oden/api/UsersApiTest.java
 src/test/java/oden/api/WindowedMetricsApiTest.java
 src/test/java/oden/model/ActionSchemaRevisionTest.java
 src/test/java/oden/model/ActionSchemaTest.java
@@ -469,6 +490,8 @@ src/test/java/oden/model/CalculatedMetricTest.java
 src/test/java/oden/model/CloneDashboardRequestTest.java
 src/test/java/oden/model/CreateDashboardModuleRequestTest.java
 src/test/java/oden/model/CreateDashboardRequestTest.java
+src/test/java/oden/model/CreateFactoryUserRequestTest.java
+src/test/java/oden/model/CreateUserRequestTest.java
 src/test/java/oden/model/CustomMetadataTest.java
 src/test/java/oden/model/DashboardColumnSpecTest.java
 src/test/java/oden/model/DashboardExecuteFiltersCustomIntervalsInnerTest.java
@@ -492,6 +515,7 @@ src/test/java/oden/model/DeleteMetricsRequestTest.java
 src/test/java/oden/model/DeleteShiftGroup200ResponseTest.java
 src/test/java/oden/model/DeleteShiftGroupRequestTest.java
 src/test/java/oden/model/DeleteStateReasonsRequestTest.java
+src/test/java/oden/model/DeleteUser200ResponseTest.java
 src/test/java/oden/model/DeviceTagsDeviceTest.java
 src/test/java/oden/model/DeviceTagsTest.java
 src/test/java/oden/model/DeviceTest.java
@@ -577,6 +601,7 @@ src/test/java/oden/model/SearchScrapYieldRequestTest.java
 src/test/java/oden/model/SearchShiftGroupsRequestTest.java
 src/test/java/oden/model/SearchUnmappedTagsRequestDevicesInnerTest.java
 src/test/java/oden/model/SearchUnmappedTagsRequestTest.java
+src/test/java/oden/model/SearchUsersRequestTest.java
 src/test/java/oden/model/SearchWindowedMetricTemplateFunctionsRequestTest.java
 src/test/java/oden/model/SetActionSchemaRequestTest.java
 src/test/java/oden/model/SetAlertRequestSubscriptionsTest.java
@@ -622,7 +647,12 @@ src/test/java/oden/model/TargetTest.java
 src/test/java/oden/model/UnitTest.java
 src/test/java/oden/model/UpdateDashboardModuleRequestTest.java
 src/test/java/oden/model/UpdateDashboardRequestTest.java
+src/test/java/oden/model/UpdateFactoryUserRequestTest.java
 src/test/java/oden/model/UpdateStateReasonsRequestTest.java
+src/test/java/oden/model/UpdateUserRequestTest.java
+src/test/java/oden/model/UserTeamTest.java
+src/test/java/oden/model/UserTest.java
+src/test/java/oden/model/UserTypeTest.java
 src/test/java/oden/model/WindowedMetricSourceMetricsInnerTest.java
 src/test/java/oden/model/WindowedMetricTemplateFunctionTest.java
 src/test/java/oden/model/WindowedMetricTest.java

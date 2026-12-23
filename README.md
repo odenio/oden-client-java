@@ -2,7 +2,7 @@
 
 Oden API
 - API version: 2.0.0
-  - Build date: 2026-12-22T16:01:35.061414315Z[Etc/UTC]
+  - Build date: 2026-12-23T18:18:19.304523155Z[Etc/UTC]
   - Generator version: 7.23.0
 
 The Oden Private Partner API exposes RESTful API endpoints for clients to get, create and update data on the Oden Platform.
@@ -345,6 +345,13 @@ Class | Method | HTTP request | Description
 *TurbineApi* | [**searchScheduledQueryTasks**](docs/TurbineApi.md#searchScheduledQueryTasks) | **POST** /v2/scheduled_query_task/search | Search scheduled query executions
 *TurbineApi* | [**setOqlGeneratedMetric**](docs/TurbineApi.md#setOqlGeneratedMetric) | **POST** /v2/oql_generated_metric/set | Create or update an OQL-generated metric
 *TurbineApi* | [**setScheduledQuery**](docs/TurbineApi.md#setScheduledQuery) | **POST** /v2/scheduled_query/set | Create or update a scheduled OQL query
+*UsersApi* | [**createFactoryUser**](docs/UsersApi.md#createFactoryUser) | **POST** /v2/factory_user/create | Create an operator or monitor login for a factory
+*UsersApi* | [**createUser**](docs/UsersApi.md#createUser) | **POST** /v2/user/create | Create a user and email them an invite
+*UsersApi* | [**deleteUser**](docs/UsersApi.md#deleteUser) | **POST** /v2/user/delete | Delete a user
+*UsersApi* | [**resendUserInvite**](docs/UsersApi.md#resendUserInvite) | **POST** /v2/user_invite/resend | Email a user a new invite
+*UsersApi* | [**searchUsers**](docs/UsersApi.md#searchUsers) | **POST** /v2/user/search | Search the users of your organization
+*UsersApi* | [**updateFactoryUser**](docs/UsersApi.md#updateFactoryUser) | **POST** /v2/factory_user/update | Change the username, password or factory of an operator or monitor login
+*UsersApi* | [**updateUser**](docs/UsersApi.md#updateUser) | **POST** /v2/user/update | Grant or remove a user&#39;s organization admin status
 *WindowedMetricsApi* | [**deleteWindowedMetric**](docs/WindowedMetricsApi.md#deleteWindowedMetric) | **POST** /v2/windowed_metric/delete | Delete a windowed metric
 *WindowedMetricsApi* | [**searchWindowedMetricTemplateFunctions**](docs/WindowedMetricsApi.md#searchWindowedMetricTemplateFunctions) | **POST** /v2/windowed_metric_template_function/search | List windowed metric template functions
 *WindowedMetricsApi* | [**searchWindowedMetrics**](docs/WindowedMetricsApi.md#searchWindowedMetrics) | **POST** /v2/windowed_metric/search | Search windowed metrics on a line
@@ -369,6 +376,8 @@ Class | Method | HTTP request | Description
  - [CloneDashboardRequest](docs/CloneDashboardRequest.md)
  - [CreateDashboardModuleRequest](docs/CreateDashboardModuleRequest.md)
  - [CreateDashboardRequest](docs/CreateDashboardRequest.md)
+ - [CreateFactoryUserRequest](docs/CreateFactoryUserRequest.md)
+ - [CreateUserRequest](docs/CreateUserRequest.md)
  - [CustomMetadata](docs/CustomMetadata.md)
  - [Dashboard](docs/Dashboard.md)
  - [DashboardColumnSpec](docs/DashboardColumnSpec.md)
@@ -392,6 +401,7 @@ Class | Method | HTTP request | Description
  - [DeleteShiftGroup200Response](docs/DeleteShiftGroup200Response.md)
  - [DeleteShiftGroupRequest](docs/DeleteShiftGroupRequest.md)
  - [DeleteStateReasonsRequest](docs/DeleteStateReasonsRequest.md)
+ - [DeleteUser200Response](docs/DeleteUser200Response.md)
  - [Device](docs/Device.md)
  - [DeviceTags](docs/DeviceTags.md)
  - [DeviceTagsDevice](docs/DeviceTagsDevice.md)
@@ -477,6 +487,7 @@ Class | Method | HTTP request | Description
  - [SearchShiftGroupsRequest](docs/SearchShiftGroupsRequest.md)
  - [SearchUnmappedTagsRequest](docs/SearchUnmappedTagsRequest.md)
  - [SearchUnmappedTagsRequestDevicesInner](docs/SearchUnmappedTagsRequestDevicesInner.md)
+ - [SearchUsersRequest](docs/SearchUsersRequest.md)
  - [SearchWindowedMetricTemplateFunctionsRequest](docs/SearchWindowedMetricTemplateFunctionsRequest.md)
  - [SetActionSchemaRequest](docs/SetActionSchemaRequest.md)
  - [SetAlertRequest](docs/SetAlertRequest.md)
@@ -522,7 +533,12 @@ Class | Method | HTTP request | Description
  - [Unit](docs/Unit.md)
  - [UpdateDashboardModuleRequest](docs/UpdateDashboardModuleRequest.md)
  - [UpdateDashboardRequest](docs/UpdateDashboardRequest.md)
+ - [UpdateFactoryUserRequest](docs/UpdateFactoryUserRequest.md)
  - [UpdateStateReasonsRequest](docs/UpdateStateReasonsRequest.md)
+ - [UpdateUserRequest](docs/UpdateUserRequest.md)
+ - [User](docs/User.md)
+ - [UserTeam](docs/UserTeam.md)
+ - [UserType](docs/UserType.md)
  - [WindowedMetric](docs/WindowedMetric.md)
  - [WindowedMetricSourceMetricsInner](docs/WindowedMetricSourceMetricsInner.md)
  - [WindowedMetricTemplateFunction](docs/WindowedMetricTemplateFunction.md)
